@@ -4,7 +4,7 @@ This Next.js portfolio lives on the `redesign/sketchbook` branch. The HTML files
 
 ## Local preview
 
-Use Node 22 and run `npm ci`, then `npm run dev`. Open [the homepage](http://localhost:3000/) or [the notebook](http://localhost:3000/blog).
+Use Node 22 and run `npm ci`, then `npm run dev`. Open [the homepage](http://localhost:3000/) or [Writings](http://localhost:3000/blog).
 
 For a production preview, run `npm run build -- --webpack` followed by `npm run start`.
 
@@ -12,7 +12,7 @@ For a production preview, run `npm run build -- --webpack` followed by `npm run 
 
 - Update the noticeboard, experience and projects in `src/content/sketchbook.ts`. Homepage copy and section markup live in `src/components/sketchbook/Portfolio.tsx`.
 - Replace the sample titles and reading notes in `src/content/sample-books.js` when the real bookshelf is ready. Match the clickable book areas to the replacement illustration in `public/sketchbook`.
-- Edit the notebook entries in `src/content/blogs`. The notebook uses MDX and saves a bookmark locally in the reader’s browser. External article images require an internet connection.
+- Edit the articles in `src/content/blogs`. Writings uses MDX and saves a bookmark locally in the reader’s browser. External article images require an internet connection.
 - The shared handwriting and illustration code lives in `src/components/sketchbook/lettering.js` and `art.js`. Each page has its own motion and style files.
 
 ## Verification

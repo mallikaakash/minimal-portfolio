@@ -92,20 +92,20 @@ export default async function Article({ params }: Props) {
       <main>
         <article id="reader" data-slug={slug}>
           <div className="readingbar">
-            <Link href="/blog">Contents</Link>
+            <Link href="/blog">All writings</Link>
             <button id="bookmark">Bookmark</button>
           </div>
           <div id="meta" className="date write">
             {formatEntry(meta)}
           </div>
-          <h2 className="write" id="heading">
+          <h1 className="write" id="heading">
             {meta.frontmatter.title}
-          </h2>
+          </h1>
           <div className="prose">
             <MDXRemote source={post.content} components={mdxComponents} />
           </div>
           <div className="controls">
-            <Link href="/blog">Contents</Link>
+            <Link href="/blog">All writings</Link>
             {source && <a href={source}>Original post</a>}
             <a href={"/blog/" + next.slug}>Next entry</a>
           </div>

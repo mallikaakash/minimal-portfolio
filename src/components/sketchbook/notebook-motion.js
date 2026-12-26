@@ -1,6 +1,5 @@
-import { createArt } from "./art";
 import { label, decorate, clamp } from "./lettering";
-export function mount(root, original, signal) {
+export function mount(root, _original, signal) {
   const $ = (s) => root.querySelector(s);
   const reader = $("#reader"),
     reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -17,11 +16,8 @@ export function mount(root, original, signal) {
     root.classList.remove("measure");
   }
   measure();
-  let paint,
-    draw,
-    art = [],
-    clock,
-    done;
+  const art = Array.from(root.querySelectorAll("h1 svg"), decorate);
+  let clock;
   if (reader) {
     const button = $("#bookmark");
     function update() {
@@ -48,10 +44,7 @@ export function mount(root, original, signal) {
     window.addEventListener("scroll", progress, { passive: true, signal });
     progress();
   } else {
-    const scene = createArt($("#desk"), original);
-    draw = scene.draw;
-    if (!reduce) paint = scene.studio(false);
-    art = Array.from(root.querySelectorAll("#spread svg"), decorate);
+    $("#replay").hidden = reduce;
     const resume = $("#resume");
     if (
       saved &&
@@ -66,32 +59,30 @@ export function mount(root, original, signal) {
     $("#skip").onclick = () => play(true);
   }
   function loop(now) {
-    const t = (now - clock) / 1000;
-    if (!done) {
-      writers.forEach((f) => f(t));
-      art.forEach((f) => f(t));
-      if (!reader) {
-        $(".ribbon").style.opacity = clamp((t - 3.98) / 1.8);
-        $("#skip").hidden = t >= 6.36;
-      }
-      done = t >= 6.36;
-    }
+    const t = (now - clock) / 360;
+    writers.forEach((f) => f(t));
+    art.forEach((f) => f(t));
+    root.style.setProperty("--ink", String(clamp(t / 3.98)));
+    const done = t >= 6.36;
     if (!reader) {
-      if (done) draw(t - 6.36);
-      else paint(t);
+      $("#skip").hidden = done;
+      $("#replay").hidden = reduce || !done;
     }
-    if (!reduce && (!reader || !done)) raf = requestAnimationFrame(loop);
+    if (!done) raf = requestAnimationFrame(loop);
   }
   function play(instant) {
     cancelAnimationFrame(raf);
-    done = false;
-    clock = performance.now() - (instant || reduce ? 6400 : 0);
+    clock = performance.now() - (instant || reduce ? 2400 : 0);
     loop(performance.now());
   }
   play(false);
+  // Phone toolbars change the viewport height without reflowing the text.
+  let layoutWidth = root.clientWidth;
   window.addEventListener(
     "resize",
     () => {
+      if (layoutWidth === root.clientWidth) return;
+      layoutWidth = root.clientWidth;
       clearTimeout(resize);
       resize = setTimeout(() => {
         measure();

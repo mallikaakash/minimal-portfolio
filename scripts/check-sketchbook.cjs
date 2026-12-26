@@ -60,6 +60,23 @@ async function check(browser, width) {
   assert.equal(await page.locator("#research li").count(), 6);
   assert(await page.locator("#research .pub").isVisible());
   await fit();
+  const aligned = await page.evaluate(() => {
+    const tops = (selector) =>
+      Array.from(document.querySelectorAll(selector), (el) =>
+        Math.round(el.getBoundingClientRect().top),
+      );
+    const ranks = [...document.querySelectorAll(".ranks mark")].map((el) =>
+      Math.round(el.getBoundingClientRect().right),
+    );
+    const paired = (rows) =>
+      rows.slice(0, 3).every((y, i) => y === rows[i + 3]);
+    return (
+      new Set(ranks).size === 1 &&
+      (innerWidth <= 900 ||
+        (paired(tops(".jobTitle")) && paired(tops(".papers li"))))
+    );
+  });
+  assert(aligned);
   const books = page.locator(".book");
   assert.equal(await books.count(), 6);
   for (const book of await books.all()) {
@@ -71,9 +88,16 @@ async function check(browser, width) {
     await page.keyboard.press("Escape");
   }
   await page.locator('nav a[href="/blog"]').click();
-  await page.waitForSelector("#spread .lettering", { state: "attached" });
-  if (width !== 320) await page.locator("#skip").click();
+  await page.waitForSelector(".writingList .lettering", { state: "attached" });
+  if (width !== 320) await page.locator("#replay").waitFor();
   await snapshot("writing");
+  assert.equal(await page.locator(".entry").count(), 3);
+  assert.equal(await page.locator("#spread, #coils, #desk").count(), 0);
+  const heading = await page.locator(".writingTitle canvas").elementHandle();
+  await page.setViewportSize({ width, height: 780 });
+  await page.waitForTimeout(180);
+  assert(await heading.evaluate((el) => el.isConnected));
+  await page.setViewportSize({ width, height: 860 });
   await page.locator('a[href="/blog/why-golang-has-no-class"]').click();
   await page.waitForSelector("#heading .lettering", { state: "attached" });
   assert.equal(await page.locator("pre").count(), 3);

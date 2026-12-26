@@ -14,7 +14,7 @@ export function Sketchbook({
     const { signal } = controller;
     async function start() {
       const original = new Image();
-      if (mode !== "article") original.src = "/sketchbook/desk.png";
+      if (mode === "portfolio") original.src = "/sketchbook/desk.png";
       const shelf = el.querySelector<HTMLImageElement>(".shelf img");
       const runtime =
         mode === "portfolio"
@@ -23,7 +23,7 @@ export function Sketchbook({
       const [module] = await Promise.all([
         runtime,
         document.fonts.ready,
-        mode === "article" ? undefined : original.decode(),
+        mode === "portfolio" ? original.decode() : undefined,
         shelf?.decode(),
       ]);
       if (!signal.aborted) module.mount(el, original, signal);
