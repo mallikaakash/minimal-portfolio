@@ -182,8 +182,15 @@ async function check(browser, width) {
   ]);
   assert.equal(await page.locator("#experience .job").count(), 3);
   assert.equal(await page.locator("#freelance .job").count(), 3);
-  for (const selector of [".job", ".projectSheet"]) {
-    const row = page.locator(selector).first();
+  assert.equal(await page.locator(".job button, .job .workPreview").count(), 0);
+  for (const id of ["experience", "freelance"]) {
+    const title = page.locator("#" + id + " .job h3").first();
+    await title.hover();
+    await title.click();
+    assert.equal(await page.locator(".workPreview:visible").count(), 0);
+  }
+  assert.equal(await page.locator(".projectSheet .workPreview").count(), 3);
+  for (const row of await page.locator(".projectSheet").all()) {
     await row.evaluate((el) => el.scrollIntoView({ block: "center" }));
     const trigger = row.locator(".previewTrigger");
     await page.mouse.move(2, 2);

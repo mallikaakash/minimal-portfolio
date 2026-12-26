@@ -38,12 +38,8 @@ export function previews(root, signal) {
       w = preview.offsetWidth;
     const below = box.bottom + 10,
       above = box.top - h - 10;
-    let x = box.left + (box.width - w) / 2,
-      y = below;
-    if (row.matches(".job") && innerWidth > 900) {
-      x = box.left;
-      y = title.bottom + 65;
-    } else if (below + h > innerHeight - 10) y = above;
+    const x = box.left + (box.width - w) / 2;
+    let y = below + h > innerHeight - 10 ? above : below;
     if (y < top || y + h > innerHeight - 10) {
       y = title.top > innerHeight * 0.55 ? top : innerHeight - h - 12;
     }
@@ -52,7 +48,7 @@ export function previews(root, signal) {
     row.classList.add("spotlight");
     row.parentElement.classList.add("previewing");
   }
-  for (const row of root.querySelectorAll(".job,.projectSheet")) {
+  for (const row of root.querySelectorAll(".projectSheet")) {
     const button = row.querySelector(".previewTrigger");
     // Scrolling can put a card under a stationary mouse. Only an actual
     // pointer movement starts a hover, including one inside that same card.

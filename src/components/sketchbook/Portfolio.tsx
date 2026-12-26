@@ -187,7 +187,7 @@ function Experience({ freelance = false }: { freelance?: boolean }) {
           <div className="job" key={job.name + job.role}>
             <CompanyStamp logo={job.logo} />
             <div className="jobTitle">
-              <WorkPreview title={job.name} kind={job.sketch} />
+              <h3>{job.name}</h3>
               <small>{job.role}</small>
               {job.period && <span className="period">{job.period}</span>}
             </div>

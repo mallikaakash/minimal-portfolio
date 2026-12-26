@@ -25,7 +25,6 @@ export const roles = [
     logo: "wf.svg",
     highlight: "30%",
     role: "Software Developer",
-    sketch: "review" as const,
     period: "Aug 2025 - Present",
     about:
       "I build the New Issuance Trading platform for debt capital markets with React and Redux. I also build agent workflows and MCP tools that give coding assistants business context.",
@@ -37,7 +36,6 @@ export const roles = [
     logo: "neo.svg",
     highlight: "46.5%",
     role: "ML Developer Intern",
-    sketch: "search" as const,
     period: "Aug 2024 - Mar 2025",
     about:
       "I built the Second Brain pipeline for a question answering chatbot. I evaluated prompts, document chunks and embeddings using retrieval, Self-Discover and chain-of-thought techniques.",
@@ -49,7 +47,6 @@ export const roles = [
     logo: "wf.svg",
     highlight: "98%",
     role: "SDE Intern",
-    sketch: "match" as const,
     period: "May 2024 - Jul 2024",
     about:
       "I led a team of three in Process Transformation. We automated manual workflows and built a platform that matched tasks to employee skills.",
@@ -63,7 +60,6 @@ export const contracts = [
     logo: "set.png",
     highlight: "20 kg",
     role: "ML Engineer",
-    sketch: "plant" as const,
     period: "Kirloskar Ferrous Limited",
     about:
       "I visited the iron plant to map how it operated, then analyzed process readings and lab results to model coke consumption.",
@@ -74,7 +70,6 @@ export const contracts = [
     logo: "lab.png",
     highlight: "$200 a month",
     role: "ML Engineer",
-    sketch: "language" as const,
     period: "",
     about:
       "I built a semantic scoring pipeline for tweets using DistilBERT and triplet loss. It beat the baseline by about 10% and cut costs by about $200 a month.",
@@ -86,7 +81,6 @@ export const contracts = [
     logo: "record.png",
     highlight: "BlueCat",
     role: "Founding Engineer",
-    sketch: "audio" as const,
     period: "",
     about: "I worked on BlueCat, a desktop app for courtroom transcription.",
     impact:
