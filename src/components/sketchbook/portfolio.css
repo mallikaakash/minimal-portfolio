@@ -226,24 +226,6 @@
     stroke-width: 1.4;
     color: #56687e;
   }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 5%;
-    padding: 38px 0 75px;
-  }
-  .grid a {
-    display: flex;
-    gap: 18px;
-    align-items: center;
-  }
-  .grid svg {
-    flex: none;
-    width: 81px;
-  }
-  .grid a:hover svg {
-    transform: rotate(-8deg);
-  }
   h3 {
     font: 31px Title;
   }
@@ -267,15 +249,6 @@
     }
     section {
       gap: 5%;
-    }
-    .grid {
-      gap: 17px;
-    }
-    .grid a {
-      display: block;
-    }
-    .grid svg {
-      width: 63px;
     }
     .note {
       right: -9%;
@@ -322,14 +295,6 @@
     }
     p {
       margin: 10px 0 18px;
-    }
-    .grid {
-      grid-template-columns: 1fr;
-      gap: 28px;
-      padding-top: 20px;
-    }
-    .grid a {
-      display: flex;
     }
     .links {
       gap: 17px;
@@ -721,12 +686,6 @@
     border-top: 2px solid var(--blue);
     transform: rotate(-2deg);
   }
-  .grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 3%;
-    align-items: start;
-    padding-bottom: 66px;
-  }
   summary {
     list-style: none;
     display: flex;
@@ -738,30 +697,13 @@
   summary::-webkit-details-marker {
     display: none;
   }
-  summary > div {
-    flex: 1;
-    min-width: 0;
-  }
-  summary h3 {
-    font-size: 29px;
-    line-height: 1.18;
-  }
-  summary small {
-    line-height: 1.32;
-    margin-top: 5px;
-  }
-  summary:hover h3,
-  details[open] h3 {
-    color: var(--blue);
-  }
   summary svg {
     transition: transform 0.25s;
   }
   summary:hover > svg:first-child {
     transform: rotate(-7deg);
   }
-  summary .cross,
-  .grid summary .cross {
+  summary .cross {
     width: 22px;
     height: 22px;
     flex: none;
@@ -769,9 +711,6 @@
   }
   details[open] summary .cross {
     transform: rotate(45deg);
-  }
-  .grid summary > svg:first-child {
-    width: 70px;
   }
   .paper {
     background:
@@ -826,46 +765,6 @@
   }
 }
 .portfolio {
-  .journey {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 7%;
-    padding: 30px 0 66px;
-  }
-  .kind {
-    font: 30px Title;
-    color: var(--blue);
-    margin-bottom: 13px;
-  }
-  .track details {
-    position: relative;
-  }
-  .track summary {
-    padding: 16px 0;
-    min-height: 104px;
-  }
-  .pin {
-    width: 30px;
-    flex: none;
-  }
-  .track details:not(:last-child):before {
-    content: "";
-    position: absolute;
-    left: 14px;
-    top: 65px;
-    height: calc(100% - 25px);
-    border-left: 1.6px dashed #708297;
-    opacity: var(--trail, 0);
-  }
-  .track .paper {
-    margin-left: 42px;
-  }
-  time {
-    color: #526073;
-    font-size: 18px;
-    max-width: 37%;
-    text-align: right;
-  }
   footer {
     text-align: center;
     padding: 0 0 58px;
@@ -874,51 +773,7 @@
     display: inline-block;
     color: var(--blue);
   }
-  @media (max-width: 1050px) {
-    .grid summary {
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .grid summary > svg:first-child {
-      width: 54px;
-    }
-    .grid summary h3 {
-      font-size: 26px;
-    }
-    .track summary {
-      display: grid;
-      grid-template-columns: 30px 1fr 22px;
-      gap: 4px 10px;
-    }
-    .pin,
-    .track .cross {
-      grid-row: 1/3;
-    }
-    .track .cross {
-      grid-column: 3;
-    }
-    time {
-      grid-column: 2;
-      max-width: none;
-      text-align: left;
-    }
-    .track details:not(:last-child):before {
-      top: 70px;
-    }
-  }
   @media (max-width: 820px) {
-    .journey,
-    .grid {
-      grid-template-columns: 1fr;
-      gap: 18px;
-      padding: 24px 0 46px;
-    }
-    .grid summary > svg:first-child {
-      width: 70px;
-    }
-    .grid summary h3 {
-      font-size: 29px;
-    }
     header nav {
       gap: 16px;
     }
@@ -931,20 +786,8 @@
     .box {
       padding: 5px 6px;
     }
-    .grid summary > svg:first-child {
-      width: 59px;
-    }
-    .grid summary {
-      gap: 12px;
-    }
     .paper {
       padding: 35px 14px 18px;
-    }
-    .track .paper {
-      margin-left: 30px;
-    }
-    .track summary h3 {
-      font-size: 26px;
     }
     .logo {
       font-size: 27px;
@@ -963,9 +806,6 @@
     }
     .box {
       padding: 4px;
-    }
-    .grid summary h3 {
-      font-size: 26px;
     }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -1077,15 +917,6 @@
   #work .row .rule {
     opacity: 0.36;
   }
-  .journey {
-    padding: 17px 0 45px;
-  }
-  .kind {
-    font-size: 26px;
-  }
-  .grid {
-    padding: 22px 0 47px;
-  }
   .papers {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -1195,6 +1026,260 @@
     }
     .pub,
     .papers span {
+      font-size: 19px;
+    }
+  }
+}
+
+.portfolio {
+  .journey,
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6%;
+    padding: 15px 0 55px;
+  }
+  .kind {
+    font: 29px Title;
+    color: var(--blue);
+    margin-bottom: 18px;
+  }
+  .job {
+    display: grid;
+    grid-template-columns: 57px minmax(0, 1fr);
+    gap: 9px 15px;
+    position: relative;
+    padding-bottom: 27px;
+  }
+  .job:last-child {
+    padding-bottom: 0;
+  }
+  .job:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: 65px;
+    bottom: 7px;
+    left: 27px;
+    border-left: 2px dashed #52759966;
+    transform: scaleY(var(--trail, 1));
+    transform-origin: top;
+  }
+  .job > .stamp {
+    width: 100%;
+    transform: rotate(-5deg);
+    color: #354763;
+    stroke-width: 1.2;
+    transition: transform 0.22s ease;
+  }
+  .job:nth-child(odd) > .stamp {
+    transform: rotate(4deg);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .job:hover > .stamp {
+      transform: rotate(0) scale(1.09);
+    }
+  }
+  .jobTitle {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 10px;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+  .jobTitle h3,
+  .sheetHead h3 {
+    font: 29px/1.2 Title;
+  }
+  .jobTitle small {
+    order: 3;
+    width: 100%;
+    color: var(--blue);
+    font-size: 20px;
+  }
+  .period {
+    color: #506481;
+    font: 18px/1.3 Hand;
+  }
+  .job .workCopy {
+    grid-column: 2;
+  }
+  .workCopy p,
+  .workCopy strong,
+  .workCopy small,
+  .projectSheet a {
+    display: block;
+    font: 20px/1.34 Hand;
+    text-wrap: pretty;
+    max-width: none;
+    margin: 0;
+  }
+  .workCopy p + p {
+    margin-top: 6px;
+  }
+  .workCopy mark {
+    color: inherit;
+    background: linear-gradient(
+        176deg,
+        transparent 37%,
+        #ffdc77ba 38% 83%,
+        transparent 86%
+      )
+      left center / calc(100% * var(--wash, 1)) 100% no-repeat;
+  }
+  .track + .track mark {
+    background-image: linear-gradient(
+      179deg,
+      transparent 35%,
+      #addfc9bd 36% 85%,
+      transparent 88%
+    );
+  }
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    padding: 35px 0 58px;
+  }
+  .projectSheet {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    padding: 28px 21px 22px;
+    gap: 16px;
+    --sheet: #fff2c5;
+    --tape: #efbe8a99;
+    --angle: -0.85deg;
+  }
+  .projectSheet:nth-child(2) {
+    --sheet: #e2effa;
+    --tape: #8ebbd899;
+    --angle: 0.85deg;
+  }
+  .projectSheet:nth-child(3) {
+    --sheet: #e5f1dd;
+    --tape: #97bf9499;
+    --angle: -0.6deg;
+  }
+  .projectSheet:before,
+  .projectSheet:after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    transform: rotate(var(--angle));
+    background: var(--sheet);
+    opacity: var(--wash, 1);
+    box-shadow:
+      1px 3px 5px #3327001c,
+      0 1px 0 #8267462e;
+    border-radius: 2px 5px 2px 12px;
+  }
+  .projectSheet:after {
+    inset: -10px auto auto 36%;
+    width: 28%;
+    height: 25px;
+    background: var(--tape);
+    transform: rotate(-4deg);
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      97% 20%,
+      100% 45%,
+      97% 76%,
+      100% 100%,
+      0 96%,
+      3% 73%,
+      0 48%,
+      3% 29%
+    );
+  }
+  .projectSheet:nth-child(2):after {
+    transform: rotate(5deg);
+  }
+  .sheetHead {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .sheetHead > svg {
+    width: 60px;
+    flex: none;
+  }
+  .sheetHead small,
+  .workCopy small {
+    font-size: 18px;
+  }
+  .workCopy strong {
+    font-size: 21px;
+    color: var(--blue);
+    margin-bottom: 7px;
+  }
+  .workCopy small {
+    margin-top: 12px;
+  }
+  .projectSheet a {
+    margin-top: auto;
+    color: var(--blue);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .projectSheet a:hover {
+    text-decoration-style: wavy;
+  }
+  @media (max-width: 1090px) {
+    .journey {
+      gap: 4%;
+    }
+    .jobTitle small {
+      order: 0;
+    }
+    .sheetHead > svg {
+      width: 46px;
+    }
+    .sheetHead h3 {
+      font-size: 26px;
+    }
+  }
+  @media (max-width: 900px) {
+    .journey,
+    .grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+      padding-bottom: 40px;
+    }
+    .jobTitle small {
+      order: 3;
+    }
+    .sheetHead > svg {
+      width: 60px;
+    }
+  }
+  @media (max-width: 550px) {
+    .job {
+      grid-template-columns: 48px minmax(0, 1fr);
+      gap: 10px 13px;
+    }
+    .jobTitle small {
+      order: 0;
+      font-size: 19px;
+    }
+    .jobTitle h3 {
+      font-size: 26px;
+    }
+    .job .workCopy {
+      grid-column: 1/-1;
+    }
+    .job:not(:last-child)::before {
+      display: none;
+    }
+    .job > .stamp {
+      align-self: center;
+    }
+    .kind {
+      font-size: 25px;
+    }
+    .workCopy p {
       font-size: 19px;
     }
   }

@@ -246,8 +246,9 @@ function decorate(svg) {
     delay: rand() * 0.55,
   }));
   const art =
-    svg.closest(".grid,.random,.pin,.folio,.pinArt,.art") &&
+    svg.closest(".stamp,.grid,.random,.pin,.folio,.pinArt,.art") &&
     !svg.matches(".cross");
+  const pencil = svg.querySelector("image");
   const paths = [];
   if (art) {
     const id = "pigment" + Math.round(rand() * 1e8);
@@ -292,8 +293,30 @@ function decorate(svg) {
     colored.setAttribute("height", "100%");
     svg.querySelectorAll("path,circle").forEach((p) => (p.style.fill = "none"));
     svg.prepend(mask, colored);
+    if (pencil) {
+      // A rough graphite pass under the full-colour cross strokes.
+      pencil.style.filter = "grayscale(1) contrast(1.6)";
+      svg.prepend(pencil);
+    }
   }
   return (t) => {
+    if (pencil) {
+      const edge = 76 * clamp(t / 3.98) - 6;
+      pencil.style.opacity = 0.5 * clamp(t) * clamp((6.1 - t) / 1.9);
+      pencil.style.clipPath =
+        "polygon(0 0," +
+        Array.from(
+          { length: 19 },
+          (_, i) =>
+            edge +
+            Math.sin(i * 3.8) * 4 +
+            Math.cos(i) * 2 +
+            "px " +
+            i * 4 +
+            "px",
+        ).join(",") +
+        ",0 72px)";
+    }
     for (const { el, len, delay } of parts) {
       const q = clamp((t - delay) / (3.98 - delay));
       el.style.strokeDasharray = q === 1 ? "" : q * len + " " + (len + 2);

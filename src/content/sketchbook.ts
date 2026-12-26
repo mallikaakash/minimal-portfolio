@@ -22,6 +22,8 @@ export const updates = [
 export const roles = [
   {
     name: "Wells Fargo",
+    logo: "wf.svg",
+    highlight: "30%",
     role: "Software Developer",
     period: "Aug 2025 - Present",
     about:
@@ -31,6 +33,8 @@ export const roles = [
   },
   {
     name: "NeoSapien",
+    logo: "neo.svg",
+    highlight: "46.5%",
     role: "ML Developer Intern",
     period: "Aug 2024 - Mar 2025",
     about:
@@ -40,6 +44,8 @@ export const roles = [
   },
   {
     name: "Wells Fargo",
+    logo: "wf.svg",
+    highlight: "98%",
     role: "SDE Intern",
     period: "May 2024 - Jul 2024",
     about:
@@ -49,6 +55,8 @@ export const roles = [
   },
   {
     name: "Setconnect",
+    logo: "set.png",
+    highlight: "20 kg",
     role: "ML Engineer",
     period: "Kirloskar Ferrous Limited",
     about:
@@ -57,6 +65,8 @@ export const roles = [
   },
   {
     name: "Attenomics Lab",
+    logo: "lab.png",
+    highlight: "$200 a month",
     role: "ML Engineer",
     period: "",
     about:
@@ -66,6 +76,8 @@ export const roles = [
   },
   {
     name: "OnTheRecord Technology",
+    logo: "record.png",
+    highlight: "BlueCat",
     role: "Founding Engineer",
     period: "",
     about: "I worked on BlueCat, a desktop app for courtroom transcription.",

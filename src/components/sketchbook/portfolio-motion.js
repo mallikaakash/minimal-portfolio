@@ -39,15 +39,32 @@ export function mount(root, original, signal) {
     root.classList.add("measure");
     const selectors = [
       "header .logo,header nav a,.note,#again,.hi,h1,.role,article p,.resume",
-      "#projects h2,#projects summary h3,#projects summary small",
+      "#projects h2,#projects h3,.sheetHead small",
       "#bookshelf h2,#bookshelf .intro,.random,footer a",
-      "#experience h2,.kind,.track summary h3,.track summary small,.track time",
+      "#experience h2,.kind,.job h3,.job small,.period",
       "#latest h2,.bulletins time,.bulletins span",
       ".workHead h2,.jump a",
       "#research h2,.papers h3,.papers span,.pub,.papers small",
     ];
     selectors.forEach((sel, i) => {
       scenes[i] = Array.from(root.querySelectorAll(sel), label);
+      // Use the same handwritten type throughout the longer passages. Trace one
+      // line at a time without redrawing thousands of paths on every frame.
+      for (const el of roots[i].querySelectorAll(
+        ".workCopy p, .workCopy strong, .workCopy small, .projectSheet a",
+      )) {
+        const height = parseFloat(getComputedStyle(el).lineHeight);
+        const count = Math.max(1, Math.round(el.offsetHeight / height));
+        scenes[i].push((t) => {
+          const progress = clamp(t / 3.98) * count;
+          const y = Math.floor(progress) * height;
+          const x = (progress % 1) * 100;
+          el.style.clipPath =
+            progress >= count
+              ? ""
+              : `polygon(-2% -5%,102% -5%,102% ${y}px,${x}% ${y}px,${x}% ${y + height}px,-2% ${y + height}px)`;
+        });
+      }
     });
     root.classList.remove("measure");
   }
@@ -65,7 +82,12 @@ export function mount(root, original, signal) {
       drawings[i] = Array.from(root.querySelectorAll(sel), decorate);
     });
   }
-  function sectionFrame(i, t) {
+  // Work uses the same pen and brush phases on a shorter clock.
+  function sectionFrame(i, elapsed) {
+    const t = elapsed * (i === 5 ? 2.6 : [1, 3, 6].includes(i) ? 1.8 : 1);
+    if (i === 1 || i === 3)
+      roots[i].style.setProperty("--wash", clamp((t - 3.98) / 2));
+
     if (i === 4) roots[i].style.setProperty("--tint", clamp((t - 3.98) / 2.1));
     if (i === 3) roots[i].style.setProperty("--trail", clamp(t / 3.8));
     for (const f of scenes[i]) f(t);
@@ -85,6 +107,7 @@ export function mount(root, original, signal) {
         bookPaint(t);
       }
     }
+    return t >= 6.36;
   }
   function render(t) {
     if (!finished) {
@@ -101,8 +124,7 @@ export function mount(root, original, signal) {
         timers[i] = now;
       }
       const t = (now - timers[i]) / 1000;
-      sectionFrame(i, t);
-      if (t >= 6.36) timers[i] = -1;
+      if (sectionFrame(i, t)) timers[i] = -1;
     }
     $("#skip").hidden =
       finished && !timers.some((v, i) => i && v !== null && v !== -1);
@@ -167,40 +189,15 @@ export function mount(root, original, signal) {
     }
     tick(begin);
   }
-  const workNotes = [...root.querySelectorAll("#work details")];
-  const noteWidths = new WeakMap();
-  function unfold(d, force = false) {
-    if (!d.open) return;
-    const paper = d.querySelector(".paper");
-    const width = paper.getBoundingClientRect().width;
-    if (!force && noteWidths.get(d) === width) return;
-    for (const el of paper.querySelectorAll("p,small,b,a")) label(el)(7);
-    noteWidths.set(d, width);
+  const awards = $("#research details");
+  function inkAwards() {
+    if (!awards.open) return;
+    for (const el of awards.querySelectorAll(
+      ".paper p, .paper small, .paper b, .paper a",
+    ))
+      label(el)(7);
   }
-  for (const d of workNotes) {
-    const summary = d.querySelector("summary");
-    d.addEventListener("toggle", () => unfold(d));
-    summary.addEventListener("click", (event) => {
-      event.preventDefault();
-      const opening = !d.open;
-      const before = summary.getBoundingClientRect().top;
-      const other = workNotes.find((note) => note !== d && note.open);
-      if (other) other.open = false;
-      d.open = opening;
-      if (!opening) return;
-      const i = d.closest("#projects") ? 1 : d.closest("#research") ? 6 : 3;
-      if (timers[i] !== -1) {
-        sectionFrame(i, 7);
-        timers[i] = -1;
-      }
-      unfold(d);
-      const after = summary.getBoundingClientRect().top;
-      if (other && after < before - 1)
-        window.scrollBy({ top: after - before, behavior: "instant" });
-      if (summary.getBoundingClientRect().bottom > innerHeight - 100)
-        summary.scrollIntoView({ block: "start", behavior: "instant" });
-    });
-  }
+  awards.addEventListener("toggle", inkAwards, { signal });
   const navLinks = [...root.querySelectorAll('header nav a[href^="#"]')];
   function updateNav() {
     const id =
@@ -223,7 +220,7 @@ export function mount(root, original, signal) {
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
         compose();
-        root.querySelectorAll("details[open]").forEach((d) => unfold(d, true));
+        inkAwards();
         for (let i = 0; i < 7; i++)
           sectionFrame(
             i,
@@ -251,13 +248,37 @@ export function mount(root, original, signal) {
   ready = true;
   function restoreAnchor() {
     skip();
-    document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    const target = document.getElementById(location.hash.slice(1));
+    if (!reduce && target?.closest("#work")) {
+      for (const i of [5, 3, 1, 6]) {
+        if (
+          target.id === "work" ||
+          roots[i] === target ||
+          target.compareDocumentPosition(roots[i]) &
+            Node.DOCUMENT_POSITION_FOLLOWING
+        ) {
+          timers[i] = null;
+          sectionFrame(i, 0);
+        }
+      }
+    }
+    target?.scrollIntoView();
     if (!reduce) {
       start = performance.now() - 6400;
       frame = requestAnimationFrame(loop);
     }
   }
-  if (["#work", "#latest", "#top"].includes(location.hash)) restoreAnchor();
+  if (
+    [
+      "#work",
+      "#experience",
+      "#projects",
+      "#research",
+      "#latest",
+      "#top",
+    ].includes(location.hash)
+  )
+    restoreAnchor();
   else if (reduce) {
     skip();
     $("#again").hidden = true;

@@ -1,4 +1,4 @@
-import Link from "next/link"
+import Link from "next/link";
 import Image from "next/image";
 import { roles, projects, updates } from "@/content/sketchbook";
 function Header() {
@@ -117,6 +117,39 @@ function Latest() {
     </div>
   );
 }
+function WorkLine({ text, highlight }: { text: string; highlight: string }) {
+  const [before, after] = text.split(highlight);
+  return (
+    <p>
+      {before}
+      {after !== undefined && (
+        <>
+          <mark>{highlight}</mark>
+          {after}
+        </>
+      )}
+    </p>
+  );
+}
+
+function CompanyStamp({ logo }: { logo: string }) {
+  return (
+    <svg className="stamp" aria-hidden="true" viewBox="0 0 64 64">
+      <path
+        fill="#fffdf8"
+        d="M4 9Q4 4 10 4L55 3Q61 4 60 10L61 55Q60 61 55 60L9 61Q3 61 4 53Z"
+      />
+      <image
+        href={"/sketchbook/logos/" + logo}
+        x="7"
+        y="7"
+        width="50"
+        height="50"
+      />
+      <path d="M2 32L3 8Q3 2 10 3L34 2M28 62L57 61Q62 61 62 54L61 43" />
+    </svg>
+  );
+}
 function Experience() {
   return (
     <div id="experience" className="paint">
@@ -130,28 +163,19 @@ function Experience() {
         {["Company roles", "Freelance & contract"].map((heading, group) => (
           <div key={heading} className="track">
             <div className="kind">{heading}</div>
-            {roles.slice(group * 3, group * 3 + 3).map((job, index) => (
-              <details name="work-notes" key={job.name + job.role}>
-                <summary>
-                  <svg className="pin" viewBox="0 0 32 32">
-                    <path
-                      fill={["#ffd474", "#a9cfee", "#b8d9bf"][index]}
-                      d="M16 4C33 2 31 28 16 28S-1 5 17 4Z"
-                    />
-                    <path d="M9 17L14 21L23 11" />
-                  </svg>
-                  <div>
-                    <h3>{job.name}</h3>
-                    <small>{job.role}</small>
-                  </div>
-                  <time>{job.period}</time>
-                  <Plus />
-                </summary>
-                <div className="paper">
-                  <p>{job.about}</p>
-                  <p>{job.impact}</p>
+            {roles.slice(group * 3, group * 3 + 3).map((job) => (
+              <div className="job" key={job.name + job.role}>
+                <CompanyStamp logo={job.logo} />
+                <div className="jobTitle">
+                  <h3>{job.name}</h3>
+                  <small>{job.role}</small>
+                  {job.period && <span className="period">{job.period}</span>}
                 </div>
-              </details>
+                <div className="workCopy">
+                  <WorkLine text={job.about} highlight={job.highlight} />
+                  <WorkLine text={job.impact} highlight={job.highlight} />
+                </div>
+              </div>
             ))}
           </div>
         ))}
@@ -217,25 +241,29 @@ function Projects() {
         {projects.map((project, index) => {
           const Icon = stickers[index] ?? stickers[0];
           return (
-            <details name="work-notes" key={project.name}>
-              <summary>
+            <div className="projectSheet" key={project.name}>
+              <div className="sheetHead">
                 <Icon />
                 <div>
                   <h3>{project.name}</h3>
-                  <small>{project.summary}</small>
+                  <small>{project.period}</small>
                 </div>
-                <Plus />
-              </summary>
-              <div className="paper">
-                <b>{project.period}</b>
+              </div>
+              <div className="workCopy">
+                <strong>{project.summary}</strong>
                 <p>{project.about}</p>
                 <p>{project.result}</p>
                 <small>{project.tech}</small>
-                <a href={project.url} target="_blank" rel="noopener">
-                  View on GitHub
-                </a>
               </div>
-            </details>
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noopener"
+                aria-label={project.name + " on GitHub"}
+              >
+                View on GitHub
+              </a>
+            </div>
           );
         })}
       </div>
@@ -348,6 +376,7 @@ function Bookshelf() {
         <Image
           alt=""
           src="/sketchbook/shelf.png"
+          loading="eager"
           width={1983}
           height={793}
           unoptimized
@@ -357,13 +386,6 @@ function Bookshelf() {
         </button>
       </div>
     </div>
-  );
-}
-function Plus() {
-  return (
-    <svg className="cross" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M3 13Q12 12 21 12M12 3L13 21" />
-    </svg>
   );
 }
 export function Portfolio() {
