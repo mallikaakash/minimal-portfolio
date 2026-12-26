@@ -90,7 +90,7 @@ export const contracts = [
 export const projects = [
   {
     name: "WalGraph",
-    sketch: "graph" as const,
+    preview: "graph" as const,
     period: "March 2025",
     about:
       "A graph database on Sui and Walrus. Run Cypher-like queries and explore the results visually.",
@@ -98,7 +98,7 @@ export const projects = [
   },
   {
     name: "KathaAI",
-    sketch: "story" as const,
+    preview: "story" as const,
     period: "March 2025",
     about:
       "An AI writing assistant that tracks plot details across chapters and follows the author’s original brief.",
@@ -106,7 +106,7 @@ export const projects = [
   },
   {
     name: "Smart Ride Matching",
-    sketch: "rides" as const,
+    preview: "rides" as const,
     period: "March 2025",
     about:
       "Predicts where riders will request pickups and guides drivers toward those areas. Built at the Great Bangalore Hackathon.",

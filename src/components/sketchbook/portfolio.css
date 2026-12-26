@@ -1588,29 +1588,20 @@
     position: fixed;
     z-index: 10;
     pointer-events: none;
-    width: min(292px, calc(100vw - 28px));
-    padding: 12px 14px 14px;
+    width: min(480px, calc(100vw - 32px), 64dvh);
+    box-sizing: border-box;
+    padding: 6px;
     background: #fffef9;
-    color: var(--ink);
-    text-align: center;
-    box-shadow:
-      0 9px 26px #39280530,
-      0 2px 4px #57472222;
+    box-shadow: 0 12px 30px #39280538, 0 2px 5px #57472224;
     border: 1px solid #dfd8c6;
-    border-radius: 4px 7px 5px 4px;
-    font: 17px/1.25 Hand;
-    transform: rotate(-1deg);
+    border-radius: 6px;
+    transform: rotate(var(--angle));
   }
-  .workPreview svg {
+  .workPreview img {
     display: block;
     width: 100%;
-    max-height: 22vh;
-    margin: 0 auto 8px;
-  }
-  .workPreview b {
-    display: block;
-    color: var(--blue);
-    font: 25px/1.16 Title;
+    height: auto;
+    border-radius: 3px;
   }
   .workPreview:before {
     content: "";
@@ -1622,39 +1613,15 @@
     background: #ffe19caa;
     transform: rotate(4deg);
   }
-  .workPreview .trace {
-    stroke: #265aaf;
-    stroke-width: 3.5;
-  }
   @media (prefers-reduced-motion: no-preference) {
     .workPreview {
-      animation: liftPaper 0.28s ease-out;
-    }
-    .workPreview .trace {
-      stroke-dasharray: 520;
-      animation: drawTrace 1.2s ease-out;
-    }
-    .workPreview circle {
-      animation: dotIn 0.32s backwards;
-      transform-box: fill-box;
-      transform-origin: center;
+      animation: liftPaper 0.24s ease-out;
     }
   }
 }
 @keyframes liftPaper {
   from {
     transform: translateY(9px) rotate(2deg) scale(0.96);
-    opacity: 0;
-  }
-}
-@keyframes drawTrace {
-  from {
-    stroke-dashoffset: 520;
-  }
-}
-@keyframes dotIn {
-  from {
-    transform: scale(0.2);
     opacity: 0;
   }
 }

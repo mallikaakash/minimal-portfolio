@@ -258,7 +258,7 @@ function Projects() {
               <div className="sheetHead">
                 <Icon />
                 <div>
-                  <WorkPreview title={project.name} kind={project.sketch} />
+                  <WorkPreview title={project.name} kind={project.preview} />
                   <small>{project.period}</small>
                 </div>
               </div>

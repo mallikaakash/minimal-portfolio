@@ -36,15 +36,25 @@ export function previews(root, signal) {
       root.querySelector("header").getBoundingClientRect().bottom + 10;
     const h = preview.offsetHeight,
       w = preview.offsetWidth;
-    const below = box.bottom + 10,
-      above = box.top - h - 10;
-    const x = box.left + (box.width - w) / 2;
-    let y = below + h > innerHeight - 10 ? above : below;
-    if (y < top || y + h > innerHeight - 10) {
-      y = title.top > innerHeight * 0.55 ? top : innerHeight - h - 12;
+    // Place the print beside the active card when there is enough room.
+    // Otherwise use the larger gap above or below it.
+    const gap = 18;
+    const bottom = innerHeight - 12;
+    let x = box.left + (box.width - w) / 2;
+    let y = box.top + (box.height - h) / 2;
+    if (box.right + gap + w <= innerWidth - 12) {
+      x = box.right + gap;
+    } else if (box.left - gap - w >= 12) {
+      x = box.left - gap - w;
+    } else if (box.bottom + gap + h <= bottom) {
+      y = box.bottom + gap;
+    } else if (box.top - gap - h >= top) {
+      y = box.top - gap - h;
+    } else {
+      y = title.top - top > bottom - title.bottom ? top : bottom - h;
     }
     preview.style.left = Math.max(12, Math.min(x, innerWidth - w - 12)) + "px";
-    preview.style.top = Math.max(top, y) + "px";
+    preview.style.top = Math.max(top, Math.min(y, bottom - h)) + "px";
     row.classList.add("spotlight");
     row.parentElement.classList.add("previewing");
   }

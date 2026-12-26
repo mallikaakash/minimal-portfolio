@@ -195,7 +195,14 @@ async function check(browser, width) {
     const trigger = row.locator(".previewTrigger");
     await page.mouse.move(2, 2);
     await trigger.hover();
-    await row.locator(".workPreview").waitFor();
+    const preview = row.locator(".workPreview");
+    await preview.waitFor();
+    await preview.locator("img").evaluate((img) => img.decode());
+    assert.equal(await preview.locator("svg").count(), 0);
+    const bounds = await preview.boundingBox();
+    assert.ok(bounds.x >= 0 && bounds.y >= 0);
+    assert.ok(bounds.x + bounds.width <= page.viewportSize().width);
+    assert.ok(bounds.y + bounds.height <= page.viewportSize().height);
     assert.equal(await page.locator(".spotlight").count(), 1);
     await page.keyboard.press("Escape");
     assert.equal(await page.locator(".workPreview:visible").count(), 0);
