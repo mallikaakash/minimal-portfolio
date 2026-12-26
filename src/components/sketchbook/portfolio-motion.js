@@ -1,5 +1,7 @@
+import { previews } from "./preview-motion";
 import { createArt } from "./art";
 import { label, decorate, clamp } from "./lettering";
+import { scrollInk } from "./scroll-ink";
 import { books } from "@/content/sample-books";
 export function mount(root, original, signal) {
   const $ = (s) => root.querySelector(s);
@@ -33,10 +35,13 @@ export function mount(root, original, signal) {
     $("#research"),
     $("#freelance"),
   ];
-  const timers = roots.map(() => null),
-    scenes = [];
+  const scenes = [],
+    drawings = [];
   const scrollOrder = [4, 3, 7, 6, 1, 5, 2];
-  const drawings = [];
+  const ink = roots.map((section, i) => (i ? scrollInk(section) : null));
+  const active = new Set(),
+    complete = new Set();
+  const bind = (i, el, draw) => (i ? ink[i].bind(el, draw) : draw);
   function compose() {
     root.classList.add("measure");
     const selectors = [
@@ -50,7 +55,9 @@ export function mount(root, original, signal) {
       "#freelance :is(h2,h3,small,.period)",
     ];
     selectors.forEach((sel, i) => {
-      scenes[i] = Array.from(root.querySelectorAll(sel), label);
+      scenes[i] = Array.from(root.querySelectorAll(sel), (el) =>
+        bind(i, el, label(el)),
+      );
       // Use the same handwritten type throughout the longer passages. Trace one
       // line at a time without redrawing thousands of paths on every frame.
       for (const el of roots[i].querySelectorAll(
@@ -58,15 +65,17 @@ export function mount(root, original, signal) {
       )) {
         const height = parseFloat(getComputedStyle(el).lineHeight);
         const count = Math.max(1, Math.round(el.offsetHeight / height));
-        scenes[i].push((t) => {
-          const progress = clamp(t / 3.98) * count;
-          const y = Math.floor(progress) * height;
-          const x = (progress % 1) * 100;
-          el.style.clipPath =
-            progress >= count
-              ? ""
-              : `polygon(-2% -5%,102% -5%,102% ${y}px,${x}% ${y}px,${x}% ${y + height}px,-2% ${y + height}px)`;
-        });
+        scenes[i].push(
+          bind(i, el, (t) => {
+            const progress = clamp(t / 3.98) * count;
+            const y = Math.floor(progress) * height;
+            const x = (progress % 1) * 100;
+            el.style.clipPath =
+              progress >= count
+                ? ""
+                : `polygon(-2% -5%,102% -5%,102% ${y}px,${x}% ${y}px,${x}% ${y + height}px,-2% ${y + height}px)`;
+          }),
+        );
       }
     });
     root.classList.remove("measure");
@@ -83,28 +92,24 @@ export function mount(root, original, signal) {
       "#research svg",
       "#freelance svg",
     ].forEach((sel, i) => {
-      drawings[i] = Array.from(root.querySelectorAll(sel), decorate);
+      drawings[i] = Array.from(root.querySelectorAll(sel))
+        .filter((el) => !el.closest(".workPreview"))
+        .map((el) => bind(i, el, decorate(el)));
     });
   }
-  // Work uses the same pen and brush phases on a shorter clock.
-  function sectionFrame(i, elapsed) {
-    const t = elapsed * (i === 5 ? 2.6 : [1, 3, 6, 7].includes(i) ? 1.8 : 1);
-    if ([1, 3, 6, 7].includes(i))
-      roots[i].style.setProperty("--wash", clamp((t - 3.98) / 2));
-
-    if (i === 5)
-      roots[i].style.setProperty("--writing-progress", clamp(t / 3.98));
-    if (i === 4) roots[i].style.setProperty("--tint", clamp((t - 3.98) / 2.1));
-    if (i === 3 || i === 7)
-      roots[i].style.setProperty("--trail", clamp(t / 3.8));
-    for (const f of scenes[i]) f(t);
-    for (const f of drawings[i]) f(t);
-    if (i === 0) {
-      if (t < 6.36) deskPaint(t);
-      else draw(t - 6.36);
-      $("main").style.setProperty("--accentReveal", clamp((t - 4) / 2.1));
-    }
+  function hero(t) {
+    for (const f of scenes[0]) f(t);
+    for (const f of drawings[0]) f(t);
+    if (t < 6.36) deskPaint(t);
+    else draw(t - 6.36);
+    $("main").style.setProperty("--accentReveal", clamp((t - 4) / 2.1));
+  }
+  function sectionFrame(i, now, finish = false) {
+    const state = ink[i].tick(now, finish);
+    for (const f of scenes[i]) f(now, finish);
+    for (const f of drawings[i]) f(now, finish);
     if (i === 2) {
+      const t = finish ? 6.4 : ink[i].elapsed(now);
       let done = t >= 6.36;
       shelfArt.style.opacity = done ? "1" : "0";
       wash.hidden = done;
@@ -114,46 +119,41 @@ export function mount(root, original, signal) {
         bookPaint(t);
       }
     }
-    return t >= 6.36;
+    if (i === 2 && !finish && ink[i].started && ink[i].elapsed(now) < 6.36)
+      return;
+    if (state.done) complete.add(i);
+    if (!state.active) active.delete(i);
   }
   function render(t) {
     if (!finished) {
-      sectionFrame(0, t);
+      hero(t);
       if (t >= 6.36) finished = true;
     } else if ($("figure").getBoundingClientRect().bottom > 0) draw(t - 6.36);
   }
-  // A glimpse below the current section is not a visit. Start a pending
-  // section only when scrolling brings it to the reading line below the nav.
   function visit() {
     if (reduce || scrollY <= 0) return;
+    const now = performance.now();
     const navBottom = $("header").getBoundingClientRect().bottom;
-    const readingLine = Math.min(
-      navBottom + 180,
-      Math.max(navBottom + 56, innerHeight * 0.35),
-    );
-    const atEnd =
-      scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    // A jump directly to one section should not play the entire next one.
+    const anchor =
+      location.hash === "#work"
+        ? $("#experience")
+        : document.getElementById(location.hash.slice(1));
+    const landed =
+      anchor &&
+      Math.abs(anchor.getBoundingClientRect().top - navBottom - 16) < 2;
     for (const i of scrollOrder) {
-      if (timers[i] !== null) continue;
-      const { top, bottom } = roots[i].getBoundingClientRect();
-      const reached = top <= readingLine && bottom > navBottom + 48;
-      // Short final sections cannot always reach the reading line.
-      if (reached || (atEnd && top > readingLine && top < innerHeight)) {
-        timers[i] = performance.now();
-      }
+      if (complete.has(i)) continue;
+      if (ink[i].visit(now, navBottom, landed && roots[i] !== anchor))
+        active.add(i);
     }
   }
   function scrollPaint(now) {
-    for (const i of scrollOrder) {
-      if (timers[i] === null || timers[i] === -1) continue;
-      const t = Math.max(0, now - timers[i]) / 1000;
-      if (sectionFrame(i, t)) timers[i] = -1;
-    }
+    for (const i of active) sectionFrame(i, now);
     const skipButton = $("#skip");
     const caption = finished ? "Skip animation" : "Skip intro";
     if (skipButton.textContent !== caption) skipButton.textContent = caption;
-    skipButton.hidden =
-      finished && !timers.some((v, i) => i && v !== null && v !== -1);
+    skipButton.hidden = finished && ![...active].some((i) => ink[i].started);
   }
   function loop(now) {
     if (now - last >= 32) {
@@ -167,12 +167,11 @@ export function mount(root, original, signal) {
     if (!finished) {
       finished = true;
       start = performance.now() - 6400;
-      sectionFrame(0, 6.4);
+      hero(6.4);
     }
     for (const i of scrollOrder) {
-      if (!reduce && (timers[i] === null || timers[i] === -1)) continue;
-      sectionFrame(i, 6.4);
-      timers[i] = -1;
+      if (reduce || (active.has(i) && ink[i].started))
+        sectionFrame(i, performance.now(), true);
     }
     $("#skip").hidden = true;
   }
@@ -180,10 +179,13 @@ export function mount(root, original, signal) {
     cancelAnimationFrame(frame);
     scrollTo(0, 0);
     finished = false;
-    timers.fill(null);
+    active.clear();
+    complete.clear();
+    for (const i of scrollOrder) ink[i].reset();
     start = performance.now();
     last = 0;
-    for (let i = 0; i < roots.length; i++) sectionFrame(i, 0);
+    hero(0);
+    for (const i of scrollOrder) sectionFrame(i, start);
     scrollPaint(start);
     frame = requestAnimationFrame(loop);
   }
@@ -191,10 +193,7 @@ export function mount(root, original, signal) {
   else $("#again").onclick = play;
   $("#skip").onclick = skip;
   function completeShelf() {
-    if (timers[2] !== -1) {
-      sectionFrame(2, 6.4);
-      timers[2] = -1;
-    }
+    if (!complete.has(2)) sectionFrame(2, performance.now(), true);
   }
   shelf.addEventListener("focusin", completeShelf);
   shelf.addEventListener("pointerdown", completeShelf);
@@ -265,19 +264,10 @@ export function mount(root, original, signal) {
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
         compose();
-        for (let i = 0; i < roots.length; i++)
-          sectionFrame(
-            i,
-            i === 0
-              ? finished
-                ? 7
-                : (performance.now() - start) / 1000
-              : timers[i] === -1
-                ? 7
-                : timers[i] === null
-                  ? 0
-                  : (performance.now() - timers[i]) / 1000,
-          );
+        const now = performance.now();
+        hero(finished ? 7 : (now - start) / 1000);
+        visit();
+        for (const i of scrollOrder) sectionFrame(i, now, complete.has(i));
         if ($("dialog").open) {
           noteLabels();
           notes.forEach((f) => f(7));
@@ -287,6 +277,7 @@ export function mount(root, original, signal) {
     { signal },
   );
   prepare();
+  previews(root, signal);
   if (!reduce) deskPaint = studio(false);
   ready = true;
   const target = [$("#top"), $("#work"), ...roots].find(
@@ -297,7 +288,7 @@ export function mount(root, original, signal) {
     target?.scrollIntoView();
   } else if (target || scrollY > 0) {
     // Deep links leave skipped sections pending for the return scroll.
-    for (const i of scrollOrder) sectionFrame(i, 0);
+    for (const i of scrollOrder) sectionFrame(i, performance.now());
     skip();
     target?.scrollIntoView();
     visit();
@@ -307,6 +298,17 @@ export function mount(root, original, signal) {
   }
   updateNav();
   window.addEventListener("scroll", visit, { passive: true, signal });
+  window.addEventListener("resize", visit, { passive: true, signal });
+  root.addEventListener(
+    "focusin",
+    (event) => {
+      if (!event.target.matches(":focus-visible")) return;
+      const i = scrollOrder.find((i) => roots[i].contains(event.target));
+      if (i !== undefined && !complete.has(i))
+        sectionFrame(i, performance.now(), true);
+    },
+    { signal },
+  );
   const dialog = $("dialog"),
     motion = matchMedia("(prefers-reduced-motion: reduce)");
   shelf.style.setProperty("--art", 'url("/sketchbook/shelf.png")');

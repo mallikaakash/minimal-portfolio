@@ -1,3 +1,4 @@
+import { WorkPreview } from "./WorkPreview";
 import { WritingList } from "./Notebook";
 import Image from "next/image";
 import { contracts, roles, projects, updates } from "@/content/sketchbook";
@@ -186,7 +187,7 @@ function Experience({ freelance = false }: { freelance?: boolean }) {
           <div className="job" key={job.name + job.role}>
             <CompanyStamp logo={job.logo} />
             <div className="jobTitle">
-              <h3>{job.name}</h3>
+              <WorkPreview title={job.name} kind={job.sketch} />
               <small>{job.role}</small>
               {job.period && <span className="period">{job.period}</span>}
             </div>
@@ -257,7 +258,7 @@ function Projects() {
               <div className="sheetHead">
                 <Icon />
                 <div>
-                  <h3>{project.name}</h3>
+                  <WorkPreview title={project.name} kind={project.sketch} />
                   <small>{project.period}</small>
                 </div>
               </div>

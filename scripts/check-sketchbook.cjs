@@ -59,15 +59,29 @@ async function check(browser, width) {
   if (width !== 320) {
     const visit = async (id) => {
       await page.locator("#" + id).evaluate((el) => el.scrollIntoView());
-      await page.locator("#skip").click();
+      await page.evaluate(
+        () =>
+          new Promise((resolve) =>
+            requestAnimationFrame(() => requestAnimationFrame(resolve)),
+          ),
+      );
+      const skip = page.locator("#skip");
+      if (await skip.isVisible()) await skip.click();
     };
-    const pending = (id) =>
+    const visibleFraction = async (id, fraction) =>
+      page.locator("#" + id).evaluate((el, fraction) => {
+        const box = el.getBoundingClientRect();
+        const usable =
+          innerHeight - document.querySelector("header").offsetHeight;
+        scrollBy(
+          0,
+          box.top - innerHeight + fraction * Math.min(box.height, usable),
+        );
+      }, fraction);
+    const trail = (id) =>
       page
         .locator("#" + id)
-        .evaluate(
-          (el) =>
-            getComputedStyle(el).getPropertyValue("--wash").trim() === "0",
-        );
+        .evaluate((el) => Number(el.style.getPropertyValue("--trail")));
     await visit("latest");
     await page.locator('nav a[href="#work"]').click();
     await page.waitForFunction(
@@ -76,17 +90,47 @@ async function check(browser, width) {
           .querySelector("#experience")
           .style.getPropertyValue("--wash") === "1",
     );
-    assert(
-      await pending("freelance"),
-      "Freelance started while reading Experience",
+    assert.equal(await trail("freelance"), 0);
+    await visibleFraction("freelance", 0.21);
+    await page.waitForTimeout(450);
+    assert.equal(await trail("freelance"), 0);
+    await visibleFraction("freelance", 0.33);
+    await page.waitForFunction(
+      () =>
+        Number(
+          document
+            .querySelector("#freelance")
+            .style.getPropertyValue("--trail"),
+        ) > 0,
     );
-    await visit("freelance");
-    assert(await pending("research"));
-    await visit("research");
-    assert(await pending("projects"));
-    await visit("projects");
-    await visit("writings");
-    await visit("bookshelf");
+    await page.locator("#skip").click();
+    for (const id of [
+      "experience",
+      "freelance",
+      "research",
+      "projects",
+      "writings",
+      "bookshelf",
+    ]) {
+      await visit(id);
+      const rows = page.locator(
+        "#" +
+          id +
+          " .job,#" +
+          id +
+          " .projectSheet,#" +
+          id +
+          " li,#" +
+          id +
+          " .entry",
+      );
+      for (const row of await rows.all()) {
+        await row.evaluate((el) => el.scrollIntoView({ block: "center" }));
+        await page.waitForTimeout(70);
+        if (await page.locator("#skip").isVisible())
+          await page.locator("#skip").click();
+      }
+    }
     await page.locator('nav a[href="#top"]').click();
   }
   await snapshot("home");
@@ -138,6 +182,21 @@ async function check(browser, width) {
   ]);
   assert.equal(await page.locator("#experience .job").count(), 3);
   assert.equal(await page.locator("#freelance .job").count(), 3);
+  for (const selector of [".job", ".projectSheet"]) {
+    const row = page.locator(selector).first();
+    await row.evaluate((el) => el.scrollIntoView({ block: "center" }));
+    const trigger = row.locator(".previewTrigger");
+    await page.mouse.move(2, 2);
+    await trigger.hover();
+    await row.locator(".workPreview").waitFor();
+    assert.equal(await page.locator(".spotlight").count(), 1);
+    await page.keyboard.press("Escape");
+    assert.equal(await page.locator(".workPreview:visible").count(), 0);
+    await trigger.focus();
+    await trigger.press("Enter");
+    assert.equal(await trigger.getAttribute("aria-expanded"), "true");
+    await page.keyboard.press("Escape");
+  }
   const books = page.locator(".book");
   assert.equal(await books.count(), 6);
   for (const book of await books.all()) {
