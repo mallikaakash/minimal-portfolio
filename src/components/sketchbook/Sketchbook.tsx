@@ -14,14 +14,16 @@ export function Sketchbook({
     const { signal } = controller;
     async function start() {
       const original = new Image();
-      original.src = "/sketchbook/desk.png";
+      if (mode !== "article") original.src = "/sketchbook/desk.png";
       const shelf = el.querySelector<HTMLImageElement>(".shelf img");
       const runtime =
-        mode === "portfolio" ? import("./portfolio-motion") : import("./notebook-motion");
+        mode === "portfolio"
+          ? import("./portfolio-motion")
+          : import("./notebook-motion");
       const [module] = await Promise.all([
         runtime,
         document.fonts.ready,
-        original.decode(),
+        mode === "article" ? undefined : original.decode(),
         shelf?.decode(),
       ]);
       if (!signal.aborted) module.mount(el, original, signal);

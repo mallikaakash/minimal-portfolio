@@ -81,6 +81,7 @@ Object.assign(alphabet, {
   "&": "M10 10Q0 3 4 1C10 -2 8 4 3 6C-3 11 6 12 10 5",
   $: "M9 2C2 -1 -2 5 5 5S10 11 0 9M6 0L4 11",
 });
+alphabet["—"] = alphabet["–"] = alphabet["-"];
 const glyphCache = new Map(),
   path = document.createElementNS("http://www.w3.org/2000/svg", "path");
 function glyph(char) {

@@ -132,7 +132,8 @@ export function mount(root, original, signal) {
     scrollPaint(start);
     frame = requestAnimationFrame(loop);
   }
-  $("#again").onclick = play;
+  if (reduce) $("#again").hidden = true;
+  else $("#again").onclick = play;
   $("#skip").onclick = skip;
   function completeShelf() {
     if (timers[2] !== -1) {
