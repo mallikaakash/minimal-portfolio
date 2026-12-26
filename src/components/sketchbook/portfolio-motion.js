@@ -204,9 +204,13 @@ export function mount(root, original, signal) {
 
   let resizeTimer,
     ready = false;
+  // Phone toolbars change the viewport height without reflowing the text.
+  let layoutWidth = root.clientWidth;
   window.addEventListener(
     "resize",
     () => {
+      if (layoutWidth === root.clientWidth) return;
+      layoutWidth = root.clientWidth;
       if (!ready) return;
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {

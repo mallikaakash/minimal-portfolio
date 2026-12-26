@@ -352,12 +352,16 @@ function Research() {
               </li>
               <li>
                 <strong>All India ranks</strong>
-                <p>
-                  KVPY SX (2021) · <mark>1,373</mark>
-                  <br />
-                  ICSE Class X (2019) · <mark>5</mark> with 98.88%
-                  <br />
-                  ASSET aptitude exam (2016) · <mark>1</mark>
+                <p className="ranks">
+                  <span>
+                    KVPY SX (2021) <mark>1,373</mark>
+                  </span>
+                  <span>
+                    ICSE Class X (2019) <span>98.88%</span> <mark>5</mark>
+                  </span>
+                  <span>
+                    ASSET aptitude exam (2016) <mark>1</mark>
+                  </span>
                 </p>
               </li>
             </ul>

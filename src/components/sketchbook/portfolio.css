@@ -1195,9 +1195,7 @@
     padding: 0;
     margin: 14px 0 0;
   }
-  .papers li + li {
-    margin-top: 16px;
-  }
+
   .papers strong {
     margin-bottom: 2px;
   }
@@ -1208,19 +1206,266 @@
   .papers .pub:hover {
     color: var(--blue);
   }
-  @media (max-width: 550px) {
+}
+
+/* Keep corresponding entries on the same baseline as copy wraps. */
+.portfolio {
+  .papers {
+    gap: 24px 6%;
+    padding: 24px 0 44px;
+  }
+  .papers > div {
+    gap: 15px;
+  }
+  .papers .folio {
+    width: 57px;
+    margin: 0;
+  }
+
+  .papers ul {
+    display: grid;
+    gap: 18px;
+  }
+  .ranks > span {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .ranks mark {
+    font-variant-numeric: tabular-nums;
+  }
+  .ranks span span {
+    margin-right: auto;
+    font-size: 17px;
+    color: #526073;
+  }
+  .jobTitle {
+    align-content: start;
+  }
+  .jobTitle h3,
+  .period {
+    align-self: baseline;
+  }
+  .job .workCopy {
+    align-self: start;
+  }
+  @supports (grid-template-rows: subgrid) {
+    @media (min-width: 901px) {
+      .journey {
+        row-gap: 0;
+      }
+      .track {
+        display: grid;
+        grid-template-rows: subgrid;
+        grid-row: span 4;
+      }
+      .job {
+        grid-template-rows: max-content 1fr;
+      }
+      .job:not(:last-child)::before {
+        bottom: 5px;
+      }
+    }
+    @media (min-width: 821px) {
+      .papers {
+        row-gap: 16px;
+      }
+      .papers > div {
+        display: grid;
+        grid-template-columns: 57px 1fr;
+        grid-row: span 4;
+        grid-template-rows: subgrid;
+        row-gap: inherit;
+      }
+      .papers .folio {
+        grid-row: 1/3;
+      }
+      .papers .workCopy {
+        display: contents;
+      }
+      .papers ul {
+        grid-row: span 3;
+        grid-column: 2;
+        grid-template-rows: subgrid;
+        margin: 0;
+        row-gap: inherit;
+        align-self: stretch;
+      }
+    }
+  }
+  @media (min-width: 681px) and (max-width: 1000px) {
+    .note {
+      right: 0;
+      top: -6%;
+    }
+    section {
+      padding: 38px 0 62px;
+      gap: 7%;
+    }
+    .workHead {
+      gap: 16px;
+    }
+    .jump {
+      gap: 18px;
+    }
+    .grid {
+      padding-top: 29px;
+    }
+  }
+  @media (max-width: 820px) {
     .papers > div {
       display: grid;
-      grid-template-columns: 44px 1fr;
+      grid-template-columns: 48px 1fr;
+      gap: 0 12px;
       align-items: center;
-      gap: 0 13px;
+    }
+    .papers .folio {
+      width: 48px;
     }
     .papers .workCopy {
       display: contents;
     }
     .papers ul {
+      grid-column: 2;
+      margin-top: 6px;
+    }
+    .papers {
+      gap: 28px;
+      padding: 18px 0 36px;
+    }
+    .job {
+      grid-template-columns: 48px minmax(0, 1fr);
+      column-gap: 12px;
+    }
+    .job:not(:last-child)::before {
+      left: 23px;
+      top: 56px;
+    }
+  }
+  @media (max-width: 680px) {
+    .row {
+      gap: 14px;
+    }
+    .workHead {
+      margin-bottom: 22px;
+    }
+    .workHead h2 {
+      font-size: 42px;
+    }
+    .journey,
+    .grid {
+      padding-bottom: 36px;
+    }
+    .grid {
+      padding-top: 30px;
+      gap: 30px;
+    }
+    .sheetHead > svg {
+      width: 48px;
+    }
+    .projectSheet {
+      padding: 24px 17px 17px;
+      gap: 12px;
+    }
+    #bookshelf {
+      padding: 0 0 34px;
+    }
+    .shelf {
+      width: 104%;
+      margin: 24px -2% 0;
+    }
+    footer {
+      padding-bottom: 34px;
+    }
+    figure {
+      margin-bottom: 58px;
+    }
+    figure:has(#again[hidden]) {
+      margin-bottom: 24px;
+    }
+    section {
+      padding: 18px 0 30px;
+    }
+    #about article p {
+      text-wrap: pretty;
+    }
+    .jump {
+      font-size: clamp(16px, 4.55vw, 19px);
+    }
+  }
+  @media (max-width: 550px) {
+    .journey {
+      gap: 26px;
+    }
+    .job {
+      row-gap: 9px;
+      padding-bottom: 20px;
+    }
+    .job + .job {
+      padding-top: 20px;
+      border-top: 1px dashed rgb(82 117 153 / calc(0.32 * var(--trail, 1)));
+    }
+    .jobTitle {
+      display: grid;
+      justify-content: start;
+      line-height: 1.28;
+    }
+    .period {
+      font-size: 17px;
+      margin-top: 2px;
+    }
+    .kind {
+      margin-bottom: 14px;
+    }
+    .papers {
+      gap: 24px;
+    }
+    .papers ul {
       grid-column: 1/-1;
-      margin-top: 10px;
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .papers strong {
+      line-height: 1.3;
+      margin-bottom: 3px;
+    }
+    .papers h3 {
+      align-self: center;
+    }
+    .workCopy p,
+    .workCopy .pub {
+      text-wrap: pretty;
+      line-height: 1.4;
+    }
+    .ranks > span {
+      border-bottom: 1px dashed #879ab744;
+      padding: 4px 0;
+    }
+    .ranks > span:last-child {
+      border: 0;
+    }
+    .workCopy mark {
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+  }
+  @media (max-width: 360px) {
+    .sheetHead > svg {
+      width: 40px;
+    }
+    .sheetHead h3,
+    .jobTitle h3 {
+      font-size: 23px;
+    }
+    .sheetHead {
+      gap: 9px;
+    }
+    .projectSheet {
+      padding-inline: 14px;
+    }
+    .ranks span span {
+      font-size: 15px;
     }
   }
 }
