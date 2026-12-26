@@ -44,8 +44,8 @@ async function check(browser, width) {
   );
   assert.equal(await page.locator(".job > .stamp > svg image").count(), 6);
   assert.equal(await page.locator(".projectSheet a").count(), 3);
-  const paragraphs = page.locator(".workCopy p");
-  assert.equal(await paragraphs.count(), 18);
+  const paragraphs = page.locator(".workCopy p, .workCopy .pub");
+  assert.equal(await paragraphs.count(), 24);
   assert(
     await paragraphs.evaluateAll((nodes) =>
       nodes.every(
@@ -53,12 +53,13 @@ async function check(browser, width) {
       ),
     ),
   );
-  const awards = page.locator("#research details");
-  await awards.locator("summary").click();
-  await awards.locator(".paper canvas").first().waitFor({ state: "attached" });
+  assert.equal(
+    await page.locator("#research details, #research summary").count(),
+    0,
+  );
+  assert.equal(await page.locator("#research li").count(), 6);
+  assert(await page.locator("#research .pub").isVisible());
   await fit();
-  await awards.locator("summary").press("Enter");
-  assert.equal(await page.locator("details[open]").count(), 0);
   const books = page.locator(".book");
   assert.equal(await books.count(), 6);
   for (const book of await books.all()) {

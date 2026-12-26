@@ -44,14 +44,14 @@ export function mount(root, original, signal) {
       "#experience h2,.kind,.job h3,.job small,.period",
       "#latest h2,.bulletins time,.bulletins span",
       ".workHead h2,.jump a",
-      "#research h2,.papers h3,.papers span,.pub,.papers small",
+      "#research h2,.papers h3",
     ];
     selectors.forEach((sel, i) => {
       scenes[i] = Array.from(root.querySelectorAll(sel), label);
       // Use the same handwritten type throughout the longer passages. Trace one
       // line at a time without redrawing thousands of paths on every frame.
       for (const el of roots[i].querySelectorAll(
-        ".workCopy p, .workCopy strong, .workCopy small, .projectSheet a",
+        ".workCopy p, .workCopy strong, .workCopy small, .projectSheet a, .pub",
       )) {
         const height = parseFloat(getComputedStyle(el).lineHeight);
         const count = Math.max(1, Math.round(el.offsetHeight / height));
@@ -85,7 +85,7 @@ export function mount(root, original, signal) {
   // Work uses the same pen and brush phases on a shorter clock.
   function sectionFrame(i, elapsed) {
     const t = elapsed * (i === 5 ? 2.6 : [1, 3, 6].includes(i) ? 1.8 : 1);
-    if (i === 1 || i === 3)
+    if (i === 1 || i === 3 || i === 6)
       roots[i].style.setProperty("--wash", clamp((t - 3.98) / 2));
 
     if (i === 4) roots[i].style.setProperty("--tint", clamp((t - 3.98) / 2.1));
@@ -189,15 +189,6 @@ export function mount(root, original, signal) {
     }
     tick(begin);
   }
-  const awards = $("#research details");
-  function inkAwards() {
-    if (!awards.open) return;
-    for (const el of awards.querySelectorAll(
-      ".paper p, .paper small, .paper b, .paper a",
-    ))
-      label(el)(7);
-  }
-  awards.addEventListener("toggle", inkAwards, { signal });
   const navLinks = [...root.querySelectorAll('header nav a[href^="#"]')];
   function updateNav() {
     const id =
@@ -220,7 +211,6 @@ export function mount(root, original, signal) {
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
         compose();
-        inkAwards();
         for (let i = 0; i < 7; i++)
           sectionFrame(
             i,

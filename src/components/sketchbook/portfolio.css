@@ -686,82 +686,10 @@
     border-top: 2px solid var(--blue);
     transform: rotate(-2deg);
   }
-  summary {
-    list-style: none;
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    cursor: pointer;
-    min-height: 86px;
-  }
-  summary::-webkit-details-marker {
-    display: none;
-  }
-  summary svg {
-    transition: transform 0.25s;
-  }
-  summary:hover > svg:first-child {
-    transform: rotate(-7deg);
-  }
-  summary .cross {
-    width: 22px;
-    height: 22px;
-    flex: none;
-    color: var(--blue);
-  }
-  details[open] summary .cross {
-    transform: rotate(45deg);
-  }
-  .paper {
-    background:
-      repeating-linear-gradient(transparent 0 29px, #879ab738 29px 30px),
-      #fffbec;
-    padding: 35px 19px 18px;
-    margin: 17px 0 10px;
-    box-shadow:
-      0 3px 7px #4532181c,
-      1px 1px #eadfc6;
-    position: relative;
-    animation: openNote 0.14s ease-out;
-  }
-  .paper:before {
-    content: "";
-    position: absolute;
-    left: 37%;
-    top: -8px;
-    background: #edcd77a1;
-    width: 26%;
-    height: 18px;
-    transform: rotate(-4deg);
-  }
-  .paper p,
-  .paper small,
-  .paper b,
-  .paper a {
-    display: block;
-    font: 20px/30px Hand;
-    margin: 0 0 30px;
-    text-wrap: initial;
-    max-width: none;
-  }
-  .paper p:last-child,
-  .paper a {
-    margin-bottom: 0;
-  }
-  .paper a,
-  .paper b {
-    color: var(--blue);
-  }
-  .paper a,
   footer a {
     text-decoration: underline;
     text-underline-offset: 5px;
     text-decoration-thickness: 1px;
-  }
-}
-@keyframes openNote {
-  from {
-    opacity: 0.85;
   }
 }
 .portfolio {
@@ -786,9 +714,6 @@
     .box {
       padding: 5px 6px;
     }
-    .paper {
-      padding: 35px 14px 18px;
-    }
     .logo {
       font-size: 27px;
     }
@@ -808,11 +733,6 @@
       padding: 4px;
     }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .paper {
-      animation: none;
-    }
-  }
   #work,
   #latest,
   #research {
@@ -823,8 +743,7 @@
   .bulletins a,
   .workHead,
   .jump,
-  .papers > div,
-  .papers summary {
+  .papers > div {
     display: flex;
     align-items: center;
   }
@@ -929,27 +848,12 @@
   }
   .folio {
     flex: none;
-    width: 76px;
+    width: 60px;
     margin-top: 4px;
-  }
-  .papers span,
-  .pub {
-    display: block;
-    font-size: 21px;
-    line-height: 1.5;
-    margin: 6px 0;
   }
   .pub {
     color: var(--blue);
     text-decoration-color: #9fb3cf;
-  }
-  .papers summary {
-    min-height: 44px;
-    gap: 10px;
-    color: var(--blue);
-  }
-  .papers summary span {
-    font-size: 19px;
   }
   @media (max-width: 950px) {
     .notice {
@@ -1024,10 +928,6 @@
     .folio {
       width: 44px;
     }
-    .pub,
-    .papers span {
-      font-size: 19px;
-    }
   }
 }
 
@@ -1086,6 +986,7 @@
     align-items: baseline;
     justify-content: space-between;
   }
+  .papers h3,
   .jobTitle h3,
   .sheetHead h3 {
     font: 29px/1.2 Title;
@@ -1103,12 +1004,13 @@
   .job .workCopy {
     grid-column: 2;
   }
+  .workCopy .pub,
   .workCopy p,
   .workCopy strong,
   .workCopy small,
   .projectSheet a {
     display: block;
-    font: 20px/1.34 Hand;
+    font: 19px/1.4 Hand;
     text-wrap: pretty;
     max-width: none;
     margin: 0;
@@ -1126,6 +1028,7 @@
       )
       left center / calc(100% * var(--wash, 1)) 100% no-repeat;
   }
+  .papers > div:first-child mark,
   .track + .track mark {
     background-image: linear-gradient(
       179deg,
@@ -1211,7 +1114,7 @@
     font-size: 18px;
   }
   .workCopy strong {
-    font-size: 21px;
+    font-size: 20px;
     color: var(--blue);
     margin-bottom: 7px;
   }
@@ -1264,6 +1167,7 @@
       order: 0;
       font-size: 19px;
     }
+    .papers h3,
     .jobTitle h3 {
       font-size: 26px;
     }
@@ -1281,6 +1185,42 @@
     }
     .workCopy p {
       font-size: 19px;
+    }
+  }
+}
+
+.portfolio {
+  .papers ul {
+    list-style: none;
+    padding: 0;
+    margin: 14px 0 0;
+  }
+  .papers li + li {
+    margin-top: 16px;
+  }
+  .papers strong {
+    margin-bottom: 2px;
+  }
+  .papers .pub {
+    color: var(--ink);
+    text-decoration-color: #87a8d2;
+  }
+  .papers .pub:hover {
+    color: var(--blue);
+  }
+  @media (max-width: 550px) {
+    .papers > div {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      align-items: center;
+      gap: 0 13px;
+    }
+    .papers .workCopy {
+      display: contents;
+    }
+    .papers ul {
+      grid-column: 1/-1;
+      margin-top: 10px;
     }
   }
 }

@@ -287,18 +287,37 @@ function Research() {
             <path fill="#ffdb84" d="M60 5L58 23L78 22Z" />
             <path d="M27 17L49 18M26 26L44 27M26 36L64 38M29 47L28 65L62 67M32 60L41 53L50 57L62 46" />
           </svg>
-          <div>
-            <h3>Published paper</h3>
-            <a
-              className="pub"
-              href="https://ieeexplore.ieee.org/document/10641651"
-              target="_blank"
-              rel="noopener"
-            >
-              QGAPHnet: QGA Based Hybrid QLSTM Model for Soil Moisture
-              Estimation
-            </a>
-            <small>IEEE IGARSS 2024, Athens</small>
+          <div className="workCopy">
+            <h3>Research &amp; grants</h3>
+            <ul>
+              <li>
+                <strong>IEEE IGARSS 2024 · Athens</strong>
+                <a
+                  className="pub"
+                  href="https://ieeexplore.ieee.org/document/10641651"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  QGAPHnet: QGA Based Hybrid QLSTM Model for Soil Moisture
+                  Estimation
+                </a>
+              </li>
+              <li>
+                <strong>IEEE IGARSS 2025</strong>
+                <p>
+                  My paper was accepted, and I received a{" "}
+                  <mark>fully funded travel grant</mark> and a registration fee
+                  waiver.
+                </p>
+              </li>
+              <li>
+                <strong>0G Labs</strong>
+                <p>
+                  I received two grants totaling about <mark>₹60,000</mark> to
+                  build a vector database.
+                </p>
+              </li>
+            </ul>
           </div>
         </div>
         <div>
@@ -314,38 +333,34 @@ function Research() {
               d="M40 15L46 27L60 29L50 38L52 51L41 44L29 51L31 37L21 28L35 27Z"
             />
           </svg>
-          <div>
-            <h3>Highlights</h3>
-            <span>
-              IEEE IGARSS 2025 paper acceptance, fully funded travel and
-              registration waiver.
-            </span>
-            <details name="work-notes">
-              <summary>
-                <span>More awards</span>
-                <svg className="cross" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M3 13Q12 12 21 12M12 3L13 21" />
-                </svg>
-              </summary>
-              <div className="paper">
+          <div className="workCopy">
+            <h3>Awards &amp; ranks</h3>
+            <ul>
+              <li>
+                <strong>SUI Overflow 2025</strong>
                 <p>
-                  Two 0G Labs grants totaling about INR 60,000 for a vector
-                  database project.
+                  WalGraph took <mark>second place</mark> in the Programmable
+                  Storage track.
                 </p>
+              </li>
+              <li>
+                <strong>KukuFM National Project K 2025</strong>
                 <p>
-                  WalGraph placed second in the Programmable Storage track at
-                  SUI Overflow 2025.
+                  KathaAI placed <mark>second</mark> among more than 150 teams
+                  at the national hackathon.
                 </p>
+              </li>
+              <li>
+                <strong>All India ranks</strong>
                 <p>
-                  KathaAI placed second at the KukuFM National Project K
-                  hackathon in 2025.
+                  KVPY SX (2021) · <mark>1,373</mark>
+                  <br />
+                  ICSE Class X (2019) · <mark>5</mark> with 98.88%
+                  <br />
+                  ASSET aptitude exam (2016) · <mark>1</mark>
                 </p>
-                <p>
-                  All India ranks: 1373 in KVPY SX in 2021, 5 in ICSE Class X in
-                  2019 and 1 in the ASSET aptitude exam in 2016.
-                </p>
-              </div>
-            </details>
+              </li>
+            </ul>
           </div>
         </div>
       </div>
