@@ -30,3 +30,13 @@ Set `PREVIEW_URL` for a different local port or `CAPTURE` for a screenshot direc
 ## License
 
 MIT
+
+## Company marks
+
+Local copies in `public/sketchbook/logos` identify employers and clients. The marks belong to their respective owners.
+
+- [Wells Fargo via Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Wells_Fargo_Logo_(2020).svg)
+- [NeoSapien](https://neosapien.ai/favicon.svg)
+- [SetConnect](https://www.setconnectglobal.io/images/setconnect-logo.png)
+- [Attenomics Labs](https://github.com/Attenomics-Labs)
+- [On The Record](https://ontherecord.tech/favicon.ico)
