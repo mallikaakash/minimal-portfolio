@@ -122,18 +122,37 @@ export function mount(root, original, signal) {
       if (t >= 6.36) finished = true;
     } else if ($("figure").getBoundingClientRect().bottom > 0) draw(t - 6.36);
   }
+  // A glimpse below the current section is not a visit. Start a pending
+  // section only when scrolling brings it to the reading line below the nav.
+  function visit() {
+    if (reduce || scrollY <= 0) return;
+    const navBottom = $("header").getBoundingClientRect().bottom;
+    const readingLine = Math.min(
+      navBottom + 180,
+      Math.max(navBottom + 56, innerHeight * 0.35),
+    );
+    const atEnd =
+      scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    for (const i of scrollOrder) {
+      if (timers[i] !== null) continue;
+      const { top, bottom } = roots[i].getBoundingClientRect();
+      const reached = top <= readingLine && bottom > navBottom + 48;
+      // Short final sections cannot always reach the reading line.
+      if (reached || (atEnd && top > readingLine && top < innerHeight)) {
+        timers[i] = performance.now();
+      }
+    }
+  }
   function scrollPaint(now) {
     for (const i of scrollOrder) {
-      if (timers[i] === -1) continue;
-      if (timers[i] === null) {
-        const rect = roots[i].getBoundingClientRect();
-        if (rect.top >= innerHeight - 20) continue;
-        timers[i] = now;
-      }
-      const t = (now - timers[i]) / 1000;
+      if (timers[i] === null || timers[i] === -1) continue;
+      const t = Math.max(0, now - timers[i]) / 1000;
       if (sectionFrame(i, t)) timers[i] = -1;
     }
-    $("#skip").hidden =
+    const skipButton = $("#skip");
+    const caption = finished ? "Skip animation" : "Skip intro";
+    if (skipButton.textContent !== caption) skipButton.textContent = caption;
+    skipButton.hidden =
       finished && !timers.some((v, i) => i && v !== null && v !== -1);
   }
   function loop(now) {
@@ -145,9 +164,16 @@ export function mount(root, original, signal) {
     frame = requestAnimationFrame(loop);
   }
   function skip() {
-    finished = true;
-    timers.fill(-1);
-    for (let i = 0; i < roots.length; i++) sectionFrame(i, 6.4);
+    if (!finished) {
+      finished = true;
+      start = performance.now() - 6400;
+      sectionFrame(0, 6.4);
+    }
+    for (const i of scrollOrder) {
+      if (!reduce && (timers[i] === null || timers[i] === -1)) continue;
+      sectionFrame(i, 6.4);
+      timers[i] = -1;
+    }
     $("#skip").hidden = true;
   }
   function play() {
@@ -263,46 +289,24 @@ export function mount(root, original, signal) {
   prepare();
   if (!reduce) deskPaint = studio(false);
   ready = true;
-  function restoreAnchor() {
+  const target = [$("#top"), $("#work"), ...roots].find(
+    (el) => "#" + el.id === location.hash,
+  );
+  if (reduce) {
     skip();
-    const target = document.getElementById(location.hash.slice(1));
-    if (!reduce && target?.closest("#work,#writings")) {
-      for (const i of scrollOrder.slice(1)) {
-        if (
-          target.id === "work" ||
-          roots[i] === target ||
-          target.compareDocumentPosition(roots[i]) &
-            Node.DOCUMENT_POSITION_FOLLOWING
-        ) {
-          timers[i] = null;
-          sectionFrame(i, 0);
-        }
-      }
-    }
     target?.scrollIntoView();
-    updateNav();
-    if (!reduce) {
-      start = performance.now() - 6400;
-      frame = requestAnimationFrame(loop);
-    }
-  }
-  if (
-    [
-      "#work",
-      "#experience",
-      "#freelance",
-      "#projects",
-      "#research",
-      "#writings",
-      "#latest",
-      "#top",
-    ].includes(location.hash)
-  )
-    restoreAnchor();
-  else if (reduce) {
+  } else if (target || scrollY > 0) {
+    // Deep links leave skipped sections pending for the return scroll.
+    for (const i of scrollOrder) sectionFrame(i, 0);
     skip();
-    $("#again").hidden = true;
-  } else play();
+    target?.scrollIntoView();
+    visit();
+    frame = requestAnimationFrame(loop);
+  } else {
+    play();
+  }
+  updateNav();
+  window.addEventListener("scroll", visit, { passive: true, signal });
   const dialog = $("dialog"),
     motion = matchMedia("(prefers-reduced-motion: reduce)");
   shelf.style.setProperty("--art", 'url("/sketchbook/shelf.png")');

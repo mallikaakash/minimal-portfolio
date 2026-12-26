@@ -56,6 +56,39 @@ async function check(browser, width) {
     await page.locator("#again").click();
     await page.locator("#skip").click();
   }
+  if (width !== 320) {
+    const visit = async (id) => {
+      await page.locator("#" + id).evaluate((el) => el.scrollIntoView());
+      await page.locator("#skip").click();
+    };
+    const pending = (id) =>
+      page
+        .locator("#" + id)
+        .evaluate(
+          (el) =>
+            getComputedStyle(el).getPropertyValue("--wash").trim() === "0",
+        );
+    await visit("latest");
+    await page.locator('nav a[href="#work"]').click();
+    await page.waitForFunction(
+      () =>
+        document
+          .querySelector("#experience")
+          .style.getPropertyValue("--wash") === "1",
+    );
+    assert(
+      await pending("freelance"),
+      "Freelance started while reading Experience",
+    );
+    await visit("freelance");
+    assert(await pending("research"));
+    await visit("research");
+    assert(await pending("projects"));
+    await visit("projects");
+    await visit("writings");
+    await visit("bookshelf");
+    await page.locator('nav a[href="#top"]').click();
+  }
   await snapshot("home");
   assert.equal(await page.evaluate(() => window.exposedFont), false);
   assert.equal(
