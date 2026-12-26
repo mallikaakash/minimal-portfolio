@@ -122,7 +122,7 @@ async function check(browser, width) {
           id +
           " .job,#" +
           id +
-          " .projectSheet,#" +
+          " .projectRow,#" +
           id +
           " li,#" +
           id +
@@ -144,9 +144,9 @@ async function check(browser, width) {
     0,
   );
   assert.equal(await page.locator(".job > .stamp > svg image").count(), 6);
-  assert.equal(await page.locator(".projectSheet a").count(), 3);
+  assert.equal(await page.locator(".projectRow a").count(), 5);
   const paragraphs = page.locator(".workCopy p, .workCopy .pub");
-  assert.equal(await paragraphs.count(), 25);
+  assert.equal(await paragraphs.count(), 23);
   assert(
     await paragraphs.evaluateAll((nodes) =>
       nodes.every(
@@ -203,8 +203,8 @@ async function check(browser, width) {
     await title.click();
     assert.equal(await page.locator(".workPreview:visible").count(), 0);
   }
-  assert.equal(await page.locator(".projectSheet .workPreview").count(), 3);
-  for (const row of await page.locator(".projectSheet").all()) {
+  assert.equal(await page.locator(".projectRow .workPreview").count(), 4);
+  for (const row of await page.locator(".projectRow").all()) {
     await row.evaluate((el) => el.scrollIntoView({ block: "center" }));
     const trigger = row.locator(".previewTrigger");
     await page.mouse.move(2, 2);
@@ -217,7 +217,7 @@ async function check(browser, width) {
     assert.ok(bounds.x >= 0 && bounds.y >= 0);
     assert.ok(bounds.x + bounds.width <= page.viewportSize().width);
     assert.ok(bounds.y + bounds.height <= page.viewportSize().height);
-    assert.equal(await page.locator(".spotlight").count(), 1);
+    assert.ok(bounds.width <= 326);
     await page.keyboard.press("Escape");
     assert.equal(await page.locator(".workPreview:visible").count(), 0);
     await trigger.focus();

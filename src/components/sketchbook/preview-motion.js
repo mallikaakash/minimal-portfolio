@@ -13,7 +13,6 @@ export function previews(root, signal) {
       .querySelector(".previewTrigger")
       .setAttribute("aria-expanded", "false");
     current.classList.remove("spotlight");
-    current.parentElement.classList.remove("previewing");
     current = null;
     pinned = false;
   };
@@ -36,11 +35,11 @@ export function previews(root, signal) {
       root.querySelector("header").getBoundingClientRect().bottom + 10;
     const h = preview.offsetHeight,
       w = preview.offsetWidth;
-    // Place the print beside the active card when there is enough room.
+    // Place the print beside the active row when there is enough room.
     // Otherwise use the larger gap above or below it.
     const gap = 18;
     const bottom = innerHeight - 12;
-    let x = box.left + (box.width - w) / 2;
+    let x = innerWidth > 720 ? box.left : box.left + (box.width - w) / 2;
     let y = box.top + (box.height - h) / 2;
     if (box.right + gap + w <= innerWidth - 12) {
       x = box.right + gap;
@@ -56,12 +55,11 @@ export function previews(root, signal) {
     preview.style.left = Math.max(12, Math.min(x, innerWidth - w - 12)) + "px";
     preview.style.top = Math.max(top, Math.min(y, bottom - h)) + "px";
     row.classList.add("spotlight");
-    row.parentElement.classList.add("previewing");
   }
-  for (const row of root.querySelectorAll(".projectSheet")) {
+  for (const row of root.querySelectorAll(".projectRow")) {
     const button = row.querySelector(".previewTrigger");
-    // Scrolling can put a card under a stationary mouse. Only an actual
-    // pointer movement starts a hover, including one inside that same card.
+    // Scrolling can put a row under a stationary mouse. Only an actual
+    // pointer movement starts a hover, including one inside that same row.
     row.addEventListener(
       "pointermove",
       (e) => {

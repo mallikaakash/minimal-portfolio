@@ -91,6 +91,15 @@ export const contracts = [
 ];
 export const projects = [
   {
+    name: "GenRec",
+    preview: "genrec" as const,
+    period: "September 2026",
+    about:
+      "I reproduced Netflix’s recommender with Qwen2.5-0.5B. Fixing training and prompt truncation raised mean reciprocal rank by 26% on Amazon Beauty. Warm GPU requests take 23 ms.",
+    url: "https://github.com/mallikaakash/genrec",
+    notes: "/blog/Genrec",
+  },
+  {
     name: "WalGraph",
     preview: "graph" as const,
     period: "March 2025",

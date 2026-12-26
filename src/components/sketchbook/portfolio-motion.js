@@ -46,7 +46,7 @@ export function mount(root, original, signal) {
     root.classList.add("measure");
     const selectors = [
       "header .logo,header nav a,.note,#again,.hi,h1,.role,article p,.resume",
-      "#projects h2,#projects h3,.sheetHead small",
+      "#projects h2,#projects h3,.projectTitle small",
       "#bookshelf h2,#bookshelf .intro,.random",
       "#experience :is(h2,h3,small,.period)",
       "#latest h2,.bulletins time,.bulletins span",
@@ -61,7 +61,7 @@ export function mount(root, original, signal) {
       // Use the same handwritten type throughout the longer passages. Trace one
       // line at a time without redrawing thousands of paths on every frame.
       for (const el of roots[i].querySelectorAll(
-        ".workCopy p, .workCopy strong, .workCopy small, .projectSheet a, .pub",
+        ".workCopy p, .workCopy strong, .workCopy small, .projectRow a, .pub",
       )) {
         const height = parseFloat(getComputedStyle(el).lineHeight);
         const count = Math.max(1, Math.round(el.offsetHeight / height));

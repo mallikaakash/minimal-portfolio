@@ -207,98 +207,35 @@ function Experience({ freelance = false }: { freelance?: boolean }) {
     </div>
   );
 }
-const stickers = [
-  function Sticker0() {
-    return (
-      <svg viewBox="0 0 90 80">
-        <path d="M13 25L46 10L76 31L54 67L16 56Z M13 25L54 67L46 10L16 56L76 31Z" />
-        <g fill="#a1caef">
-          <circle cx="13" cy="25" r="8" />
-          <circle cx="46" cy="10" r="8" />
-          <circle cx="76" cy="31" r="9" />
-          <circle cx="54" cy="67" r="8" />
-          <circle cx="16" cy="56" r="7" />
-        </g>
-      </svg>
-    );
-  },
-  function Sticker1() {
-    return (
-      <svg viewBox="0 0 90 80">
-        <path
-          fill="#ffdf85"
-          d="M3 20Q25 17 44 27Q57 15 84 14L87 61Q63 59 45 71Q23 62 5 66Z"
-        />
-        <path
-          fill="#fffdf6"
-          d="M7 12Q29 11 44 24Q59 11 80 8L82 55Q62 55 45 66Q27 55 9 59Z"
-        />
-        <path d="M44 24L45 66M15 24Q28 24 36 30M16 33L35 38M17 41L29 44M53 30L72 22M53 39L74 31M54 48L68 42" />
-      </svg>
-    );
-  },
-  function Sticker2() {
-    return (
-      <svg viewBox="0 0 90 80">
-        <path
-          fill="#c4dec4"
-          d="M3 24L29 17L55 24L83 14L87 62L58 72L32 65L6 72Z"
-        />
-        <path d="M29 17L32 65M55 24L58 72" />
-        <path strokeDasharray="4 5" d="M14 57Q26 30 40 49T69 37" />
-        <path fill="#f29877" d="M68 43Q45 19 59 10C78 -4 92 20 68 43Z" />
-        <circle fill="#fffdf5" cx="68" cy="20" r="5" />
-      </svg>
-    );
-  },
-];
 function Projects() {
   return (
     <div id="projects" className="paint">
       <SectionTitle number={4} title="Projects" />
-      <div className="genrec workCopy">
-        <h3>GenRec</h3>
-        <p>
-          I reproduced Netflix’s recommendation model with Qwen2.5-0.5B. Fixing
-          the training objective and a bug that cut off half the prompt raised
-          mean reciprocal rank by <mark>26%</mark> on Amazon Beauty, with the
-          same training budget.
-        </p>
-        <p>
-          The GPU service scores the catalogue in <mark>23 ms</mark> on warm
-          requests. I can add new items without retraining the model.
-        </p>
-        <p>
-          <Link href="/blog/Genrec">Read my experiment notes</Link> ·{" "}
-          <a href="https://github.com/mallikaakash/genrec">View on GitHub</a>
-        </p>
-      </div>
-      <div className="grid">
-        {projects.map((project, index) => {
-          const Icon = stickers[index] ?? stickers[0];
-          return (
-            <div className="projectSheet" key={project.name}>
-              <div className="sheetHead">
-                <Icon />
-                <div>
-                  <WorkPreview title={project.name} kind={project.preview} />
-                  <small>{project.period}</small>
-                </div>
-              </div>
-              <div className="workCopy">
-                <p>{project.about}</p>
-              </div>
-              <a
-                href={project.url}
-                target="_blank"
-                rel="noopener"
-                aria-label={project.name + " on GitHub"}
-              >
-                View on GitHub
-              </a>
+      <div className="projectList">
+        {projects.map((project) => (
+          <div className="projectRow" key={project.name}>
+            <div className="projectTitle">
+              <WorkPreview title={project.name} kind={project.preview} />
+              <small>{project.period}</small>
             </div>
-          );
-        })}
+            <div className="workCopy">
+              <p>{project.about}</p>
+              <div className="projectLinks">
+                <a
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener"
+                  aria-label={project.name + " on GitHub"}
+                >
+                  GitHub
+                </a>
+                {project.notes && (
+                  <Link href={project.notes}>Experiment notes</Link>
+                )}
+              </div>
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   );

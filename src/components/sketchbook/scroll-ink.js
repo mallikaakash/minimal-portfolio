@@ -1,7 +1,7 @@
 import { clamp, ease } from "./lettering";
 
 const between = (a, b) => a + Math.random() * (b - a);
-const rowSelector = ".job,.genrec,.projectSheet,.bulletins a,.papers li,.entry";
+const rowSelector = ".job,.projectRow,.bulletins a,.papers li,.entry";
 
 // Sample each gesture once. A redraw or phone rotation must not reshuffle it.
 function gesture(delay, duration) {
@@ -45,14 +45,14 @@ export function scrollInk(section) {
     if (el.matches(".chapter svg,.pinArt")) return gesture(0, between(1, 1.6));
     if (el.matches("h3,.name,.bulletins span"))
       return gesture(name, between(0.86, 1.34));
-    if (el.matches(".stamp,.sheetHead svg,.folio"))
+    if (el.matches(".stamp,.folio"))
       return gesture(between(0.02, 0.38), between(1.35, 2.16));
     if (el.matches(".jobTitle small"))
       return gesture(role, between(0.86, 1.32));
-    if (el.matches(".period, .sheetHead small, time"))
+    if (el.matches(".period, .projectTitle small, time"))
       return gesture(between(0.31, 1.1), between(0.82, 1.3));
     if (el.matches("strong")) return gesture(name, between(0.74, 1.15));
-    if (el.matches(".projectSheet a,.writingLinks a"))
+    if (el.matches(".projectRow a,.writingLinks a"))
       return gesture(between(0.8, 1.2), 1.32);
     const second = el.matches("p + p");
     return gesture(

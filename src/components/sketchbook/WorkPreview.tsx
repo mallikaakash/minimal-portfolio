@@ -1,15 +1,23 @@
 import Image from "next/image";
 
 const captures = {
+  genrec: {
+    height: 675,
+    caption: "Experiment notes",
+    alt: "GenRec experiment notes on reproducing the Netflix recommender",
+  },
   graph: {
+    caption: "Graph editor",
     height: 671,
     alt: "WalGraph editor showing an imported graph and its selected relationship",
   },
   story: {
+    caption: "KathaAI homepage",
     height: 675,
     alt: "KathaAI homepage with the Start Creating Now action beside a typewriter",
   },
   rides: {
+    caption: "Driver dashboard",
     height: 580,
     alt: "NammaYatri driver dashboard showing a sample ride request and pickup details",
   },
@@ -44,6 +52,7 @@ export function WorkPreview({
           loading="eager"
           unoptimized
         />
+        <span>{captures[kind].caption}</span>
       </div>
     </>
   );
