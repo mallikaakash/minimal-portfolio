@@ -38,18 +38,26 @@ async function check(browser, width) {
     await page.locator("#skip").click();
   }
   await snapshot("home");
-  const ds = page.locator("details");
-  assert.equal(await ds.count(), 10);
-  for (let i of [0, 2, 3, 4, 5, 6, 7, 8, 9, 1]) {
-    const d = ds.nth(i);
-    await d.locator("summary").click();
-    assert.equal(await page.locator("details[open]").count(), 1);
-    assert(
-      await d.evaluate((el) => el.open && !!el.querySelector(".paper canvas")),
-    );
-    await fit();
-  }
-  await ds.nth(1).locator("summary").press("Enter");
+  assert.equal(
+    await page.locator("#experience details,#projects details").count(),
+    0,
+  );
+  assert.equal(await page.locator(".job > .stamp > svg image").count(), 6);
+  assert.equal(await page.locator(".projectSheet a").count(), 3);
+  const paragraphs = page.locator(".workCopy p");
+  assert.equal(await paragraphs.count(), 18);
+  assert(
+    await paragraphs.evaluateAll((nodes) =>
+      nodes.every(
+        (el) => el.offsetHeight && getComputedStyle(el).clipPath === "none",
+      ),
+    ),
+  );
+  const awards = page.locator("#research details");
+  await awards.locator("summary").click();
+  await awards.locator(".paper canvas").first().waitFor({ state: "attached" });
+  await fit();
+  await awards.locator("summary").press("Enter");
   assert.equal(await page.locator("details[open]").count(), 0);
   const books = page.locator(".book");
   assert.equal(await books.count(), 6);

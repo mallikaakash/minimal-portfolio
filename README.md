@@ -25,7 +25,7 @@ npx playwright install chromium
 node scripts/check-sketchbook.cjs
 ```
 
-Set `PREVIEW_URL` for a different local port or `CAPTURE` for a screenshot directory. The tests exercise the current ten work notes, six sample books and three entries at desktop and phone widths, including reduced motion.
+Set `PREVIEW_URL` for a different local port or `CAPTURE` for a screenshot directory. The tests exercise the six roles, three projects, awards note, six sample books and three entries at desktop and phone widths, including reduced motion.
 
 ## License
 
