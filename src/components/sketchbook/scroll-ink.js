@@ -1,7 +1,7 @@
 import { clamp, ease } from "./lettering";
 
 const between = (a, b) => a + Math.random() * (b - a);
-const rowSelector = ".job,.projectSheet,.bulletins a,.papers li,.entry";
+const rowSelector = ".job,.genrec,.projectSheet,.bulletins a,.papers li,.entry";
 
 // Sample each gesture once. A redraw or phone rotation must not reshuffle it.
 function gesture(delay, duration) {

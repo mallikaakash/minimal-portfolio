@@ -37,7 +37,7 @@ export function mount(root, original, signal) {
   ];
   const scenes = [],
     drawings = [];
-  const scrollOrder = [4, 3, 7, 6, 1, 5, 2];
+  const scrollOrder = [3, 7, 6, 1, 5, 4, 2];
   const ink = roots.map((section, i) => (i ? scrollInk(section) : null));
   const active = new Set(),
     complete = new Set();
@@ -235,7 +235,7 @@ export function mount(root, original, signal) {
   const navLinks = [...root.querySelectorAll('header nav a[href^="#"]')];
   function updateNav() {
     const id =
-      ["writings", "work", "latest"].find(
+      ["latest", "writings", "work"].find(
         (id) =>
           document.getElementById(id).getBoundingClientRect().top <
           Math.max(innerHeight * 0.35, $("header").offsetHeight + 40),

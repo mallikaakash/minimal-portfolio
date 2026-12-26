@@ -916,11 +916,6 @@
   .job:nth-child(odd) > .stamp {
     transform: rotate(4deg);
   }
-  @media (prefers-reduced-motion: no-preference) {
-    .job:hover > .stamp {
-      transform: rotate(0) scale(1.09);
-    }
-  }
   .jobTitle {
     display: flex;
     flex-wrap: wrap;
@@ -1193,7 +1188,7 @@
       .papers > div {
         display: grid;
         grid-template-columns: 57px 1fr;
-        grid-row: span 4;
+        grid-row: span 5;
         grid-template-rows: subgrid;
         row-gap: inherit;
       }
@@ -1204,7 +1199,7 @@
         display: contents;
       }
       .papers ul {
-        grid-row: span 3;
+        grid-row: span 4;
         grid-column: 2;
         grid-template-rows: subgrid;
         margin: 0;
@@ -1541,29 +1536,6 @@
   .previewing > :not(.spotlight) {
     opacity: 0.46;
   }
-  @media (hover: hover) and (pointer: fine) {
-    .job {
-      transition: opacity 0.24s ease;
-    }
-    .track:has(.job:hover) .job:not(:hover) {
-      opacity: 0.65;
-    }
-    .job:hover {
-      z-index: 1;
-    }
-    .job:hover:after {
-      content: "";
-      position: absolute;
-      inset: -10px -12px 14px;
-      background: #fffdf7;
-      z-index: -1;
-      box-shadow: 1px 5px 19px #624d2924;
-      border-radius: 8px 4px 10px 5px;
-    }
-    .job:hover:last-child:after {
-      bottom: -10px;
-    }
-  }
   .spotlight {
     z-index: 8;
   }
@@ -1592,7 +1564,9 @@
     box-sizing: border-box;
     padding: 6px;
     background: #fffef9;
-    box-shadow: 0 12px 30px #39280538, 0 2px 5px #57472224;
+    box-shadow:
+      0 12px 30px #39280538,
+      0 2px 5px #57472224;
     border: 1px solid #dfd8c6;
     border-radius: 6px;
     transform: rotate(var(--angle));
@@ -1628,5 +1602,28 @@
 @media (hover: none) {
   .portfolio .previewTrigger {
     border-bottom: 1px dotted #6687ac88;
+  }
+}
+
+.portfolio {
+  #about article p.education {
+    font-size: 19px;
+    color: #425777;
+    margin-top: 12px;
+  }
+  .genrec {
+    margin: 22px 0 6px;
+    padding-left: 18px;
+    border-left: 3px solid #e9a58c;
+    max-width: 85ch;
+  }
+  .genrec h3 {
+    font: 29px/1.2 Title;
+    margin-bottom: 6px;
+  }
+  .genrec a {
+    color: var(--blue);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 }

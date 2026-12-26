@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { WorkPreview } from "./WorkPreview";
 import { WritingList } from "./Notebook";
 import Image from "next/image";
@@ -15,9 +16,9 @@ function Header() {
             <path d="M1 5Q30 0 69 3M7 6L58 5" />
           </svg>
         </a>
-        <a href="#latest">Latest</a>
         <a href="#work">Work</a>
         <a href="#writings">Writings</a>
+        <a href="#latest">Latest</a>
         <a className="box" href="mailto:aakashmallik7777@gmail.com">
           <svg preserveAspectRatio="none" viewBox="0 0 140 48">
             <path d="M3 4Q70 0 137 3L139 44Q77 47 2 45L3 2M7 46L60 47" />
@@ -62,8 +63,13 @@ function Introduction() {
         </div>
         <div className="role paint">Generalist Engineer</div>
         <p className="paint">
-          I build capital markets software at <em>Wells Fargo</em>. After hours,
-          I explore the AI stack, from GPU programming to serving LLMs.
+          At <em>Wells Fargo</em>, I build software for debt capital markets and
+          tools that automate testing and code review. After hours, I explore
+          how language models learn and how to run them efficiently on GPUs.
+        </p>
+        <p className="paint education">
+          I studied Electrical and Electronics Engineering at NIT Karnataka,
+          Surathkal, with a minor in Computer Science. I graduated in 2025.
         </p>
         <div className="links paint">
           <a aria-label="GitHub" href="https://github.com/mallikaakash">
@@ -250,6 +256,23 @@ function Projects() {
   return (
     <div id="projects" className="paint">
       <SectionTitle number={4} title="Projects" />
+      <div className="genrec workCopy">
+        <h3>GenRec</h3>
+        <p>
+          I reproduced Netflix’s recommendation model with Qwen2.5-0.5B. Fixing
+          the training objective and a bug that cut off half the prompt raised
+          mean reciprocal rank by <mark>26%</mark> on Amazon Beauty, with the
+          same training budget.
+        </p>
+        <p>
+          The GPU service scores the catalogue in <mark>23 ms</mark> on warm
+          requests. I can add new items without retraining the model.
+        </p>
+        <p>
+          <Link href="/blog/Genrec">Read my experiment notes</Link> ·{" "}
+          <a href="https://github.com/mallikaakash/genrec">View on GitHub</a>
+        </p>
+      </div>
       <div className="grid">
         {projects.map((project, index) => {
           const Icon = stickers[index] ?? stickers[0];
@@ -344,22 +367,30 @@ function Research() {
               <li>
                 <strong>SUI Overflow 2025</strong>
                 <p>
-                  WalGraph took <mark>second place</mark> in the Programmable
-                  Storage track.
+                  WalGraph was the <mark>global runner-up</mark> in the
+                  Programmable Storage track.
                 </p>
               </li>
               <li>
                 <strong>KukuFM National Project K 2025</strong>
                 <p>
-                  KathaAI placed <mark>second</mark> among more than 150 teams
-                  at the national hackathon.
+                  KathaAI placed <mark>second</mark> in a field of over 100
+                  teams.
+                </p>
+              </li>
+              <li>
+                <strong>Great Bangalore Hackathon 2025</strong>
+                <p>
+                  Our ride matching project finished in the{" "}
+                  <mark>top five</mark> of our track at a hackathon with over
+                  100 teams.
                 </p>
               </li>
               <li>
                 <strong>All India ranks</strong>
                 <p className="ranks">
                   <span>
-                    KVPY SX (2021) <mark>1,373</mark>
+                    KVPY SX (2021), 600,000 candidates <mark>1,373</mark>
                   </span>
                   <span>
                     ICSE Class X (2019) <span>98.88%</span> <mark>5</mark>
@@ -418,7 +449,6 @@ export function Portfolio() {
       <main id="top">
         <Header />
         <Introduction />
-        <Latest />
         <div id="work">
           <Experience />
           <Experience freelance />
@@ -438,6 +468,7 @@ export function Portfolio() {
             <a href="https://medium.com/@aakashmallik7777">Medium</a>
           </div>
         </div>
+        <Latest />
         <Bookshelf />
       </main>
       <dialog aria-labelledby="title">

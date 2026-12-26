@@ -27,43 +27,44 @@ export const roles = [
     role: "Software Developer",
     period: "Aug 2025 - Present",
     about:
-      "I build the New Issuance Trading platform for debt capital markets with React and Redux. I also build agent workflows and MCP tools that give coding assistants business context.",
+      "I work on the New Issuance Trading Platform, which teams use to manage debt capital markets deals. I own the redesign of the Deal Calendar in React and connect it to several vendors’ APIs.",
     impact:
-      "I shipped an AI review tool that cut GitHub pull request review time by 30%. I’m leading the move from WAF and Selenium to Playwright.",
+      "I built a multi-agent workflow that uses business rules to choose tools and run regression tests in Playwright. I also built a Copilot agent that reviews pull requests and cut review time by 30%.",
   },
   {
     name: "NeoSapien",
     logo: "neo.svg",
     highlight: "46.5%",
-    role: "ML Developer Intern",
+    role: "AI Engineer",
     period: "Aug 2024 - Mar 2025",
     about:
-      "I built the Second Brain pipeline for a question answering chatbot. I evaluated prompts, document chunks and embeddings using retrieval, Self-Discover and chain-of-thought techniques.",
+      "I built the retrieval pipeline behind Second Brain, NeoSapien’s question-answering assistant. I tested how splitting documents into different-sized passages and changing the embedding model affected what the assistant could find.",
     impact:
-      "Deploying the retrieval and storage backend with Firestore and Qdrant reduced latency by 46.5%.",
+      "I compared Self-Discover and chain-of-thought prompting and used Qdrant and Firestore for retrieval and storage. The time from asking a question to getting an answer fell by 46.5%.",
   },
   {
     name: "Wells Fargo",
     logo: "wf.svg",
-    highlight: "98%",
+    highlight: "1,200 employees",
     role: "SDE Intern",
     period: "May 2024 - Jul 2024",
     about:
-      "I led a team of three in Process Transformation. We automated manual workflows and built a platform that matched tasks to employee skills.",
+      "In the Process Transformation team, I led a team of three building a way to match Jira tasks to employees based on their skills. Assigning work by hand used to take hours.",
     impact:
-      "For about 1,200 employees, the platform cut assignment time by roughly 98%.",
+      "We built the matching system in Python and a dashboard with Power Apps and Dataverse. The new workflow took minutes and served 1,200 employees.",
   },
 ];
 export const contracts = [
   {
-    name: "Setconnect",
+    name: "SetConnect",
     logo: "set.png",
     highlight: "20 kg",
     role: "ML Engineer",
-    period: "Kirloskar Ferrous Limited",
+    period: "KFIL",
     about:
-      "I visited the iron plant to map how it operated, then analyzed process readings and lab results to model coke consumption.",
-    impact: "The project aimed to save about 20 kg of coke per tonne of iron.",
+      "I worked with the team at Kirloskar Ferrous Industries Limited to model coke consumption across two blast furnaces. Their goal was to use 20 kg less coke per tonne of iron. I built the model inputs from readings on hot metal, slag, gas, coke and sinter.",
+    impact:
+      "I also built a voice assistant so plant staff could ask about live readings and operating procedures. A ReAct agent searched the data and manuals using Redis vector search and returned answers in under two seconds.",
   },
   {
     name: "Attenomics Lab",
@@ -72,9 +73,9 @@ export const contracts = [
     role: "ML Engineer",
     period: "",
     about:
-      "I built a semantic scoring pipeline for tweets using DistilBERT and triplet loss. It beat the baseline by about 10% and cut costs by about $200 a month.",
+      "I trained a DistilBERT model to score tweets by meaning. Using triplet loss, I taught it to put similar tweets closer together and unrelated ones farther apart.",
     impact:
-      "I also built a hybrid retrieval system for a brand marketing and insights chatbot.",
+      "The model beat the paid LLM scoring service by 10%. Replacing that service saved $200 a month. I also built the hybrid retrieval system that finds relevant material for the brand insights chatbot.",
   },
   {
     name: "OnTheRecord Technology",
@@ -82,9 +83,10 @@ export const contracts = [
     highlight: "BlueCat",
     role: "Founding Engineer",
     period: "",
-    about: "I worked on BlueCat, a desktop app for courtroom transcription.",
+    about:
+      "As a founding engineer, I worked on BlueCat, a desktop app for courtroom transcription.",
     impact:
-      "I built the infrastructure for the speech-to-text models and key parts of the desktop interface.",
+      "I built the infrastructure that runs the speech-to-text models and developed key parts of the desktop interface.",
   },
 ];
 export const projects = [
@@ -101,7 +103,7 @@ export const projects = [
     preview: "story" as const,
     period: "March 2025",
     about:
-      "An AI writing assistant that tracks plot details across chapters and follows the author’s original brief.",
+      "We built a writing assistant that keeps characters and plot consistent across chapters. We used it to generate a 107-page horror novel.",
     url: "https://github.com/mallikaakash/Katha.Ai",
   },
   {
@@ -109,7 +111,7 @@ export const projects = [
     preview: "rides" as const,
     period: "March 2025",
     about:
-      "Predicts where riders will request pickups and guides drivers toward those areas. Built at the Great Bangalore Hackathon.",
+      "A masked autoencoder predicts pickup demand. The driver dashboard pairs those forecasts with a custom fare calculator.",
     url: "https://github.com/mallikaakash/TGBH-StackedPitha",
   },
 ];

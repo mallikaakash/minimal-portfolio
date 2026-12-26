@@ -12,14 +12,14 @@ export function NotebookHeader() {
         <Link className="write" href="/#top">
           About
         </Link>
-        <Link className="write" href="/#latest">
-          Latest
-        </Link>
         <Link className="write" href="/#work">
           Work
         </Link>
         <Link className="write active" href="/#writings">
           Writings
+        </Link>
+        <Link className="write" href="/#latest">
+          Latest
         </Link>
         <a className="write box" href="mailto:aakashmallik7777@gmail.com">
           Say hi!

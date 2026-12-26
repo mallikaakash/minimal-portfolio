@@ -82,7 +82,10 @@ async function check(browser, width) {
       page
         .locator("#" + id)
         .evaluate((el) => Number(el.style.getPropertyValue("--trail")));
-    await visit("latest");
+    assert.equal(
+      await page.locator("#writings + #latest + #bookshelf").count(),
+      1,
+    );
     await page.locator('nav a[href="#work"]').click();
     await page.waitForFunction(
       () =>
@@ -110,6 +113,7 @@ async function check(browser, width) {
       "research",
       "projects",
       "writings",
+      "latest",
       "bookshelf",
     ]) {
       await visit(id);
@@ -142,7 +146,7 @@ async function check(browser, width) {
   assert.equal(await page.locator(".job > .stamp > svg image").count(), 6);
   assert.equal(await page.locator(".projectSheet a").count(), 3);
   const paragraphs = page.locator(".workCopy p, .workCopy .pub");
-  assert.equal(await paragraphs.count(), 21);
+  assert.equal(await paragraphs.count(), 25);
   assert(
     await paragraphs.evaluateAll((nodes) =>
       nodes.every(
@@ -154,7 +158,7 @@ async function check(browser, width) {
     await page.locator("#research details, #research summary").count(),
     0,
   );
-  assert.equal(await page.locator("#research li").count(), 6);
+  assert.equal(await page.locator("#research li").count(), 7);
   assert(await page.locator("#research .pub").isVisible());
   await fit();
   const aligned = await page.evaluate(() => {
@@ -186,6 +190,16 @@ async function check(browser, width) {
   for (const id of ["experience", "freelance"]) {
     const title = page.locator("#" + id + " .job h3").first();
     await title.hover();
+    const jobs = page.locator("#" + id + " .job");
+    assert(
+      await jobs.evaluateAll((rows) =>
+        rows.every(
+          (row) =>
+            getComputedStyle(row, "::after").content === "none" &&
+            getComputedStyle(row).opacity === "1",
+        ),
+      ),
+    );
     await title.click();
     assert.equal(await page.locator(".workPreview:visible").count(), 0);
   }
