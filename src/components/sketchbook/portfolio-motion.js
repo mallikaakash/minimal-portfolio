@@ -238,7 +238,6 @@ export function mount(root, original, signal) {
   );
   prepare();
   if (!reduce) deskPaint = studio(false);
-  $("main").style.visibility = "visible";
   ready = true;
   function restoreAnchor() {
     skip();

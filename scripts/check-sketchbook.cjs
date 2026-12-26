@@ -30,6 +30,25 @@ async function check(browser, width) {
         path: process.env.CAPTURE + "/" + name + width + ".png",
       });
   };
+  // Observe the server HTML before hydration, including on cached #top reloads.
+  await page.addInitScript(() => {
+    window.exposedFont = false;
+    function sample() {
+      const title = document.querySelector("h1");
+      if (title && getComputedStyle(title).visibility === "visible") {
+        if (!title.querySelector(".lettering")) window.exposedFont = true;
+        return;
+      }
+      requestAnimationFrame(sample);
+    }
+    requestAnimationFrame(sample);
+  });
+  await page.goto(origin + "/#top");
+  for (let attempt = 0; attempt < 2; attempt++) {
+    if (attempt) await page.reload();
+    await page.waitForSelector("h1 .lettering");
+    assert.equal(await page.evaluate(() => window.exposedFont), false);
+  }
   await page.goto(origin);
   await page.waitForSelector(".book", { state: "attached" });
   if (width !== 320) {
@@ -38,6 +57,7 @@ async function check(browser, width) {
     await page.locator("#skip").click();
   }
   await snapshot("home");
+  assert.equal(await page.evaluate(() => window.exposedFont), false);
   assert.equal(
     await page.locator("#experience details,#projects details").count(),
     0,
@@ -91,6 +111,7 @@ async function check(browser, width) {
   await page.waitForSelector(".writingList .lettering", { state: "attached" });
   if (width !== 320) await page.locator("#replay").waitFor();
   await snapshot("writing");
+  assert.equal(await page.evaluate(() => window.exposedFont), false);
   assert.equal(await page.locator(".entry").count(), 3);
   assert.equal(await page.locator("#spread, #coils, #desk").count(), 0);
   const heading = await page.locator(".writingTitle canvas").elementHandle();

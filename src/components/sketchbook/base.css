@@ -14,6 +14,13 @@ body {
   min-height: 100vh;
   display: flow-root;
 }
+/* Keep the paper and layout in place while the first pen strokes are prepared.
+   Without scripting the server-rendered typography remains readable. */
+@media (scripting: enabled) {
+  :is(.portfolio, .notebook):not([data-ink-ready]) > * {
+    visibility: hidden;
+  }
+}
 .portfolio .shelf img {
   height: auto;
 }

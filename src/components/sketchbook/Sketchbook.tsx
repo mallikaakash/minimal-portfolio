@@ -22,15 +22,20 @@ export function Sketchbook({
           : import("./notebook-motion");
       const [module] = await Promise.all([
         runtime,
-        document.fonts.ready,
+        document.fonts.load("1em Title"),
+        document.fonts.load("1em Hand"),
         mode === "portfolio" ? original.decode() : undefined,
         shelf?.decode(),
       ]);
       if (!signal.aborted) module.mount(el, original, signal);
     }
-    start().catch((error) =>
-      console.error("Sketchbook animation unavailable", error),
-    );
+    // Mount draws the initial frame synchronously. Reveal it in the same paint,
+    // or keep the static content accessible if an asset failed to load.
+    start()
+      .catch((error) => console.error("Sketchbook animation unavailable", error))
+      .finally(() => {
+        if (!signal.aborted) el.dataset.inkReady = "";
+      });
     return () => controller.abort();
   }, [mode]);
   return (
