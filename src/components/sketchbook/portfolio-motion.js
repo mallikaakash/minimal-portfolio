@@ -23,17 +23,19 @@ export function mount(root, original, signal) {
     shelfArt,
     wash,
   );
-  const timers = Array(7).fill(null),
-    scenes = [],
-    roots = [
-      $("#about"),
-      $("#projects"),
-      $("#bookshelf"),
-      $("#experience"),
-      $("#latest"),
-      $("#writings"),
-      $("#research"),
-    ];
+  const roots = [
+    $("#about"),
+    $("#projects"),
+    $("#bookshelf"),
+    $("#experience"),
+    $("#latest"),
+    $("#writings"),
+    $("#research"),
+    $("#freelance"),
+  ];
+  const timers = roots.map(() => null),
+    scenes = [];
+  const scrollOrder = [4, 3, 7, 6, 1, 5, 2];
   const drawings = [];
   function compose() {
     root.classList.add("measure");
@@ -41,10 +43,11 @@ export function mount(root, original, signal) {
       "header .logo,header nav a,.note,#again,.hi,h1,.role,article p,.resume",
       "#projects h2,#projects h3,.sheetHead small",
       "#bookshelf h2,#bookshelf .intro,.random",
-      "#experience h2,.kind,.job h3,.job small,.period",
+      "#experience :is(h2,h3,small,.period)",
       "#latest h2,.bulletins time,.bulletins span",
       "#writings h2,.writingList .name,.writingLinks a",
       "#research h2,.papers h3",
+      "#freelance :is(h2,h3,small,.period)",
     ];
     selectors.forEach((sel, i) => {
       scenes[i] = Array.from(root.querySelectorAll(sel), label);
@@ -78,20 +81,22 @@ export function mount(root, original, signal) {
       "#latest svg",
       "#writings svg",
       "#research svg",
+      "#freelance svg",
     ].forEach((sel, i) => {
       drawings[i] = Array.from(root.querySelectorAll(sel), decorate);
     });
   }
   // Work uses the same pen and brush phases on a shorter clock.
   function sectionFrame(i, elapsed) {
-    const t = elapsed * (i === 5 ? 2.6 : [1, 3, 6].includes(i) ? 1.8 : 1);
-    if (i === 1 || i === 3 || i === 6)
+    const t = elapsed * (i === 5 ? 2.6 : [1, 3, 6, 7].includes(i) ? 1.8 : 1);
+    if ([1, 3, 6, 7].includes(i))
       roots[i].style.setProperty("--wash", clamp((t - 3.98) / 2));
 
     if (i === 5)
       roots[i].style.setProperty("--writing-progress", clamp(t / 3.98));
     if (i === 4) roots[i].style.setProperty("--tint", clamp((t - 3.98) / 2.1));
-    if (i === 3) roots[i].style.setProperty("--trail", clamp(t / 3.8));
+    if (i === 3 || i === 7)
+      roots[i].style.setProperty("--trail", clamp(t / 3.8));
     for (const f of scenes[i]) f(t);
     for (const f of drawings[i]) f(t);
     if (i === 0) {
@@ -118,7 +123,7 @@ export function mount(root, original, signal) {
     } else if ($("figure").getBoundingClientRect().bottom > 0) draw(t - 6.36);
   }
   function scrollPaint(now) {
-    for (const i of [4, 3, 1, 6, 5, 2]) {
+    for (const i of scrollOrder) {
       if (timers[i] === -1) continue;
       if (timers[i] === null) {
         const rect = roots[i].getBoundingClientRect();
@@ -142,7 +147,7 @@ export function mount(root, original, signal) {
   function skip() {
     finished = true;
     timers.fill(-1);
-    for (let i = 0; i < 7; i++) sectionFrame(i, 6.4);
+    for (let i = 0; i < roots.length; i++) sectionFrame(i, 6.4);
     $("#skip").hidden = true;
   }
   function play() {
@@ -152,7 +157,7 @@ export function mount(root, original, signal) {
     timers.fill(null);
     start = performance.now();
     last = 0;
-    for (let i = 0; i < 7; i++) sectionFrame(i, 0);
+    for (let i = 0; i < roots.length; i++) sectionFrame(i, 0);
     scrollPaint(start);
     frame = requestAnimationFrame(loop);
   }
@@ -234,7 +239,7 @@ export function mount(root, original, signal) {
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
         compose();
-        for (let i = 0; i < 7; i++)
+        for (let i = 0; i < roots.length; i++)
           sectionFrame(
             i,
             i === 0
@@ -262,7 +267,7 @@ export function mount(root, original, signal) {
     skip();
     const target = document.getElementById(location.hash.slice(1));
     if (!reduce && target?.closest("#work,#writings")) {
-      for (const i of [3, 1, 6, 5, 2]) {
+      for (const i of scrollOrder.slice(1)) {
         if (
           target.id === "work" ||
           roots[i] === target ||
@@ -285,6 +290,7 @@ export function mount(root, original, signal) {
     [
       "#work",
       "#experience",
+      "#freelance",
       "#projects",
       "#research",
       "#writings",

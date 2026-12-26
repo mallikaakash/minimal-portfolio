@@ -806,12 +806,6 @@
     text-decoration-thickness: 1px;
     text-underline-offset: 5px;
   }
-  #work .row h2 {
-    font-size: 35px;
-  }
-  #work .row .rule {
-    opacity: 0.36;
-  }
   .papers {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -851,9 +845,6 @@
       grid-template-columns: 1fr;
       gap: 30px;
     }
-    .journey {
-      gap: 20px;
-    }
   }
   @media (max-width: 630px) {
     .notice {
@@ -879,9 +870,6 @@
     .pinArt {
       width: 32px;
     }
-    #work .row h2 {
-      font-size: 31px;
-    }
     .papers > div {
       gap: 12px;
     }
@@ -892,17 +880,11 @@
 }
 
 .portfolio {
-  .journey,
   .grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 6%;
     padding: 15px 0 55px;
-  }
-  .kind {
-    font: 29px Title;
-    color: var(--blue);
-    margin-bottom: 18px;
   }
   .job {
     display: grid;
@@ -989,7 +971,7 @@
       left center / calc(100% * var(--wash, 1)) 100% no-repeat;
   }
   .papers > div:first-child mark,
-  .track + .track mark {
+  #freelance mark {
     background-image: linear-gradient(
       179deg,
       transparent 35%,
@@ -1091,9 +1073,6 @@
     text-decoration-style: wavy;
   }
   @media (max-width: 1090px) {
-    .journey {
-      gap: 4%;
-    }
     .jobTitle small {
       order: 0;
     }
@@ -1105,7 +1084,6 @@
     }
   }
   @media (max-width: 900px) {
-    .journey,
     .grid {
       grid-template-columns: 1fr;
       gap: 32px;
@@ -1139,9 +1117,6 @@
     }
     .job > .stamp {
       align-self: center;
-    }
-    .kind {
-      font-size: 25px;
     }
     .workCopy p {
       font-size: 19px;
@@ -1211,22 +1186,6 @@
     align-self: start;
   }
   @supports (grid-template-rows: subgrid) {
-    @media (min-width: 901px) {
-      .journey {
-        row-gap: 0;
-      }
-      .track {
-        display: grid;
-        grid-template-rows: subgrid;
-        grid-row: span 4;
-      }
-      .job {
-        grid-template-rows: max-content 1fr;
-      }
-      .job:not(:last-child)::before {
-        bottom: 5px;
-      }
-    }
     @media (min-width: 821px) {
       .papers {
         row-gap: 16px;
@@ -1301,7 +1260,6 @@
     .row {
       gap: 14px;
     }
-    .journey,
     .grid {
       padding-bottom: 36px;
     }
@@ -1337,9 +1295,6 @@
     }
   }
   @media (max-width: 550px) {
-    .journey {
-      gap: 26px;
-    }
     .job {
       row-gap: 9px;
       padding-bottom: 20px;
@@ -1356,9 +1311,6 @@
     .period {
       font-size: 17px;
       margin-top: 2px;
-    }
-    .kind {
-      margin-bottom: 14px;
     }
     .papers {
       gap: 24px;
@@ -1419,6 +1371,7 @@
     #projects,
     #research,
     #experience,
+    #freelance,
     #writings,
     #bookshelf
   ) {
@@ -1427,12 +1380,6 @@
   #writings {
     --writing-progress: 1;
     padding-bottom: 44px;
-  }
-  #writings h2 {
-    font-size: 35px;
-  }
-  #writings .rule {
-    opacity: 0.36;
   }
   #writings .writingList {
     margin-top: 12px;
@@ -1465,14 +1412,73 @@
     #writings {
       padding-bottom: 36px;
     }
-    #writings h2 {
-      font-size: 31px;
-    }
     #writings .writingList {
       margin-top: 4px;
     }
     .projectSheet {
       gap: 9px;
+    }
+  }
+}
+
+.portfolio {
+  .chapter,
+  .writingHeading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .writingHeading {
+    justify-content: space-between;
+  }
+  .chapter h2 {
+    font: 38px/1.2 Title;
+    transform: rotate(-1deg);
+  }
+  .chapter > svg {
+    width: 43px;
+    flex: none;
+    transform: rotate(-5deg);
+  }
+  .track {
+    padding: 26px 0 46px;
+  }
+  @media (min-width: 901px) {
+    .job {
+      grid-template-columns: 57px minmax(0, 29%) minmax(0, 1fr);
+      gap: 18px;
+      padding-bottom: 34px;
+    }
+    .jobTitle {
+      display: grid;
+      justify-content: start;
+    }
+    .jobTitle small {
+      order: 0;
+    }
+    .job .workCopy {
+      grid-column: 3;
+      padding-top: 3px;
+    }
+    .job:last-child {
+      padding-bottom: 0;
+    }
+  }
+  @media (max-width: 680px) {
+    .chapter {
+      gap: 10px;
+    }
+    .chapter h2 {
+      font-size: clamp(28px, 7.8vw, 33px);
+    }
+    .chapter > svg {
+      width: 35px;
+    }
+    .track {
+      padding: 20px 0 36px;
+    }
+    #resume {
+      font-size: 16px;
     }
   }
 }

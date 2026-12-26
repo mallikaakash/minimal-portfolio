@@ -53,6 +53,8 @@ export const roles = [
     impact:
       "For about 1,200 employees, the platform cut assignment time by roughly 98%.",
   },
+];
+export const contracts = [
   {
     name: "Setconnect",
     logo: "set.png",

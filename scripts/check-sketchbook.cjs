@@ -92,11 +92,19 @@ async function check(browser, width) {
       rows.slice(0, 3).every((y, i) => y === rows[i + 3]);
     return (
       new Set(ranks).size === 1 &&
-      (innerWidth <= 900 ||
-        (paired(tops(".jobTitle")) && paired(tops(".papers li"))))
+      (innerWidth <= 900 || paired(tops(".papers li")))
     );
   });
   assert(aligned);
+  assert.deepEqual(await page.locator(".chapter h2").allTextContents(), [
+    "Experience",
+    "Freelance & contracts",
+    "Research",
+    "Projects",
+    "Writings",
+  ]);
+  assert.equal(await page.locator("#experience .job").count(), 3);
+  assert.equal(await page.locator("#freelance .job").count(), 3);
   const books = page.locator(".book");
   assert.equal(await books.count(), 6);
   for (const book of await books.all()) {

@@ -1,6 +1,6 @@
 import { WritingList } from "./Notebook";
 import Image from "next/image";
-import { roles, projects, updates } from "@/content/sketchbook";
+import { contracts, roles, projects, updates } from "@/content/sketchbook";
 function Header() {
   return (
     <header className="paint">
@@ -150,33 +150,50 @@ function CompanyStamp({ logo }: { logo: string }) {
     </svg>
   );
 }
-function Experience() {
+const markers = [
+  ["#ffda80", "M18 20L25 13L24 34M18 35L30 34"],
+  ["#acd9c1", "M15 19C20 7 37 12 27 24L15 35Q23 33 33 34"],
+  ["#b2d6f7", "M16 16Q31 8 30 17Q29 21 22 23C38 20 32 39 15 33"],
+  ["#ffb9a0", "M23 12L13 28L34 26M29 14L27 36"],
+  ["#d4c3f6", "M32 13L18 14L16 24C32 16 38 34 23 35Q17 36 14 32"],
+];
+function SectionTitle({ number, title }: { number: number; title: string }) {
+  const [colour, digit] = markers[number - 1];
   return (
-    <div id="experience" className="paint">
-      <div className="row">
-        <h2>Experience</h2>
-        <svg className="rule" preserveAspectRatio="none" viewBox="0 0 800 6">
-          <path d="M0 4Q200 1 399 3T800 2M500 5L785 3" />
-        </svg>
-      </div>
-      <div className="journey">
-        {["Company roles", "Freelance & contract"].map((heading, group) => (
-          <div key={heading} className="track">
-            <div className="kind">{heading}</div>
-            {roles.slice(group * 3, group * 3 + 3).map((job) => (
-              <div className="job" key={job.name + job.role}>
-                <CompanyStamp logo={job.logo} />
-                <div className="jobTitle">
-                  <h3>{job.name}</h3>
-                  <small>{job.role}</small>
-                  {job.period && <span className="period">{job.period}</span>}
-                </div>
-                <div className="workCopy">
-                  <WorkLine text={job.about} highlight={job.highlight} />
-                  <WorkLine text={job.impact} highlight={job.highlight} />
-                </div>
-              </div>
-            ))}
+    <div className="chapter">
+      <svg className="art" viewBox="0 0 48 48" aria-hidden="true">
+        <path
+          fill={colour}
+          d="M24 4C36 2 45 12 44 25S35 44 22 44C10 44 3 35 4 23S13 4 26 4Z"
+        />
+        <path d="M6 17Q9 3 28 2M42 31Q38 44 23 46" strokeWidth="1.1" />
+        <path d={digit} strokeWidth="2.7" />
+      </svg>
+      <h2>{title}</h2>
+    </div>
+  );
+}
+function Experience({ freelance = false }: { freelance?: boolean }) {
+  const jobs = freelance ? contracts : roles;
+  return (
+    <div id={freelance ? "freelance" : "experience"} className="paint">
+      <SectionTitle
+        number={freelance ? 2 : 1}
+        title={freelance ? "Freelance & contracts" : "Experience"}
+      />
+      <div className="track">
+        {jobs.map((job) => (
+          <div className="job" key={job.name + job.role}>
+            <CompanyStamp logo={job.logo} />
+            <div className="jobTitle">
+              <h3>{job.name}</h3>
+              <small>{job.role}</small>
+              {job.period && <span className="period">{job.period}</span>}
+            </div>
+            <div className="workCopy">
+              <WorkLine text={job.about} highlight={job.highlight} />
+              <WorkLine text={job.impact} highlight={job.highlight} />
+            </div>
           </div>
         ))}
       </div>
@@ -231,12 +248,7 @@ const stickers = [
 function Projects() {
   return (
     <div id="projects" className="paint">
-      <div className="row">
-        <h2>Projects</h2>
-        <svg className="rule" preserveAspectRatio="none" viewBox="0 0 800 6">
-          <path d="M0 4Q200 1 399 3T800 2M500 5L785 3" />
-        </svg>
-      </div>
+      <SectionTitle number={4} title="Projects" />
       <div className="grid">
         {projects.map((project, index) => {
           const Icon = stickers[index] ?? stickers[0];
@@ -270,12 +282,7 @@ function Projects() {
 function Research() {
   return (
     <div id="research">
-      <div className="row">
-        <h2>Research &amp; awards</h2>
-        <svg className="rule" preserveAspectRatio="none" viewBox="0 0 800 6">
-          <path d="M0 4Q200 1 399 3T800 2M500 5L785 3" />
-        </svg>
-      </div>
+      <SectionTitle number={3} title="Research" />
       <div className="papers">
         <div>
           <svg className="folio" viewBox="0 0 86 90" aria-hidden="true">
@@ -285,7 +292,7 @@ function Research() {
             <path d="M27 17L49 18M26 26L44 27M26 36L64 38M29 47L28 65L62 67M32 60L41 53L50 57L62 46" />
           </svg>
           <div className="workCopy">
-            <h3>Research &amp; grants</h3>
+            <h3>Papers &amp; grants</h3>
             <ul>
               <li>
                 <strong>IEEE IGARSS 2024 · Athens</strong>
@@ -413,20 +420,13 @@ export function Portfolio() {
         <Latest />
         <div id="work">
           <Experience />
-          <Projects />
+          <Experience freelance />
           <Research />
+          <Projects />
         </div>
         <div id="writings">
-          <div className="row">
-            <h2>Writings</h2>
-            <svg
-              className="rule"
-              preserveAspectRatio="none"
-              viewBox="0 0 800 6"
-              aria-hidden="true"
-            >
-              <path d="M0 4Q200 1 399 3T800 2M500 5L785 3" />
-            </svg>
+          <div className="writingHeading">
+            <SectionTitle number={5} title="Writings" />
             <a id="resume" hidden>
               Open bookmark
             </a>
