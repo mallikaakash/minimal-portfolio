@@ -65,7 +65,7 @@ async function check(browser, width) {
   assert.equal(await page.locator(".job > .stamp > svg image").count(), 6);
   assert.equal(await page.locator(".projectSheet a").count(), 3);
   const paragraphs = page.locator(".workCopy p, .workCopy .pub");
-  assert.equal(await paragraphs.count(), 24);
+  assert.equal(await paragraphs.count(), 21);
   assert(
     await paragraphs.evaluateAll((nodes) =>
       nodes.every(
@@ -107,14 +107,27 @@ async function check(browser, width) {
     );
     await page.keyboard.press("Escape");
   }
-  await page.locator('nav a[href="/blog"]').click();
-  await page.waitForSelector(".writingList .lettering", { state: "attached" });
-  if (width !== 320) await page.locator("#replay").waitFor();
-  await snapshot("writing");
-  assert.equal(await page.evaluate(() => window.exposedFont), false);
-  assert.equal(await page.locator(".entry").count(), 3);
-  assert.equal(await page.locator("#spread, #coils, #desk").count(), 0);
-  const heading = await page.locator(".writingTitle canvas").elementHandle();
+  assert.equal(await page.locator(".workHead,.jump").count(), 0);
+  for (const target of ["work", "writings"]) {
+    await page.locator('nav a[href="#' + target + '"]').click();
+    await page.waitForSelector(
+      'nav a[href="#' + target + '"][aria-current="location"]',
+    );
+    const header = await page.locator("header").boundingBox();
+    const heading = await page
+      .locator("#" + target + " h2")
+      .first()
+      .boundingBox();
+    assert.equal(header.y, 0);
+    assert(heading.y >= header.height && heading.y < header.height + 50);
+    assert.equal(new URL(page.url()).pathname, "/");
+    if (process.env.CAPTURE)
+      await page.screenshot({
+        path: process.env.CAPTURE + "/sticky" + target + width + ".png",
+      });
+  }
+  assert.equal(await page.locator("#writings .entry").count(), 3);
+  const heading = await page.locator("#writings h2 canvas").elementHandle();
   await page.setViewportSize({ width, height: 780 });
   await page.waitForTimeout(180);
   assert(await heading.evaluate((el) => el.isConnected));
@@ -124,6 +137,7 @@ async function check(browser, width) {
   assert.equal(await page.locator("pre").count(), 3);
   await page.locator("#bookmark").click();
   await page.locator(".readingbar a").click();
+  await page.waitForURL("**/#writings");
   await page.locator("#resume").click();
   await page.waitForSelector("#reader");
   assert.equal(await page.locator("pre").count(), 3);
@@ -139,6 +153,10 @@ async function check(browser, width) {
   await page.locator('nav a[href="/#work"]').click();
   await page.waitForSelector("#work .lettering", { state: "attached" });
   await fit();
+  await page.goto(origin + "/blog");
+  await page.waitForSelector(".writingList .lettering");
+  if (width !== 320) await page.locator("#replay").waitFor();
+  await snapshot("writing");
   assert.deepEqual(errors, []);
   await page.close();
   console.log("Passed", width);

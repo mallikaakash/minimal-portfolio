@@ -31,7 +31,7 @@ export function mount(root, original, signal) {
       $("#bookshelf"),
       $("#experience"),
       $("#latest"),
-      $(".workHead"),
+      $("#writings"),
       $("#research"),
     ];
   const drawings = [];
@@ -40,10 +40,10 @@ export function mount(root, original, signal) {
     const selectors = [
       "header .logo,header nav a,.note,#again,.hi,h1,.role,article p,.resume",
       "#projects h2,#projects h3,.sheetHead small",
-      "#bookshelf h2,#bookshelf .intro,.random,footer a",
+      "#bookshelf h2,#bookshelf .intro,.random",
       "#experience h2,.kind,.job h3,.job small,.period",
       "#latest h2,.bulletins time,.bulletins span",
-      ".workHead h2,.jump a",
+      "#writings h2,.writingList .name,.writingLinks a",
       "#research h2,.papers h3",
     ];
     selectors.forEach((sel, i) => {
@@ -76,7 +76,7 @@ export function mount(root, original, signal) {
       "#bookshelf svg",
       "#experience svg",
       "#latest svg",
-      ".workHead svg",
+      "#writings svg",
       "#research svg",
     ].forEach((sel, i) => {
       drawings[i] = Array.from(root.querySelectorAll(sel), decorate);
@@ -88,6 +88,8 @@ export function mount(root, original, signal) {
     if (i === 1 || i === 3 || i === 6)
       roots[i].style.setProperty("--wash", clamp((t - 3.98) / 2));
 
+    if (i === 5)
+      roots[i].style.setProperty("--writing-progress", clamp(t / 3.98));
     if (i === 4) roots[i].style.setProperty("--tint", clamp((t - 3.98) / 2.1));
     if (i === 3) roots[i].style.setProperty("--trail", clamp(t / 3.8));
     for (const f of scenes[i]) f(t);
@@ -116,7 +118,7 @@ export function mount(root, original, signal) {
     } else if ($("figure").getBoundingClientRect().bottom > 0) draw(t - 6.36);
   }
   function scrollPaint(now) {
-    for (const i of [4, 5, 3, 1, 6, 2]) {
+    for (const i of [4, 3, 1, 6, 5, 2]) {
       if (timers[i] === -1) continue;
       if (timers[i] === null) {
         const rect = roots[i].getBoundingClientRect();
@@ -189,15 +191,32 @@ export function mount(root, original, signal) {
     }
     tick(begin);
   }
+  const resume = $("#resume");
+  try {
+    const saved = localStorage.getItem("am-notebook");
+    const entry = Array.from(root.querySelectorAll(".entry")).find(
+      (a) => a.pathname === "/blog/" + saved,
+    );
+    if (entry) {
+      resume.href = entry.href;
+      resume.hidden = false;
+    }
+  } catch {}
   const navLinks = [...root.querySelectorAll('header nav a[href^="#"]')];
   function updateNav() {
     const id =
-      ["work", "latest"].find(
+      ["writings", "work", "latest"].find(
         (id) =>
           document.getElementById(id).getBoundingClientRect().top <
-          innerHeight * 0.35,
+          Math.max(innerHeight * 0.35, $("header").offsetHeight + 40),
       ) || "top";
-    navLinks.forEach((a) => a.classList.toggle("chosen", a.hash === "#" + id));
+    navLinks.forEach((a) => {
+      const current = a.hash === "#" + id;
+      a.classList.toggle("chosen", current);
+      if (current) a.setAttribute("aria-current", "location");
+      else a.removeAttribute("aria-current");
+    });
+    $("header").classList.toggle("scrolled", scrollY > 4);
   }
   window.addEventListener("scroll", updateNav, { passive: true, signal });
   updateNav();
@@ -242,8 +261,8 @@ export function mount(root, original, signal) {
   function restoreAnchor() {
     skip();
     const target = document.getElementById(location.hash.slice(1));
-    if (!reduce && target?.closest("#work")) {
-      for (const i of [5, 3, 1, 6]) {
+    if (!reduce && target?.closest("#work,#writings")) {
+      for (const i of [3, 1, 6, 5, 2]) {
         if (
           target.id === "work" ||
           roots[i] === target ||
@@ -256,6 +275,7 @@ export function mount(root, original, signal) {
       }
     }
     target?.scrollIntoView();
+    updateNav();
     if (!reduce) {
       start = performance.now() - 6400;
       frame = requestAnimationFrame(loop);
@@ -267,6 +287,7 @@ export function mount(root, original, signal) {
       "#experience",
       "#projects",
       "#research",
+      "#writings",
       "#latest",
       "#top",
     ].includes(location.hash)

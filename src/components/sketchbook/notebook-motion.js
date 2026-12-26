@@ -62,7 +62,7 @@ export function mount(root, _original, signal) {
     const t = (now - clock) / 360;
     writers.forEach((f) => f(t));
     art.forEach((f) => f(t));
-    root.style.setProperty("--ink", String(clamp(t / 3.98)));
+    root.style.setProperty("--writing-progress", String(clamp(t / 3.98)));
     const done = t >= 6.36;
     if (!reader) {
       $("#skip").hidden = done;
@@ -95,7 +95,7 @@ export function mount(root, _original, signal) {
     "keydown",
     (e) => {
       if (e.key === "Escape") {
-        if (reader) location.assign("/blog");
+        if (reader) location.assign("/#writings");
         else play(true);
       }
     },

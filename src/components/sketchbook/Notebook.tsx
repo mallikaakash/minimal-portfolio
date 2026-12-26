@@ -18,7 +18,7 @@ export function NotebookHeader() {
         <Link className="write" href="/#work">
           Work
         </Link>
-        <Link className="write active" href="/blog">
+        <Link className="write active" href="/#writings">
           Writings
         </Link>
         <a className="write box" href="mailto:aakashmallik7777@gmail.com">
@@ -56,8 +56,16 @@ export function formatEntry({ frontmatter: f }: BlogPostMeta) {
         : "")
   );
 }
+export function WritingList() {
+  return (
+    <div className="writingList">
+      {getAllBlogPosts().map((post) => (
+        <Entry key={post.slug} post={post} />
+      ))}
+    </div>
+  );
+}
 export function Contents() {
-  const posts = getAllBlogPosts();
   return (
     <Sketchbook mode="notebook">
       <NotebookHeader />
@@ -73,11 +81,7 @@ export function Contents() {
             Open bookmark
           </a>
         </div>
-        <div className="writingList">
-          {posts.map((post) => (
-            <Entry key={post.slug} post={post} />
-          ))}
-        </div>
+        <WritingList />
       </main>
       <div className="foot">
         <a href="https://aakashmallik1.substack.com/">Substack</a>

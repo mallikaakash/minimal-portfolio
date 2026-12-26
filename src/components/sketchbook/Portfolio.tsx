@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { WritingList } from "./Notebook";
 import Image from "next/image";
 import { roles, projects, updates } from "@/content/sketchbook";
 function Header() {
@@ -16,7 +16,7 @@ function Header() {
         </a>
         <a href="#latest">Latest</a>
         <a href="#work">Work</a>
-        <Link href="/blog">Writings</Link>
+        <a href="#writings">Writings</a>
         <a className="box" href="mailto:aakashmallik7777@gmail.com">
           <svg preserveAspectRatio="none" viewBox="0 0 140 48">
             <path d="M3 4Q70 0 137 3L139 44Q77 47 2 45L3 2M7 46L60 47" />
@@ -250,10 +250,7 @@ function Projects() {
                 </div>
               </div>
               <div className="workCopy">
-                <strong>{project.summary}</strong>
                 <p>{project.about}</p>
-                <p>{project.result}</p>
-                <small>{project.tech}</small>
               </div>
               <a
                 href={project.url}
@@ -415,31 +412,32 @@ export function Portfolio() {
         <Introduction />
         <Latest />
         <div id="work">
-          <div className="workHead">
-            <h2>Work</h2>
-            <svg
-              className="rule"
-              preserveAspectRatio="none"
-              viewBox="0 0 800 6"
-            >
-              <path d="M0 4Q200 1 399 3T800 2M500 5L785 3" />
-            </svg>
-            <div className="jump">
-              <a href="#experience">Experience</a>
-              <a href="#projects">Projects</a>
-              <a href="#research">Research &amp; awards</a>
-            </div>
-          </div>
           <Experience />
           <Projects />
           <Research />
         </div>
+        <div id="writings">
+          <div className="row">
+            <h2>Writings</h2>
+            <svg
+              className="rule"
+              preserveAspectRatio="none"
+              viewBox="0 0 800 6"
+              aria-hidden="true"
+            >
+              <path d="M0 4Q200 1 399 3T800 2M500 5L785 3" />
+            </svg>
+            <a id="resume" hidden>
+              Open bookmark
+            </a>
+          </div>
+          <WritingList />
+          <div className="writingLinks">
+            <a href="https://aakashmallik1.substack.com/">Substack</a>
+            <a href="https://medium.com/@aakashmallik7777">Medium</a>
+          </div>
+        </div>
         <Bookshelf />
-        <footer>
-          <a href="https://aakashmallik1.substack.com/">
-            Field notes on Substack
-          </a>
-        </footer>
       </main>
       <dialog aria-labelledby="title">
         <div className="notepaper">

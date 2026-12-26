@@ -88,34 +88,23 @@ export const roles = [
 export const projects = [
   {
     name: "WalGraph",
-    summary: "A decentralized graph database",
     period: "March 2025",
     about:
-      "I built a graph database on Sui with decentralized storage on Walrus. A Cypher-like query engine and a D3.js interface let people query and explore the graph.",
-    result:
-      "First runner-up in Programmable Storage at SUI Overflow 2025, which drew over 600 teams.",
-    tech: "Next.js, TypeScript, Sui, Walrus, Move",
+      "A graph database on Sui and Walrus. Run Cypher-like queries and explore the results visually.",
     url: "https://github.com/violinadoley/WalGraph",
   },
   {
     name: "KathaAI",
-    summary: "AI for long-form storytelling",
     period: "March 2025",
     about:
-      "I built a way to refresh the context as a novel grows, so the model can keep track of the story and follow the author’s original brief.",
-    result:
-      "First runner-up at KukuFM’s National Project K hackathon, with over 150 teams.",
-    tech: "Next.js, React, Mapbox, Gemini, Sarvam AI",
+      "An AI writing assistant that tracks plot details across chapters and follows the author’s original brief.",
     url: "https://github.com/mallikaakash/Katha.Ai",
   },
   {
     name: "Smart Ride Matching",
-    summary: "Predicting demand for rides",
     period: "March 2025",
     about:
-      "I used a masked autoencoder to predict where people would request rides and guide drivers to those areas. Dynamic pricing aimed to reduce cancellations.",
-    result: "Built at The Great Bangalore Hackathon 2025.",
-    tech: "Next.js, Mapbox, Gemini",
+      "Predicts where riders will request pickups and guides drivers toward those areas. Built at the Great Bangalore Hackathon.",
     url: "https://github.com/mallikaakash/TGBH-StackedPitha",
   },
 ];

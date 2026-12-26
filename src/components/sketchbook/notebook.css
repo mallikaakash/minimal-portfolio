@@ -60,7 +60,7 @@
     margin: auto;
   }
   header {
-    height: 100px;
+    height: var(--nav-height);
     justify-content: space-between;
   }
   nav {
@@ -118,62 +118,6 @@
     bottom: -5px;
     fill: #ffdc75;
     stroke: none;
-  }
-  .writingList {
-    position: relative;
-  }
-  .entry {
-    display: grid;
-    grid-template-columns: 104px minmax(0, 1fr) auto;
-    align-items: baseline;
-    gap: 4px 20px;
-    position: relative;
-    padding: 22px 0;
-  }
-  .entry:after,
-  .writingList:before {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    border-bottom: 1px dashed #7c96ae88;
-    transform: scaleX(var(--ink, 1));
-    transform-origin: left;
-  }
-  .writingList:before {
-    bottom: 100%;
-  }
-  .entry time,
-  .duration {
-    font: 18px/1.4 Hand;
-    color: #516880;
-    white-space: nowrap;
-    opacity: var(--ink, 1);
-  }
-  .name {
-    font: 29px/1.24 Title;
-    justify-self: start;
-  }
-  .name:before {
-    content: "";
-    position: absolute;
-    inset: 55% -3px 3%;
-    z-index: -1;
-    background: #ffdc7599;
-    clip-path: polygon(1% 20%, 100% 0, 98% 85%, 0 98%);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 220ms ease-out;
-  }
-  .entry:is(:hover, :focus-visible) .name:before {
-    transform: scaleX(1);
-  }
-  .desc {
-    grid-column: 2/-1;
-    color: #496079;
-    font: 19px/1.4 Hand;
-    clip-path: inset(0 calc(100% - 100% * var(--ink, 1)) 0 0);
   }
   .foot {
     gap: 18px;
@@ -240,7 +184,7 @@
     font-size: 19px;
   }
   .prose {
-    opacity: calc(0.35 + var(--ink, 1) * 0.65);
+    opacity: calc(0.35 + var(--writing-progress, 1) * 0.65);
     font:
       19px/1.78 Georgia,
       serif;
@@ -335,25 +279,6 @@
     .writingTitle {
       margin: 28px 0;
     }
-    .entry {
-      grid-template-columns: 1fr auto;
-      gap: 6px 10px;
-      padding: 18px 0;
-    }
-    .duration {
-      grid-row: 1;
-      grid-column: 2;
-    }
-    .name,
-    .desc {
-      grid-column: 1/-1;
-    }
-    .name {
-      font-size: 26px;
-    }
-    .desc {
-      font-size: 18px;
-    }
     .readingbar,
     .controls,
     .foot {
@@ -363,18 +288,9 @@
     .prose {
       font-size: 17px;
     }
-    .entry time,
-    .duration {
-      font-size: 16px;
-    }
     .readingbar {
       padding: 14px 0;
       margin-bottom: 24px;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .name:before {
-      transition: none;
     }
   }
 }
