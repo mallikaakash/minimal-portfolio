@@ -1,0 +1,428 @@
+import Image from "next/image";
+import { roles, projects, updates } from "@/content/sketchbook";
+function Header() {
+  return (
+    <header className="paint">
+      <a className="logo" href="#top" aria-label="Aakash Mallik">
+        AM<span>.</span>
+      </a>
+      <nav>
+        <a href="#top" className="active">
+          About
+          <svg viewBox="0 0 70 7">
+            <path d="M1 5Q30 0 69 3M7 6L58 5" />
+          </svg>
+        </a>
+        <a href="#latest">Latest</a>
+        <a href="#work">Work</a>
+        <a href="/blog">Writings</a>
+        <a className="box" href="mailto:aakashmallik7777@gmail.com">
+          <svg preserveAspectRatio="none" viewBox="0 0 140 48">
+            <path d="M3 4Q70 0 137 3L139 44Q77 47 2 45L3 2M7 46L60 47" />
+          </svg>
+          <svg width="23" height="20" viewBox="0 0 24 20">
+            <path d="M2 3L22 2L23 18H1Z M2 4L12 12L22 3" />
+          </svg>
+          Say hi!
+        </a>
+      </nav>
+    </header>
+  );
+}
+function Introduction() {
+  return (
+    <section id="about">
+      <figure>
+        <canvas
+          width="1312"
+          height="1199"
+          aria-label="Chibi Aakash writing in a notebook"
+        ></canvas>
+        <div className="note paint">
+          that&apos;s me!
+          <svg viewBox="0 0 80 10">
+            <path d="M5 6Q31 1 79 5M25 8Q51 5 66 7" />
+          </svg>
+        </div>
+        <button className="paint" id="again">
+          Replay intro
+        </button>
+      </figure>
+      <article>
+        <div className="paint">
+          <span className="hi">Hey, I&apos;m</span>
+          <h1>
+            Aakash Mallik
+            <svg viewBox="0 0 500 32">
+              <path d="M5 13L72 9L44 7L319 6L491 3L483 8L500 10L489 14L493 20L319 23L402 25L4 29L13 24L0 21L14 18Z" />
+            </svg>
+          </h1>
+        </div>
+        <div className="role paint">Generalist Engineer</div>
+        <p className="paint">
+          I build capital markets software at <em>Wells Fargo</em>. After hours,
+          I explore the AI stack, from GPU programming to serving LLMs.
+        </p>
+        <div className="links paint">
+          <a aria-label="GitHub" href="https://github.com/mallikaakash">
+            <svg viewBox="0 0 24 24">
+              <path d="M9 22v-4c-4 1-4-2-6-3m13 7v-4q0-2-1-2c5-1 7-4 5-9l-.2-4-4 2q-4-1-8 0L4 3v4q-3 8 6 9l-1 2" />
+            </svg>
+          </a>
+          <a
+            aria-label="LinkedIn"
+            href="https://linkedin.com/in/aakash-mallik-82b99423b/"
+          >
+            <svg viewBox="0 0 24 24">
+              <path d="M2 2L22 1.8L22.5 22L2 22.3ZM7 10v8M7 6v.6M11 10v8m0-5c0-4 7-5 7 0v5" />
+            </svg>
+          </a>
+          <a aria-label="X" href="https://x.com/malliktwts">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 3H8L21 21H16ZM20 3L4 21" />
+            </svg>
+          </a>
+          <a className="resume" href="/Aakash_Resume.pdf">
+            Résumé
+          </a>
+        </div>
+      </article>
+    </section>
+  );
+}
+function Latest() {
+  return (
+    <div id="latest" className="notice" aria-label="Latest updates">
+      <div className="noticeTitle">
+        <svg className="pinArt" viewBox="0 0 52 57" aria-hidden="true">
+          <path d="M26 32L9 53L21 29" />
+          <path
+            fill="#ef9470"
+            d="M10 17Q25 23 29 6L44 18Q27 25 36 39Q17 39 10 17Z"
+          />
+          <path fill="#ffc49f" d="M26 6Q34 2 43 12T42 21Q33 20 26 6Z" />
+          <path d="M17 24L26 22M20 28L24 27" />
+        </svg>
+        <h2>Latest</h2>
+      </div>
+      <div className="bulletins">
+        {updates.map((item) => (
+          <a key={item.message} href={item.href}>
+            <time dateTime={item.date}>{item.when}</time>
+            <span>{item.message}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  );
+}
+function Experience() {
+  return (
+    <div id="experience" className="paint">
+      <div className="row">
+        <h2>Experience</h2>
+        <svg className="rule" preserveAspectRatio="none" viewBox="0 0 800 6">
+          <path d="M0 4Q200 1 399 3T800 2M500 5L785 3" />
+        </svg>
+      </div>
+      <div className="journey">
+        {["Company roles", "Freelance & contract"].map((heading, group) => (
+          <div key={heading} className="track">
+            <div className="kind">{heading}</div>
+            {roles.slice(group * 3, group * 3 + 3).map((job, index) => (
+              <details name="work-notes" key={job.name + job.role}>
+                <summary>
+                  <svg className="pin" viewBox="0 0 32 32">
+                    <path
+                      fill={["#ffd474", "#a9cfee", "#b8d9bf"][index]}
+                      d="M16 4C33 2 31 28 16 28S-1 5 17 4Z"
+                    />
+                    <path d="M9 17L14 21L23 11" />
+                  </svg>
+                  <div>
+                    <h3>{job.name}</h3>
+                    <small>{job.role}</small>
+                  </div>
+                  <time>{job.period}</time>
+                  <Plus />
+                </summary>
+                <div className="paper">
+                  <p>{job.about}</p>
+                  <p>{job.impact}</p>
+                </div>
+              </details>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+const stickers = [
+  function Sticker0() {
+    return (
+      <svg viewBox="0 0 90 80">
+        <path d="M13 25L46 10L76 31L54 67L16 56Z M13 25L54 67L46 10L16 56L76 31Z" />
+        <g fill="#a1caef">
+          <circle cx="13" cy="25" r="8" />
+          <circle cx="46" cy="10" r="8" />
+          <circle cx="76" cy="31" r="9" />
+          <circle cx="54" cy="67" r="8" />
+          <circle cx="16" cy="56" r="7" />
+        </g>
+      </svg>
+    );
+  },
+  function Sticker1() {
+    return (
+      <svg viewBox="0 0 90 80">
+        <path
+          fill="#ffdf85"
+          d="M3 20Q25 17 44 27Q57 15 84 14L87 61Q63 59 45 71Q23 62 5 66Z"
+        />
+        <path
+          fill="#fffdf6"
+          d="M7 12Q29 11 44 24Q59 11 80 8L82 55Q62 55 45 66Q27 55 9 59Z"
+        />
+        <path d="M44 24L45 66M15 24Q28 24 36 30M16 33L35 38M17 41L29 44M53 30L72 22M53 39L74 31M54 48L68 42" />
+      </svg>
+    );
+  },
+  function Sticker2() {
+    return (
+      <svg viewBox="0 0 90 80">
+        <path
+          fill="#c4dec4"
+          d="M3 24L29 17L55 24L83 14L87 62L58 72L32 65L6 72Z"
+        />
+        <path d="M29 17L32 65M55 24L58 72" />
+        <path strokeDasharray="4 5" d="M14 57Q26 30 40 49T69 37" />
+        <path fill="#f29877" d="M68 43Q45 19 59 10C78 -4 92 20 68 43Z" />
+        <circle fill="#fffdf5" cx="68" cy="20" r="5" />
+      </svg>
+    );
+  },
+];
+function Projects() {
+  return (
+    <div id="projects" className="paint">
+      <div className="row">
+        <h2>Projects</h2>
+        <svg className="rule" preserveAspectRatio="none" viewBox="0 0 800 6">
+          <path d="M0 4Q200 1 399 3T800 2M500 5L785 3" />
+        </svg>
+      </div>
+      <div className="grid">
+        {projects.map((project, index) => {
+          const Icon = stickers[index] ?? stickers[0];
+          return (
+            <details name="work-notes" key={project.name}>
+              <summary>
+                <Icon />
+                <div>
+                  <h3>{project.name}</h3>
+                  <small>{project.summary}</small>
+                </div>
+                <Plus />
+              </summary>
+              <div className="paper">
+                <b>{project.period}</b>
+                <p>{project.about}</p>
+                <p>{project.result}</p>
+                <small>{project.tech}</small>
+                <a href={project.url} target="_blank" rel="noopener">
+                  View on GitHub
+                </a>
+              </div>
+            </details>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+function Research() {
+  return (
+    <div id="research">
+      <div className="row">
+        <h2>Research &amp; awards</h2>
+        <svg className="rule" preserveAspectRatio="none" viewBox="0 0 800 6">
+          <path d="M0 4Q200 1 399 3T800 2M500 5L785 3" />
+        </svg>
+      </div>
+      <div className="papers">
+        <div>
+          <svg className="folio" viewBox="0 0 86 90" aria-hidden="true">
+            <path fill="#c8ddf3" d="M5 15L55 8L67 74L14 85Z" />
+            <path fill="#fffdf6" d="M18 3L60 5L78 22L73 83L15 77Z" />
+            <path fill="#ffdb84" d="M60 5L58 23L78 22Z" />
+            <path d="M27 17L49 18M26 26L44 27M26 36L64 38M29 47L28 65L62 67M32 60L41 53L50 57L62 46" />
+          </svg>
+          <div>
+            <h3>Published paper</h3>
+            <a
+              className="pub"
+              href="https://ieeexplore.ieee.org/document/10641651"
+              target="_blank"
+              rel="noopener"
+            >
+              QGAPHnet: QGA Based Hybrid QLSTM Model for Soil Moisture
+              Estimation
+            </a>
+            <small>IEEE IGARSS 2024, Athens</small>
+          </div>
+        </div>
+        <div>
+          <svg className="folio" viewBox="0 0 86 90" aria-hidden="true">
+            <path
+              fill="#ef9e89"
+              d="M18 49L8 84L24 75L33 85L42 54L53 86L61 74L79 79L63 44Z"
+            />
+            <circle fill="#ffdd7c" cx="41" cy="33" r="29" />
+            <circle cx="41" cy="33" r="24" />
+            <path
+              fill="#fff4bd"
+              d="M40 15L46 27L60 29L50 38L52 51L41 44L29 51L31 37L21 28L35 27Z"
+            />
+          </svg>
+          <div>
+            <h3>Highlights</h3>
+            <span>
+              IEEE IGARSS 2025 paper acceptance, fully funded travel and
+              registration waiver.
+            </span>
+            <details name="work-notes">
+              <summary>
+                <span>More awards</span>
+                <svg className="cross" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 13Q12 12 21 12M12 3L13 21" />
+                </svg>
+              </summary>
+              <div className="paper">
+                <p>
+                  Two 0G Labs grants totaling about INR 60,000 for a vector
+                  database project.
+                </p>
+                <p>
+                  WalGraph placed second in the Programmable Storage track at
+                  SUI Overflow 2025.
+                </p>
+                <p>
+                  KathaAI placed second at the KukuFM National Project K
+                  hackathon in 2025.
+                </p>
+                <p>
+                  All India ranks: 1373 in KVPY SX in 2021, 5 in ICSE Class X in
+                  2019 and 1 in the ASSET aptitude exam in 2016.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+function Bookshelf() {
+  return (
+    <div id="bookshelf" className="paint">
+      <div className="row">
+        <h2>My bookshelf</h2>
+        <svg className="rule" preserveAspectRatio="none" viewBox="0 0 800 6">
+          <path d="M0 4Q200 1 399 3T800 2M500 5L785 3" />
+        </svg>
+        <button className="random">
+          <svg width="27" height="27" viewBox="0 0 30 30" aria-hidden="true">
+            <path fill="#ffe49e" d="M6 2Q16 4 28 7L23 28L2 23Z" />
+            <path
+              strokeWidth="3.6"
+              d="M10 8h.1M20 11h.1M15 15h.1M9 19h.1M19 22h.1"
+            />
+          </svg>
+          Surprise me
+        </button>
+      </div>
+      <div className="intro">Pick a book to read a sample note.</div>
+      <div className="shelf" role="group" aria-label="Books">
+        <Image
+          alt=""
+          src="/sketchbook/shelf.png"
+          width={1983}
+          height={793}
+          unoptimized
+        />
+        <button className="cat" aria-label="Sleeping cat">
+          <span aria-hidden="true">z z Z</span>
+        </button>
+      </div>
+    </div>
+  );
+}
+function Plus() {
+  return (
+    <svg className="cross" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M3 13Q12 12 21 12M12 3L13 21" />
+    </svg>
+  );
+}
+export function Portfolio() {
+  return (
+    <>
+      <main id="top">
+        <Header />
+        <Introduction />
+        <Latest />
+        <div id="work">
+          <div className="workHead">
+            <h2>Work</h2>
+            <svg
+              className="rule"
+              preserveAspectRatio="none"
+              viewBox="0 0 800 6"
+            >
+              <path d="M0 4Q200 1 399 3T800 2M500 5L785 3" />
+            </svg>
+            <div className="jump">
+              <a href="#experience">Experience</a>
+              <a href="#projects">Projects</a>
+              <a href="#research">Research &amp; awards</a>
+            </div>
+          </div>
+          <Experience />
+          <Projects />
+          <Research />
+        </div>
+        <Bookshelf />
+        <footer>
+          <a href="https://aakashmallik1.substack.com/">
+            Field notes on Substack
+          </a>
+        </footer>
+      </main>
+      <dialog aria-labelledby="title">
+        <div className="notepaper">
+          <button id="close" aria-label="Close note" autoFocus>
+            ×
+          </button>
+          <div aria-live="polite" aria-atomic="true" id="page">
+            <div id="number"></div>
+            <h2 id="title"></h2>
+            <div id="author"></div>
+            <div id="text">
+              <p id="story"></p>
+              <p id="thought"></p>
+            </div>
+            <div id="sign"></div>
+          </div>
+          <div className="browse" aria-label="Browse notes">
+            <button id="previous">Previous book</button>
+            <button id="next">Next book</button>
+          </div>
+        </div>
+      </dialog>
+      <button id="skip" hidden>
+        Skip intro
+      </button>
+    </>
+  );
+}
