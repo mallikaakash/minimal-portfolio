@@ -17,7 +17,7 @@ export function Sketchbook({
       original.src = "/sketchbook/desk.png";
       const shelf = el.querySelector<HTMLImageElement>(".shelf img");
       const runtime =
-        mode === "portfolio" ? import("./portfolio") : import("./notebook");
+        mode === "portfolio" ? import("./portfolio-motion") : import("./notebook-motion");
       const [module] = await Promise.all([
         runtime,
         document.fonts.ready,

@@ -1,7 +1,10 @@
 ---
+shortTitle: "Genrec and the Netflix recommender"
+subtitle: "Scoring a catalogue in one pass"
+icon: 0
 title: "Genrec - The Netflix way of Recommending Bangers"
 date: "2026-09-15"
-description: "Go ditched classes — but it's more object-oriented than you think. A quick sketch of Go's composition-first philosophy, the DCI paradigm, and why structs + interfaces beat deep inheritance."
+description: "Notes on Netflix Genrec and prefill-only recommendation scoring."
 author: "Aakash Mallik"
 readingTime: TBD
 tags: ["Recommender Systems"]
@@ -19,7 +22,7 @@ Few things that I learnt about -
 - Implementing a prefill only inference
 - CUDA graphs and becnhmarking the delta in performance
 
-[explain briefly about prefill and decode, briefly explain about the steps of transformer especially the last head too. Diagram better]
+
 
 The genrec architecture itself is pretty intuitive and ingeneous. It commpiles a row into a singular prompt and passes it through a autoregressive model 
 to get the score. The final lm_head is used ONLY in the training phase to prevent too much drift and catastrophic destruction of the pretrained knowledge

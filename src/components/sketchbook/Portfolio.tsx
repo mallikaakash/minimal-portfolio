@@ -1,3 +1,4 @@
+import Link from "next/link"
 import Image from "next/image";
 import { roles, projects, updates } from "@/content/sketchbook";
 function Header() {
@@ -15,7 +16,7 @@ function Header() {
         </a>
         <a href="#latest">Latest</a>
         <a href="#work">Work</a>
-        <a href="/blog">Writings</a>
+        <Link href="/blog">Writings</Link>
         <a className="box" href="mailto:aakashmallik7777@gmail.com">
           <svg preserveAspectRatio="none" viewBox="0 0 140 48">
             <path d="M3 4Q70 0 137 3L139 44Q77 47 2 45L3 2M7 46L60 47" />

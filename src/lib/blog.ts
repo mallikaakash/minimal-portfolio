@@ -9,7 +9,10 @@ export interface BlogFrontmatter {
   title: string;
   date: string;
   description: string;
-  readingTime?: number;
+  readingTime?: number | "TBD";
+  shortTitle?: string;
+  subtitle?: string;
+  icon?: number;
   tags?: string[];
   author?: string;
   headerImage?: string; // Cute sticker/illustration at top
