@@ -83,6 +83,9 @@
   .controls {
     color: var(--blue);
   }
+  .active {
+    position: relative;
+  }
   .active:after {
     content: "";
     position: absolute;
@@ -355,7 +358,7 @@
 }
 @keyframes leaf {
   from {
-    transform: perspective(1250px) rotateY(-13deg);
+    transform: perspective(1250px) rotateY(13deg);
     opacity: 0.2;
   }
   to {
