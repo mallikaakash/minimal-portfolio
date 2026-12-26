@@ -1,0 +1,19 @@
+@font-face {
+  font-family: Title;
+  src: url("/sketchbook/title.ttf");
+}
+@font-face {
+  font-family: Hand;
+  src: url("/sketchbook/body.ttf");
+}
+body {
+  margin: 0;
+}
+.portfolio,
+.notebook {
+  min-height: 100vh;
+  display: flow-root;
+}
+.portfolio .shelf img {
+  height: auto;
+}
