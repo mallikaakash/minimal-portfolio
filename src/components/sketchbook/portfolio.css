@@ -1889,34 +1889,31 @@
     background: var(--tape);
   }
   .profilePeek strong {
-    font: 20px Title;
     display: block;
-  }
-  .profilePeek span {
-    font: 17px Hand;
-    color: var(--blue);
-  }
-  .profilePeek[data-network="GitHub"] .profilePhoto {
-    background: white url("/sketchbook/profile-github.png") center/contain
-      no-repeat;
-    aspect-ratio: 440/243;
-  }
-  .profilePeek[data-network="GitHub"] strong {
     font: 16px Hand;
     margin-top: 4px;
   }
-  .profilePeek[data-network="GitHub"] span {
-    display: none;
+  .profilePhoto {
+    background: white center/contain no-repeat;
+    border-radius: 3px;
+  }
+  .profilePeek[data-network="GitHub"] .profilePhoto {
+    background-image: url("/sketchbook/profile-github.png");
+    aspect-ratio: 440/243;
   }
   .profilePeek[data-network="LinkedIn"] {
     --tape: #addbf2db;
+    .profilePhoto {
+      background-image: url("/sketchbook/profile-linkedin.png");
+      aspect-ratio: 576/308;
+    }
   }
   .profilePeek[data-network="X"] {
     --tape: #b0e0bfde;
-  }
-  .profilePeek[data-network]:not([data-network="GitHub"]) {
-    width: 142px;
-    padding-block: 13px 10px;
+    .profilePhoto {
+      background-image: url("/sketchbook/profile-x.png");
+      aspect-ratio: 576/388;
+    }
   }
   @media (min-width: 680px) and (min-height: 460px) {
     .socialStamp:after {

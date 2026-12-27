@@ -19,7 +19,6 @@ export function resumePreview(root, signal) {
       const name = trigger.getAttribute("aria-label");
       profile.dataset.network = name;
       profile.querySelector("strong").textContent = name;
-      profile.querySelector("span").textContent = trigger.dataset.handle;
     }
     const box = trigger.getBoundingClientRect();
     const row = strip.getBoundingClientRect();
