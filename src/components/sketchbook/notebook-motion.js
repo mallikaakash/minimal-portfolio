@@ -44,7 +44,6 @@ export function mount(root, _original, signal) {
     window.addEventListener("scroll", progress, { passive: true, signal });
     progress();
   } else {
-    $("#replay").hidden = reduce;
     const resume = $("#resume");
     if (
       saved &&
@@ -55,8 +54,6 @@ export function mount(root, _original, signal) {
       resume.hidden = false;
       resume.href = "/blog/" + saved;
     }
-    $("#replay").onclick = () => play(false);
-    $("#skip").onclick = () => play(true);
   }
   function loop(now) {
     const t = (now - clock) / 360;
@@ -64,10 +61,6 @@ export function mount(root, _original, signal) {
     art.forEach((f) => f(t));
     root.style.setProperty("--writing-progress", String(clamp(t / 3.98)));
     const done = t >= 6.36;
-    if (!reader) {
-      $("#skip").hidden = done;
-      $("#replay").hidden = reduce || !done;
-    }
     if (!done) raf = requestAnimationFrame(loop);
   }
   function play(instant) {
@@ -94,10 +87,7 @@ export function mount(root, _original, signal) {
   window.addEventListener(
     "keydown",
     (e) => {
-      if (e.key === "Escape") {
-        if (reader) location.assign("/#writings");
-        else play(true);
-      }
+      if (reader && e.key === "Escape") location.assign("/#writings");
     },
     { signal },
   );

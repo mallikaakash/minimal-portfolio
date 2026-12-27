@@ -1,6 +1,6 @@
 # Aakash Mallik’s sketchbook
 
-This Next.js portfolio lives on the `redesign/sketchbook` branch. The HTML files in `design/reference` preserve the original mockups. Edit the React site in `src`.
+This Next.js portfolio is published from `main`. The HTML files in `design/reference` preserve the original mockups. Edit the React site in `src`.
 
 ## Local preview
 
@@ -11,7 +11,7 @@ For a production preview, run `npm run build -- --webpack` followed by `npm run 
 ## Editing the portfolio
 
 - Update the noticeboard, experience and projects in `src/content/sketchbook.ts`. Homepage copy and section markup live in `src/components/sketchbook/Portfolio.tsx`.
-- Replace the sample titles and reading notes in `src/content/sample-books.js` when the real bookshelf is ready. Match the clickable book areas to the replacement illustration in `public/sketchbook`.
+- Edit the sample reading notes in `src/content/sample-books.js`. Keep the titles in the same order as the clickable spines in `src/components/sketchbook/tree-shelf.js`.
 - Edit the articles in `src/content/blogs`. The homepage and the standalone /blog archive share one list. Writings uses MDX and saves a bookmark locally in the reader’s browser. External article images require an internet connection.
 - The shared handwriting and illustration code lives in `src/components/sketchbook/lettering.js` and `art.js`. Each page has its own motion and style files.
 

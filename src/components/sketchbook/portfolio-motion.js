@@ -46,7 +46,7 @@ export function mount(root, original, signal) {
   function compose() {
     root.classList.add("measure");
     const selectors = [
-      "header .logo,header nav a,.note,#again,.hi,h1,.role,article p,.resume",
+      "header .logo,header nav a,.note,.hi,h1,.role,article p,.resume",
       "#projects h2,#projects h3,.previewHint,.projectTitle small",
       "#bookshelf h2,#bookshelf .intro,.random",
       "#experience :is(h2,h3,small,.period)",
@@ -150,10 +150,6 @@ export function mount(root, original, signal) {
   }
   function scrollPaint(now) {
     for (const i of active) sectionFrame(i, now);
-    const skipButton = $("#skip");
-    const caption = finished ? "Skip animation" : "Skip intro";
-    if (skipButton.textContent !== caption) skipButton.textContent = caption;
-    skipButton.hidden = finished && ![...active].some((i) => ink[i].started);
   }
   function loop(now) {
     if (now - last >= 32) {
@@ -163,7 +159,7 @@ export function mount(root, original, signal) {
     }
     frame = requestAnimationFrame(loop);
   }
-  function skip() {
+  function finishIntro() {
     if (!finished) {
       finished = true;
       start = performance.now() - 6400;
@@ -173,7 +169,6 @@ export function mount(root, original, signal) {
       if (reduce || (active.has(i) && ink[i].started))
         sectionFrame(i, performance.now(), true);
     }
-    $("#skip").hidden = true;
   }
   function play() {
     cancelAnimationFrame(frame);
@@ -189,9 +184,6 @@ export function mount(root, original, signal) {
     scrollPaint(start);
     frame = requestAnimationFrame(loop);
   }
-  if (reduce) $("#again").hidden = true;
-  else $("#again").onclick = play;
-  $("#skip").onclick = skip;
   function completeShelf() {
     if (!complete.has(2)) sectionFrame(2, performance.now(), true);
   }
@@ -285,12 +277,12 @@ export function mount(root, original, signal) {
     (el) => "#" + el.id === location.hash,
   );
   if (reduce) {
-    skip();
+    finishIntro();
     target?.scrollIntoView();
   } else if (target || scrollY > 0) {
     // Deep links leave skipped sections pending for the return scroll.
     for (const i of scrollOrder) sectionFrame(i, performance.now());
-    skip();
+    finishIntro();
     target?.scrollIntoView();
     visit();
     frame = requestAnimationFrame(loop);

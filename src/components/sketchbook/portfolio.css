@@ -200,18 +200,6 @@
     border-left: 1px solid #abb2b6;
     padding-left: 22px;
   }
-  #again {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    bottom: -41px;
-    white-space: nowrap;
-    font: 20px Hand;
-    color: #536881;
-  }
-  #again:hover {
-    color: var(--blue);
-  }
   .row {
     gap: 24px;
   }
@@ -234,12 +222,6 @@
     display: block;
     font-size: 19px;
     color: #526073;
-  }
-  #skip {
-    position: fixed;
-    bottom: 5%;
-    right: 6%;
-    color: var(--blue);
   }
   [hidden] {
     display: none;
@@ -493,7 +475,7 @@
   .lettered {
     -webkit-text-fill-color: transparent;
   }
-  .lettered:not(#again, .note, .box, .active) {
+  .lettered:not(.note, .box, .active) {
     position: relative;
   }
   em {
@@ -512,13 +494,6 @@
   a:hover > .lettering,
   button:hover > .lettering {
     filter: saturate(2) brightness(1.35);
-  }
-  #skip {
-    background: var(--paper);
-    padding: 4px 10px;
-    right: 1.5%;
-    bottom: 2%;
-    z-index: 20;
   }
   .lettering {
     max-width: none;
@@ -996,9 +971,6 @@
     }
 
     figure {
-      margin-bottom: 58px;
-    }
-    figure:has(#again[hidden]) {
       margin-bottom: 24px;
     }
     section {

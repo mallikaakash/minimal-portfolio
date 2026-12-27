@@ -126,11 +126,6 @@
     font-size: 19px;
     flex-wrap: wrap;
   }
-  .foot button {
-    margin-left: auto;
-    font-size: 17px;
-    color: #526073;
-  }
   .foot a,
   .readingbar a,
   .controls a,

@@ -54,9 +54,6 @@ function Introduction() {
             <path d="M5 6Q31 1 79 5M25 8Q51 5 66 7" />
           </svg>
         </div>
-        <button className="paint" id="again">
-          Replay intro
-        </button>
       </figure>
       <article>
         <div className="paint">
@@ -527,9 +524,6 @@ export function Portfolio() {
           />
         </div>
       </dialog>
-      <button id="skip" hidden>
-        Skip intro
-      </button>
     </>
   );
 }

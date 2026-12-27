@@ -86,8 +86,6 @@ export function Contents() {
       <div className="foot">
         <a href="https://aakashmallik1.substack.com/">Substack</a>
         <a href="https://medium.com/@aakashmallik7777">Medium</a>
-        <button id="replay">Replay sketch</button>
-        <button id="skip">Skip animation</button>
       </div>
     </Sketchbook>
   );

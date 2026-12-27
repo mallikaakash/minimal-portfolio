@@ -51,12 +51,19 @@ async function check(browser, width) {
   }
   await page.goto(origin);
   await page.waitForSelector(".book", { state: "attached" });
+  const assertNoPlaybackControls = async () => {
+    assert.equal(await page.locator("#again, #skip, #replay").count(), 0);
+  };
+  await assertNoPlaybackControls();
   if (width !== 320) {
-    await page.locator("#skip").click();
-    await page.locator("#again").click();
-    await page.locator("#skip").click();
-  }
-  if (width !== 320) {
+    await page.waitForFunction(
+      () =>
+        document
+          .querySelector("main")
+          .style.getPropertyValue("--accentReveal") === "1",
+      null,
+      { timeout: 15000 },
+    );
     const visit = async (id) => {
       await page.locator("#" + id).evaluate((el) => el.scrollIntoView());
       await page.evaluate(
@@ -65,8 +72,6 @@ async function check(browser, width) {
             requestAnimationFrame(() => requestAnimationFrame(resolve)),
           ),
       );
-      const skip = page.locator("#skip");
-      if (await skip.isVisible()) await skip.click();
     };
     const visibleFraction = async (id, fraction) =>
       page.locator("#" + id).evaluate((el, fraction) => {
@@ -106,7 +111,6 @@ async function check(browser, width) {
             .style.getPropertyValue("--trail"),
         ) > 0,
     );
-    await page.locator("#skip").click();
     for (const id of [
       "experience",
       "freelance",
@@ -131,8 +135,6 @@ async function check(browser, width) {
       for (const row of await rows.all()) {
         await row.evaluate((el) => el.scrollIntoView({ block: "center" }));
         await page.waitForTimeout(70);
-        if (await page.locator("#skip").isVisible())
-          await page.locator("#skip").click();
       }
     }
     await page.locator('nav a[href="#top"]').click();
@@ -320,7 +322,7 @@ async function check(browser, width) {
   await fit();
   await page.goto(origin + "/blog");
   await page.waitForSelector(".writingList .lettering");
-  if (width !== 320) await page.locator("#replay").waitFor();
+  await assertNoPlaybackControls();
   await snapshot("writing");
   assert.deepEqual(errors, []);
   await page.close();
