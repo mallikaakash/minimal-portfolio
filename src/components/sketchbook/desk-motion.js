@@ -70,53 +70,29 @@ export function deskMotion(ctx, source) {
     base.drawImage(paper.canvas, x, y);
     base.restore();
   }
-  // Clear the old steam, mug and handle behind the moving ice.
-  patch("M953 676H1034L1032 880H979L970 855L980 825L953 776Z", -200, 500);
-  patch(
-    "M974 831L985 877H1066L1068 906L1090 915L1103 939L1104 972H973Z",
-    -200,
-    500,
-  );
-  patch("M929 969L1095 967L1106 1044L1085 1061H927Z", 0, -105);
-  patch("M958 877H1048V965H962Z", -201, 506);
   // Rebuild the hoodie and desk below the pen and journal.
   patch("M452 770L487 764L544 875L495 882Z", 62, -15);
   patch("M441 856L550 844L579 931H431Z", -176, 69);
   patch("M410 926H835V969H408Z", 0, 136);
-  patch("M349 1034L399 965L850 957L929 1066L923 1097H344Z", 0, -128);
+  patch("M488 861L542 849L603 953H484Z", -128, 75);
   const cuff = "M388 948Q369 926 405 883Q445 843 473 882L478 963L412 977Z";
   mark(base, cuff, "#343344");
-  mark(base, "M680 934Q792 830 838 909L852 959H686Z", "#3f3741");
-  // A small amount of reflected light under the computer.
-  mark(
-    base,
-    "M339 1085Q561 1070 929 1082L917 1109Q527 1116 347 1109Z",
-    "#74441d60",
-    null,
+  // Separate the desk from the character so the shoulders can turn while the
+  // books, plant and tabletop stay put. The notebook covers the desk seam.
+  const desk = surface();
+  desk.fillStyle = "#fff";
+  desk.fillRect(0, 0, 1312, 1199);
+  desk.drawImage(paper.canvas, 0, 1105, 1312, 94, 0, 1105, 1312, 94);
+  desk.drawImage(paper.canvas, 0, 1106, 1312, 33, 0, 970, 1312, 139);
+  desk.drawImage(paper.canvas, 1034, 680, 278, 519, 1034, 680, 278, 519);
+  const torso = new Path2D(
+    "M160 0H1032V510L904 608L899 661L832 722L798 848L788 969L415 974L314 971L210 835Z",
   );
-  wash(
-    base,
-    "M345 1077L405 939Q408 933 420 934L850 938L929 1077L924 1099Q916 1106 888 1104L367 1105Q349 1105 345 1096Z",
-    ["#535969", "#c4c6cf", "#828894"],
-    [345, 1090],
-    [928, 1090],
+  const stack = new Path2D(
+    "M0 805L148 799L285 830L268 874L285 893L328 902L316 946L330 973L351 993L341 1037L351 1058L189 1108L0 1060Z",
   );
-  mark(
-    base,
-    "M350 1087L926 1088M397 1093L405 1093M416 1093L424 1093M437 1093L444 1093",
-    null,
-    ink,
-    3,
-  );
-  mark(base, "M558 1090Q569 1101 586 1099H685Q703 1099 711 1090", "#535563");
-  for (let j = 0; j < 5; j++) {
-    for (let i = 0; i < 13; i++) {
-      const x = 416 + i * 34 - j * 7,
-        y = 958 + j * 17;
-      base.fillStyle = "#39394a";
-      base.fillRect(x, y, 30, 12);
-    }
-  }
+  // Continue the hoodie behind the elbow, removing the original painted hand.
+  patch("M654 889L798 837L806 981H646Z", 0, 118);
 
   // A glass of iced coffee, with a bent straw, marbled milk and ice at the surface.
   const glass = surface(202, 368);
@@ -253,15 +229,32 @@ export function deskMotion(ctx, source) {
     "#282836",
     2,
   );
-  // Orthographic projection of the screen revolving around the front hinge.
-  function mac(c, lift) {
-    const angle = lift * 1.69,
-      k = Math.sin(angle),
-      depth = 0.426 * Math.cos(angle) + 0.905 * k;
+  const tools = surface();
+  tools.translate(21, 0);
+  // Keyboard recedes toward the right. The screen is a foreground layer:
+  // fingers pass behind its near edge while the case remains fixed.
+  mark(tools, "M733 968L1054 910L1263 1029L881 1112Z", "#55331c55", null);
+  wash(
+    tools,
+    "M721 964L1052 900L1254 1020L874 1103L721 979Z",
+    ["#97a3b3", "#d2d8df", "#77869a"],
+    [860, 940],
+    [900, 1100],
+  );
+  mark(tools, "M723 965L875 1090L1250 1018M748 986L768 1002", null, ink, 3);
+  tools.save();
+  tools.transform(1, -0.18, 1.1, 0.88, 749, 966);
+  for (let row = 0; row < 5; row++)
+    for (let k = 0; k < 12; k++) {
+      tools.fillStyle = "#303544";
+      tools.fillRect(k * 21, row * 14, 18, 11);
+    }
+  mark(tools, "M89 77H182V117H89Z", "#b3bfce", "#697484", 1.6);
+  tools.restore();
+  function screen(c) {
     c.save();
-    c.translate(637, 1087);
-    c.scale(0.99 - 0.072 * lift, depth);
-    c.drawImage(lid.canvas, -292, -358);
+    c.transform(0.65, -0.132, 0.07, 0.85, 870, 795);
+    c.drawImage(lid.canvas, 0, 0);
     c.restore();
   }
   const page = surface(288, 158);
@@ -290,133 +283,137 @@ export function deskMotion(ctx, source) {
     "#98796b",
     2,
   );
-  function journal(c, fold, slide) {
-    c.save();
-    c.translate(
-      646 - slide * 288,
-      932 + slide * 87 - 30 * Math.sin(Math.PI * slide),
-    );
-    c.rotate(-slide * 0.066);
-    mark(c, "M-291 154L-248 17L-5 14L3 155Z", "#794739");
-    c.drawImage(page.canvas, -286, 0);
-    // The fore edge travels in an arc as the right half closes over the left.
-    const a = Math.PI * fold;
-    c.save();
-    c.transform(-Math.cos(a), -0.88 * Math.sin(a), 0, 1, 0, 0);
-    if (fold < 0.5) {
-      mark(c, "M-278 152L-241 12L-5 16L1 153Z", "#784237");
-      c.drawImage(page.canvas, -287, 0);
-    } else {
-      wash(
-        c,
-        "M-283 138L-248 1Q-160 -4 -9 1L8 141Z",
-        ["#254549", "#609087", "#284d52"],
-        [-270, 52],
-        [-39, 160],
-      );
-      mark(
-        c,
-        "M-266 128L-239 10L-23 9L-8 130ZM-47 1L-36 139",
-        null,
-        "#edcd87",
-        3,
-      );
-      mark(c, "M-200 33L-88 34L-84 80L-204 78Z", "#fff4d8");
-      mark(
-        c,
-        "M-184 51Q-171 46 -168 52L-159 47L-149 51L-132 47M-180 60L-109 58",
-        null,
-        "#4b4649",
-        2,
-      );
-    }
-    c.restore();
-    c.restore();
-  }
+  tools.save();
+  tools.translate(564, 940);
+  tools.scale(0.85, 1);
+  mark(
+    tools,
+    "M-291 154L-248 17L244 14L289 153L12 155L-2 162L-24 155Z",
+    "#794739",
+  );
+  tools.drawImage(page.canvas, -286, 0);
+  tools.scale(-1, 1);
+  tools.drawImage(page.canvas, -287, 0);
+  tools.restore();
   const writingHand = new Path2D(
     "M380 910 Q395 858 444 860 L487 856 L461 794 Q451 766 475 770 Q484 768 496 795 L527 866 Q563 878 568 936 L562 946 L581 997 L557 977 L545 956 Q540 965 529 961 Q519 983 479 977 Q450 998 403 968 L383 954Z",
   );
   const palm = new Path2D(
     "M678 943Q691 897 738 885Q794 873 826 903L842 942L829 953Q787 951 760 960L740 955L726 960L711 954Q696 963 690 951Q678 953 678 943Z",
   );
-  function reach(c, x, y, side, typing, t) {
-    const start = side === 1 ? 830 : 400;
-    const dx = x - start,
-      dy = y - 925;
-    if (Math.hypot(dx, dy) > 10) {
-      const blend = ease(clamp((Math.hypot(dx, dy) - 10) / 30));
-      c.save();
-      c.globalAlpha = blend;
-      c.translate(start, 925);
-      c.rotate(Math.atan2(dy, dx));
-      const length = Math.hypot(dx, dy);
+  // Draw and texture each link just once in its local, unrotated space.
+  // The pivot distance is fixed even when a wrist is at the edge of the desk.
+  const upperLength = 156,
+    foreLength = 150;
+  function sleeve(length, cuff) {
+    const layer = surface(length + 170, 186);
+    layer.translate(85, 93);
+    const shape = cuff
+      ? "M-45 -57Q-30 -91 37 -84L104 -72Q135 -77 144 -58L152 54Q146 78 126 75L32 87Q-51 85 -66 39Q-87 -26 -45 -57Z"
+      : "M-32 -74Q-71 -52 -73 9Q-61 73 -13 79L137 78Q222 74 225 5Q219 -77 150 -79Q128 -92 96 -74Q16 -89 -32 -74Z";
+    wash(
+      layer,
+      shape,
+      ["#a4b2c8", "#8999b0", "#657690", "#40516c"],
+      [10, -80],
+      [16, 83],
+    );
+    layer.save();
+    layer.clip(new Path2D(shape));
+    layer.globalAlpha = 0.48;
+    layer.drawImage(
+      paper.canvas,
+      330,
+      655,
+      109,
+      144,
+      -75,
+      -92,
+      length + 155,
+      186,
+    );
+    layer.restore();
+    mark(
+      layer,
+      "M12 -76Q43 -68 67 -33M45 -66L57 -43M66 71Q92 57 102 32M85 64L103 52",
+      null,
+      "#303144",
+      2.4,
+    );
+    if (cuff) {
       wash(
-        c,
-        `M-28 -41Q0 -64 ${length} -41Q${length + 18} 3 ${length} 44Q25 61 -28 38Q-48 8 -28 -41Z`,
-        ["#94a5bd", "#67768e", "#36425a"],
-        [0, -46],
-        [0, 44],
+        layer,
+        "M104 -70Q149 -80 161 -50Q185 -8 161 56Q152 78 112 74Q142 14 104 -70Z",
+        ["#94a3b8", "#455570"],
+        [145, -58],
+        [155, 64],
       );
-      for (let i = 2; i < 23; i += 6)
-        mark(c, `M${length - i} -41q-11 40 2 83`, null, "#303142", 2);
-      c.restore();
+      for (let i = -56; i < 67; i += 12) {
+        const x = 128 - (i * i) / 185;
+        mark(layer, `M${x} ${i}l39 -3`, null, "#39435a", 2.5);
+      }
     }
+    return layer.canvas;
+  }
+  const upper = sleeve(upperLength, false),
+    fore = sleeve(foreLength, true);
+  function link(c, part, x, y, angle) {
     c.save();
     c.translate(x, y);
-    c.scale(side, 1);
-    c.translate(-830, -925);
-    // Finger pads release and depress independently between short typing pauses.
-    for (let i = 0; i < 4; i++) {
-      const l = [676, 698, 722, 748][i],
-        r = [698, 722, 748, 848][i];
-      const tap =
-        typing * Math.max(0, Math.sin(t * 18 + i * 1.7 + side * 3)) ** 4 * 9;
-      c.save();
-      c.beginPath();
-      c.rect(l - 0.4, 862, r - l + 1, 120);
-      c.clip();
-      c.translate(0, tap);
-      c.clip(palm);
-      c.drawImage(paper.canvas, 670, 870, 183, 100, 670, 870, 183, 100);
-      c.restore();
-    }
+    c.rotate(angle);
+    c.drawImage(part, -85, -93);
     c.restore();
   }
-  function write(c, t, release) {
-    let a = t % 3.6,
-      u = Math.min(1, a / 2.8);
-    let x = 20 * u - 9 + 2 * Math.sin(t * 32),
-      y = 4 * Math.sin(t * 27) + 2 * Math.cos(39 * t);
-    if (a > 2.8) {
-      x = 11 - (20 * (a - 2.8)) / 0.8;
-      y = -13 * Math.sin(((a - 2.8) / 0.8) * Math.PI);
-    }
+  function arm(c, sx, sy, wx, wy, tap) {
+    // Two-link inverse kinematics, with the elbow always outside the torso.
+    const dx = wx - sx,
+      dy = wy - sy,
+      dist = Math.hypot(dx, dy);
+    const angle =
+      Math.atan2(dy, dx) -
+      Math.acos(
+        Math.min(
+          1,
+          (dist * dist + upperLength ** 2 - foreLength ** 2) /
+            (2 * dist * upperLength),
+        ),
+      );
+    const ex = sx + upperLength * Math.cos(angle),
+      ey = sy + upperLength * Math.sin(angle);
+    const bend = Math.atan2(wy - ey, wx - ex);
+    link(c, upper, sx, sy, angle);
+    link(c, fore, ex, ey, bend);
     c.save();
-    c.translate(402 + x * 0.38 + release * 39, 927 + y * 0.24 - 36 * release);
-    c.rotate(y * 0.003 - 0.38 * release);
-    c.scale(1 + x / 280, 1);
+    c.translate(
+      ex + foreLength * Math.cos(bend),
+      ey + foreLength * Math.sin(bend),
+    );
+    c.rotate((bend - 2.12) * 0.36 + 0.093 * tap);
+    c.translate(-830, -925);
+    c.clip(palm);
+    c.drawImage(paper.canvas, 670, 870, 183, 100, 670, 870, 183, 100);
+    c.restore();
+  }
+  function write(c, t, pause, think) {
+    const a = t % 3.6,
+      stroke = 1 - pause;
+    const sweep = clamp(a / 2.8) - ease(clamp((a - 2.8) / 0.8));
+    const x =
+      (sweep * 22 - 11 + Math.sin((Math.PI * 34 * a) / 3.6) * 2) * stroke;
+    const y =
+      (4 * Math.sin((Math.PI * 30 * a) / 3.6) +
+        2 * Math.cos((Math.PI * 44 * a) / 3.6) -
+        15 * Math.sin(Math.PI * clamp((a - 2.8) / 0.8))) *
+      stroke;
+    c.save();
+    c.translate(402 + x, 927 + y - 9 * pause);
+    c.rotate(y * 0.003 - 0.29 * pause - 0.15 * think);
     c.translate(-402, -927);
     c.clip(writingHand);
     c.drawImage(paper.canvas, 0, 0);
     c.restore();
   }
-  function pen(c, p) {
-    c.save();
-    c.translate(521 + 130 * p, 877 + 254 * p);
-    c.rotate(0.71 * (1 - p) + 0.035 * p);
-    wash(
-      c,
-      "M-115 -11L84 -10L100 0L84 11L-115 11Q-133 1 -115 -11Z",
-      ["#101526", "#434157", "#151523"],
-      [0, -11],
-      [0, 11],
-    );
-    mark(c, "M83 -8L130 0L83 9Z", "#ecbd57");
-    mark(c, "M-112 -10V10M-48 -11V10M75 -9V9M-108 -5H-56", null, "#e1b259", 4);
-    mark(c, "M105 0L128 0", null, ink, 2);
-    c.restore();
-  }
-  function face(c, t, focus) {
+  function face(c, t, focus, lookDown) {
     const blink = clamp(1 - Math.abs(((t + 2.35) % 3.5) - 3.25) * 9);
     for (const [x, y] of [
       [569, 538],
@@ -430,7 +427,10 @@ export function deskMotion(ctx, source) {
       c.drawImage(paper.canvas, x - 16, y - 46, 32, 32, -16, -16, 32, 32);
       c.restore();
       c.save();
-      c.translate(x + focus * 5 * Math.sin(t * 3), y - 9 * focus);
+      c.translate(
+        x + focus * (15 + 3 * Math.sin(t * 3)),
+        y - 6 * focus + 5 * lookDown,
+      );
       c.scale(1, 1 - 0.94 * blink);
       c.beginPath();
       c.arc(0, 0, 11, 0, 7);
@@ -439,87 +439,74 @@ export function deskMotion(ctx, source) {
       c.restore();
     }
   }
-  // The screen hides the keys from the front. Sleeve movement and short
-  // ink strokes at each shoulder carry the rhythm of the keystrokes.
-  const sleeve = new Path2D(
-    "M235 812L219 740L309 727L415 711L447 821L389 839L323 857L314 822L274 813L279 814Z",
-  );
-  function typing(c, t, amount, beat) {
-    c.save();
-    c.clip(sleeve);
-    c.drawImage(
-      paper.canvas,
-      212,
-      701,
-      265,
-      151,
-      212,
-      701 - 10 * beat,
-      265,
-      151,
-    );
-    c.restore();
-    for (const side of [-1, 1]) {
-      const hit = Math.max(0, Math.sin(15 * t + side * 1.6));
-      c.save();
-      c.translate(side === 1 ? 922 : 296, 722);
-      c.scale(side, 1);
-      c.globalAlpha = amount * (0.15 + 0.85 * hit);
-      mark(
-        c,
-        "M1 8Q-4 -9 3 -24M19 15Q26 0 40 -3M30 31L48 30",
-        null,
-        "#443237",
-        5,
-      );
-      c.restore();
-    }
-  }
-  // One reversible sequence keeps contact between the hand, cover and hinge.
   function draw(t) {
     const time = t % 14.8;
     const step = (start, duration) => ease(clamp((time - start) / duration));
-    const phase = (start, duration, end) =>
-      step(start, duration) - step(end, duration);
-    const release = phase(3.6, 0.42, 14.38);
-    const put = phase(4, 0.54, 13.84),
-      fold = phase(4.63, 0.77, 13.04);
-    const slide = phase(5.43, 0.7, 12.26),
-      lift = phase(6.18, 0.91, 11.28);
-    const type = phase(7.1, 0.24, 11);
-    const grab = phase(5.87, 0.34, 12.15) - phase(6.86, 0.33, 11.09);
-    const follow = Math.sin(Math.PI * slide);
-    const rhythm = type * (Math.sin(t * 2.8) > 0.65 ? 0.05 : 1);
+    // Finish a word, glance at the screen, then follow with shoulder and hand.
+    // On return the gaze drops first. The hand lingers over the trackpad while
+    // the pen finds the next line, then settles on the page after writing starts.
+    const gaze = step(3.42, 0.48) - step(9.5, 0.55);
+    const pause = step(3.62, 0.59) - step(10.64, 0.82);
+    const turn = step(3.85, 1.33) - step(9.91, 1.48);
+    const reach = step(4.22, 1.12);
+    const back = step(10.96, 1.3);
+    const pad = step(8.76, 0.73) - step(11.12, 0.91);
+    const think = Math.sin(Math.PI * step(9.95, 0.96));
+    const nod = Math.sin(Math.PI * step(9.59, 0.82));
+    const taps =
+      step(5.35, 0.2) - step(6.71, 0.25) + step(7.53, 0.2) - step(8.61, 0.22);
+    const beat =
+      taps * Math.pow(0.5 + 0.5 * Math.sin(t * 20 + Math.sin(9 * t)), 3);
+    const lean = 0.098 * turn - 0.029 * nod + 0.006 * taps * Math.sin(4 * t);
+    const pivotX = 402,
+      pivotY = 927;
+    ctx.drawImage(desk.canvas, 0, 0);
+    ctx.save();
+    ctx.translate(pivotX, pivotY);
+    ctx.rotate(lean);
+    ctx.translate(-pivotX, -pivotY);
+    ctx.clip(torso);
     ctx.drawImage(base.canvas, 0, 0);
-    face(ctx, t, Math.max(lift, Math.sin(Math.PI * fold) * 0.45));
-    if (!lift) mac(ctx, 0);
-    journal(ctx, fold, slide);
-    const letGo = phase(4.53, 0.28, 13.56);
-    if (put > 0) pen(ctx, put);
-    const liftHand = grab * (12 - 190 * Math.sin(lift * 1.68));
-    const pulse = Math.sin(t * 15) * rhythm;
-    reach(
-      ctx,
-      830 - fold * (1 - slide) * 190 - 25 * type - 56 * grab,
-      925 - 118 * Math.sin(Math.PI * fold) + liftHand + 7 * pulse,
-      1,
-      rhythm,
-      t,
-    );
-    if (put > 0) {
-      reach(
+    face(ctx, time, gaze, nod);
+    ctx.restore();
+    // Rotate the shoulder around the same planted pen wrist as the hoodie.
+    const sx = pivotX + 409 * Math.cos(lean) + 176 * Math.sin(lean);
+    const sy = pivotY + 409 * Math.sin(lean) - 176 * Math.cos(lean);
+    const wx =
+      807 + 157 * (reach - back) - 33 * pad + 12 * Math.sin(time * 4) * taps;
+    const wy =
+      948 -
+      7 * (reach - back) +
+      39 * pad -
+      49 * Math.sin(Math.PI * reach) -
+      32 * Math.sin(Math.PI * back) -
+      9 * beat -
+      6 * taps;
+    ctx.drawImage(tools.canvas, 0, 0);
+    arm(ctx, sx, sy, wx, wy, beat);
+    write(ctx, time < 8 ? time : time - 7.6, pause, think);
+    screen(ctx);
+    if (beat > 0.04) {
+      ctx.save();
+      ctx.globalAlpha = beat * 0.88;
+      mark(
         ctx,
-        400 - 83 * follow + 40 * type + 156 * (put - letGo) + 35 * (1 - put),
-        925 + 134 * follow + 175 * (put - letGo) - 62 * (1 - put) - 8 * pulse,
-        -1,
-        rhythm,
-        t,
+        "M861 785L852 760M846 797L821 782M839 811L823 809",
+        null,
+        ink,
+        4,
       );
-    } else
-      write(ctx, time > 14 ? time - 14.8 + 3.6 : Math.min(time, 3.6), release);
-    if (type > 0) typing(ctx, t, rhythm, pulse);
-    if (lift > 0) mac(ctx, lift);
-    drink(ctx, t);
+      ctx.restore();
+    }
+    ctx.save();
+    ctx.clip(stack);
+    ctx.drawImage(paper.canvas, 0, 0);
+    ctx.restore();
+    ctx.save();
+    ctx.translate(-578, 161);
+    ctx.scale(0.88, 0.88);
+    drink(ctx, (time * 12) / 14.8);
+    ctx.restore();
   }
   draw(0);
   const opening = surface();
