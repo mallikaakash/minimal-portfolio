@@ -1,5 +1,6 @@
 import { portraitPaint } from "./portrait-paint";
-import { clamp, ease } from "./lettering";
+import { clamp } from "./lettering";
+import { shelfDetail, shelfOutlines, shelfPaint } from "./shelf-art";
 export function createArt(canvas, original, shelfArt, wash, shelfPaths) {
   const ctx = canvas.getContext("2d"),
     base = document.createElement("canvas"),
@@ -82,128 +83,6 @@ export function createArt(canvas, original, shelfArt, wash, shelfPaths) {
     }
   }
   const windowDesk = original;
-  function brushwork(w, h, random) {
-    const mask = document.createElement("canvas");
-    mask.width = w;
-    mask.height = h;
-    const m = mask.getContext("2d"),
-      swipes = [],
-      R = random;
-    function paint(x, y, a, len, size, when, opacity, dur) {
-      const dx = Math.cos(a),
-        dy = Math.sin(a),
-        bend = (R() - 0.5) * size * 1.2;
-      const f = (u, v) => [
-        x + dx * u * len - dy * (v * size + bend * (1 - u * u)),
-        y + dy * u * len + dx * (v * size + bend * (1 - u * u)),
-      ];
-      for (let j = 0; j < 24; j++) {
-        const v = (R() - 0.5) * 0.94,
-          weight = (j < 5 ? 0.23 : 0.016) + R() * (j < 5 ? 0.24 : 0.1),
-          p = f(-1 + 0.24 * R(), v),
-          q = f(1 - 0.28 * R(), v + 0.08 * R()),
-          mid = f(R() * 0.44 - 0.22, v + 0.19 * (R() - 0.5));
-        swipes.push({
-          p,
-          q,
-          mid,
-          size: size * weight,
-          when: when + 0.06 * R(),
-          opacity: opacity * (0.4 + 0.6 * R()),
-          dur: dur * (0.82 + 0.28 * R()),
-        });
-      }
-    }
-    const zones =
-      h > w
-        ? [
-            [260, 220],
-            [430, 480],
-            [440, 760],
-            [390, 1040],
-            [460, 1290],
-            [310, 1500],
-            [410, 1800],
-            [650, 1830],
-          ]
-        : [
-            [593, 253],
-            [369, 838],
-            [1151, 844],
-            [758, 507],
-            [179, 970],
-            [867, 804],
-            [568, 1089],
-            [830, 267],
-          ];
-    zones.forEach(([x, y], k) => {
-      const tilt = R() * 1.4 - 1.2;
-      for (let j = 0; j < 9; j++) {
-        const a =
-          tilt + (j % 3 === 1 ? 1.3 : -0.3) + 0.7 * R() + (j % 2) * Math.PI;
-        paint(
-          x + (R() - 0.5) * 245,
-          y + (R() - 0.5) * 297,
-          a,
-          124 + 145 * R(),
-          46 + R() * 123,
-          (k % 3) * 0.11 + j * 0.117 + R() * 0.14,
-          0.26 + R() * 0.36,
-          0.32 + 0.28 * R(),
-        );
-      }
-    });
-    for (let j = 0; j < 2; j++)
-      for (let y = -50; y < h + 260; y += 122) {
-        const flip = R() < 0.5 ? 1 : -1;
-        paint(
-          w / 2,
-          y,
-          Math.PI * (flip == -1 ? 1 : 0) + (j ? -0.32 : 0.28),
-          w * 0.86,
-          230,
-          1.03 + j * 0.31 + 0.27 * R(),
-          0.57,
-          0.53,
-        );
-      }
-    swipes.sort((a, b) => a.when - b.when);
-    return (dest, image, t) => {
-      if (t <= 0) return;
-      m.clearRect(0, 0, w, h);
-      m.lineCap = "round";
-      m.strokeStyle = "white";
-      for (const z of swipes) {
-        if (t < z.when) break;
-        const u = clamp((t - z.when) / z.dur),
-          v = 1 - u;
-        const qx = z.p[0] * v + z.mid[0] * u,
-          qy = z.p[1] * v + z.mid[1] * u;
-        m.lineWidth =
-          z.size * (0.5 + 0.5 * u + 0.35 * clamp(t - z.when - z.dur));
-        m.globalAlpha = z.opacity * (0.6 + 0.4 * u);
-        m.beginPath();
-        m.moveTo(...z.p);
-        m.quadraticCurveTo(
-          qx,
-          qy,
-          v * qx + u * (v * z.mid[0] + u * z.q[0]),
-          v * qy + u * (v * z.mid[1] + u * z.q[1]),
-        );
-        m.stroke();
-      }
-      if (t > 1.97) {
-        m.globalAlpha = ease(clamp((t - 1.97) / 0.41));
-        m.fillStyle = "#fff";
-        m.fillRect(0, 0, w, h);
-      }
-      m.globalAlpha = 1;
-      m.globalCompositeOperation = "source-in";
-      m.drawImage(image, 0, 0, w, h);
-      m.globalCompositeOperation = "source-over";
-      dest.drawImage(mask, 0, 0);
-    };
-  }
   function studio(books) {
     const original = books ? shelfArt : windowDesk,
       target = books ? wash : canvas,
@@ -409,11 +288,7 @@ export function createArt(canvas, original, shelfArt, wash, shelfPaths) {
         "M1221 823Q1267 775 1263 877L1205 840ZM1249 773Q1308 718 1309 834Q1249 809 1249 773",
       ]);
     } else {
-      for (const [index, d] of shelfPaths.entries()) {
-        const start = (index % 6) * 0.12 + R() * 1.02;
-        trace(start, 1.1 + R(), d, 3.1, 0.93, ink, 1.8);
-        trace(start + 0.23, 1 + R(), d, 1.8, 0.46, lead, 5);
-      }
+      shelfOutlines(shelfPaths, trace, R);
     }
     const page = document.createElement("canvas");
     page.width = W;
@@ -431,80 +306,78 @@ export function createArt(canvas, original, shelfArt, wash, shelfPaths) {
     detail.height = H;
     const h = detail.getContext("2d");
     const hatches = [];
-    for (let pass = 0; pass < 3; pass++) {
-      const dy = [-0.93, 0.53, -0.32][pass];
-      for (let v = -W; v < W + H; v += 4 + R() * 5)
-        for (let x = 4; x < W - 6; x += 3) {
-          let y = v + x * dy,
-            g = lumin(x, y);
-          if (
-            y < 4 ||
-            y > H - 6 ||
-            g > (books ? [103, 77, 50] : [175, 104, 66])[pass]
-          )
-            continue;
-          const pts = [],
-            len = 8 + R() * 53,
-            xx = x;
-          while (
-            x - xx < len &&
-            x < W - 5 &&
-            lumin(x, v + x * dy) < [197, 127, 91][pass]
-          ) {
-            pts.push([
-              x + R() * 2,
-              v + x * dy + R() * 2 + 2 * Math.sin(x * 0.12),
-            ]);
-            x += 3;
+    const graphite = books ? shelfDetail(raw, W, H) : null;
+    if (!books) {
+      for (let pass = 0; pass < 3; pass++) {
+        const dy = [-0.93, 0.53, -0.32][pass];
+        for (let v = -W; v < W + H; v += 4 + R() * 5)
+          for (let x = 4; x < W - 6; x += 3) {
+            let y = v + x * dy,
+              g = lumin(x, y);
+            if (y < 4 || y > H - 6 || g > [175, 104, 66][pass]) continue;
+            const pts = [],
+              len = 8 + R() * 53,
+              xx = x;
+            while (
+              x - xx < len &&
+              x < W - 5 &&
+              lumin(x, v + x * dy) < [197, 127, 91][pass]
+            ) {
+              pts.push([
+                x + R() * 2,
+                v + x * dy + R() * 2 + 2 * Math.sin(x * 0.12),
+              ]);
+              x += 3;
+            }
+            if (pts.length > 1)
+              hatches.push({
+                pts,
+                time:
+                  1.48 +
+                  pass * 0.54 +
+                  0.64 * R() +
+                  (y / H) * 0.86 +
+                  0.24 * Math.sin(xx * 0.019),
+                width: 1 + R() * 2.4,
+                alpha: (0.13 + 0.65 * R()) * (1 - g / 255),
+                color: pass ? ink : indigo,
+              });
           }
-          if (pts.length > 1)
-            hatches.push({
-              pts,
-              time:
-                1.48 +
-                pass * 0.54 +
-                0.64 * R() +
-                (y / H) * 0.86 +
-                0.24 * Math.sin(xx * 0.019),
-              width: 1 + R() * 2.4,
-              alpha: (0.13 + 0.65 * R()) * (1 - g / 255),
-              color: pass ? ink : indigo,
-            });
-        }
-    }
-    for (let k = 0; k < (books ? 6600 : 12500); k++) {
-      let x = 4 + R() * (W - 10),
-        y = 5 + R() * (H - 19),
-        g = lumin(x, y);
-      if (g > 175 || (books && g > 105 && R() < 0.65)) continue;
-      let pts = [],
-        a = R() * Math.PI * 2;
-      for (let i = 0; i < 19; i++) {
-        pts.push([x + R(), y + R()]);
-        const score = (t) => lumin(x + 3 * Math.cos(t), y + 3 * Math.sin(t));
-        let best = a,
-          val = score(a);
-        for (let off of [-0.7, 0.7, -0.34, 0.34])
-          if (score(a + off) + 5 < val) {
-            best = a + off;
-            val = score(best);
-          }
-        if (val > g + 32) break;
-        a = best;
-        x += 3 * Math.cos(a);
-        y += 3 * Math.sin(a);
       }
-      if (pts.length > 2)
-        hatches.push({
-          pts,
-          time: 2.12 + R() * 1.67 + 0.31 * Math.sin(x * 0.022),
-          width: 0.8 + R() * 2,
-          alpha: 0.18 + 0.57 * R(),
-          color: ink,
-        });
+      for (let k = 0; k < 12500; k++) {
+        let x = 4 + R() * (W - 10),
+          y = 5 + R() * (H - 19),
+          g = lumin(x, y);
+        if (g > 175) continue;
+        let pts = [],
+          a = R() * Math.PI * 2;
+        for (let i = 0; i < 19; i++) {
+          pts.push([x + R(), y + R()]);
+          const score = (t) => lumin(x + 3 * Math.cos(t), y + 3 * Math.sin(t));
+          let best = a,
+            val = score(a);
+          for (let off of [-0.7, 0.7, -0.34, 0.34])
+            if (score(a + off) + 5 < val) {
+              best = a + off;
+              val = score(best);
+            }
+          if (val > g + 32) break;
+          a = best;
+          x += 3 * Math.cos(a);
+          y += 3 * Math.sin(a);
+        }
+        if (pts.length > 2)
+          hatches.push({
+            pts,
+            time: 2.12 + R() * 1.67 + 0.31 * Math.sin(x * 0.022),
+            width: 0.8 + R() * 2,
+            alpha: 0.18 + 0.57 * R(),
+            color: ink,
+          });
+      }
+      hatches.sort((a, b) => a.time - b.time);
     }
-    hatches.sort((a, b) => a.time - b.time);
-    const pigment = books ? brushwork(W, H, R) : portraitPaint(W, H);
+    const pigment = books ? shelfPaint(W, H) : portraitPaint(W, H);
     let index = 0,
       prev = -1;
     return (t) => {
@@ -543,7 +416,11 @@ export function createArt(canvas, original, shelfArt, wash, shelfPaths) {
         for (let p of z.pts) h.lineTo(...p);
         h.stroke();
       }
-      ctx.drawImage(detail, 0, 0);
+      if (graphite) {
+        ctx.globalAlpha = clamp((t - 1.45) / 1.85);
+        ctx.drawImage(graphite, 0, 0);
+        ctx.globalAlpha = 1;
+      } else ctx.drawImage(detail, 0, 0);
       pigment(ctx, original, t - 3.98);
     };
   }

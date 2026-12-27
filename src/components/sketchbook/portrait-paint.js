@@ -79,6 +79,10 @@ function tip(random, wet) {
 }
 
 export function portraitPaint(w, h, random = Math.random) {
+  return brushPaint(w, h, marks, washes, random);
+}
+
+export function brushPaint(w, h, marks, washes, random) {
   const mask = surface(w, h),
     colour = surface(w, h);
   const tips = [tip(random, false), tip(random, false), tip(random, true)];
@@ -87,9 +91,9 @@ export function portraitPaint(w, h, random = Math.random) {
       const wet = i >= marks.length;
       const length =
         Math.hypot(cx - x, cy - y) + Math.hypot(endX - cx, endY - cy);
-      const steps = Math.ceil(length / (wet ? 10 : 5));
+      const steps = Math.ceil(length / Math.min(width * 0.1, wet ? 10 : 5));
       const phase = random() * 6.28;
-      const drift = wet ? 4 : 15;
+      const drift = wet ? 4 : Math.min(width * 0.28, 15);
       const points = [];
       for (let j = 0; j <= steps; j++) {
         const t = j / steps,

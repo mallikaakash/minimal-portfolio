@@ -1419,6 +1419,7 @@
     pointer-events: none;
   }
   .shelf .tree,
+  .shelf .wash,
   .book canvas {
     filter: url("/sketchbook/detail.svg#spine") brightness(1.13) contrast(1.07)
       saturate(1.13) drop-shadow(0 1px 1px #40241744)
