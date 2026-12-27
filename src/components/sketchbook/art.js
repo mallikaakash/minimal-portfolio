@@ -206,8 +206,8 @@ export function createArt(canvas, original, shelfArt, wash, shelfPaths) {
   function studio(books) {
     const original = books ? shelfArt : windowDesk,
       target = books ? wash : canvas,
-      W = books ? shelfArt.width : 1312,
-      H = books ? shelfArt.height : 1199;
+      W = books ? shelfArt.naturalWidth : 1312,
+      H = books ? shelfArt.naturalHeight : 1199;
     if (books) {
       target.width = W;
       target.height = H;
@@ -471,7 +471,7 @@ export function createArt(canvas, original, shelfArt, wash, shelfPaths) {
             });
         }
     }
-    for (let k = 0; k < (books ? 26000 : 12500); k++) {
+    for (let k = 0; k < (books ? 6600 : 12500); k++) {
       let x = 4 + R() * (W - 10),
         y = 5 + R() * (H - 19),
         g = lumin(x, y);

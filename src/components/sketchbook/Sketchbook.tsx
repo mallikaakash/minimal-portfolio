@@ -21,6 +21,7 @@ export function Sketchbook({
           : import("./notebook-motion");
       const [module] = await Promise.all([
         runtime,
+        el.querySelector<HTMLImageElement>(".shelf .tree")?.decode(),
         document.fonts.load("1em Title"),
         document.fonts.load("1em Hand"),
         mode === "portfolio" ? original.decode() : undefined,

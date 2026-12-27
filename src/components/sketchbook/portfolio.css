@@ -1444,10 +1444,11 @@
   .shelf {
     position: relative;
     isolation: isolate;
-    aspect-ratio: 420/1010;
+    aspect-ratio: 420/1024;
     width: 100%;
-    filter: drop-shadow(2px 5px 2px #69401922);
+    filter: drop-shadow(0 1px 1px #40241740) drop-shadow(3px 6px 5px #442e202c);
   }
+  .shelf .tree,
   .shelf canvas {
     position: absolute;
     inset: 0;

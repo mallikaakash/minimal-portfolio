@@ -1,4 +1,4 @@
-import { drawShelf, width, height } from "./tree-shelf";
+import { paths, hits, width, height } from "./tree-shelf";
 import { previews } from "./preview-motion";
 import { createArt } from "./art";
 import { label, decorate, clamp } from "./lettering";
@@ -10,7 +10,7 @@ export function mount(root, original, signal) {
   const shelf = $(".shelf"),
     shelfArt = $(".tree"),
     wash = $(".wash");
-  const { paths, hits } = drawShelf(shelfArt);
+
   let start,
     frame,
     finished = false,

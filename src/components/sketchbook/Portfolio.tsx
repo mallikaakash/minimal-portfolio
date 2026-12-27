@@ -397,11 +397,14 @@ function Bookshelf() {
           role="group"
           aria-label="Books on my wooden tree shelf"
         >
-          <canvas
+          {/* The ink animation samples this exact local photo at native resolution. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
             className="tree"
-            width={840}
-            height={2020}
-            aria-hidden="true"
+            width={420}
+            height={1024}
+            src="/sketchbook/bookshelf-sticker.png"
+            alt="My zigzag wooden bookshelf with stacks of books and headphones in the bottom cubby"
           />
           <canvas className="wash" aria-hidden="true" hidden />
         </div>
