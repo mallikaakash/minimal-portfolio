@@ -157,7 +157,8 @@
     opacity: 0.85;
   }
   .role {
-    font: 27px Title;
+    font: 23px/1.25 Title;
+    text-wrap: balance;
     color: var(--blue);
   }
   p {
@@ -290,9 +291,7 @@
     .hi {
       font-size: 27px;
     }
-    .role {
-      font-size: 27px;
-    }
+
     p {
       margin: 10px 0 18px;
     }
@@ -1505,5 +1504,84 @@
     font-size: 19px;
     color: #425777;
     margin-top: 12px;
+  }
+}
+
+.portfolio {
+  .note .portraitPointer {
+    position: absolute;
+    width: 85%;
+    right: 18%;
+    top: 96%;
+    transform: rotate(-9deg);
+    pointer-events: none;
+  }
+  .previewHint,
+  .shelfPointer {
+    color: var(--blue);
+    pointer-events: none;
+  }
+  .previewHint {
+    font: 18px Hand;
+    position: relative;
+    margin-left: 52px;
+    transform: rotate(-4deg);
+  }
+  .previewHint svg {
+    position: absolute;
+    width: 50px;
+    right: 105%;
+    top: 40%;
+  }
+  #bookshelf .intro {
+    position: relative;
+    width: fit-content;
+  }
+  .shelfPointer {
+    position: absolute;
+    width: 45px;
+    top: 85%;
+    right: 12%;
+  }
+  @media (max-width: 680px) {
+    .shelfPointer {
+      width: 32px;
+      top: 92%;
+    }
+  }
+  .benchmark {
+    text-align: left;
+    padding: 12px 8px 0;
+    font-size: 16px;
+  }
+  .benchmark b {
+    font: 22px Title;
+  }
+  .benchmark div {
+    margin: 12px 0;
+    display: grid;
+    grid-template-columns: 42px 1fr 36px;
+    gap: 6px;
+    align-items: center;
+  }
+  .benchmark i {
+    display: block;
+    height: 14px;
+    background: #adcbe6;
+    border-radius: 3px 8px 4px 2px;
+    transform: rotate(-1deg);
+  }
+  .benchmark em {
+    background: none;
+  }
+  .benchmark div + div i {
+    background: #7bb99d;
+  }
+  .benchmark span {
+    font-size: 15px;
+  }
+  #preview-rlm,
+  #preview-khet {
+    width: min(284px, 75vw, 42dvh);
   }
 }

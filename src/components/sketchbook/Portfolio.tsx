@@ -43,7 +43,14 @@ function Introduction() {
         ></canvas>
         <div className="note paint">
           that&apos;s me!
-          <svg viewBox="0 0 80 10">
+          <svg
+            className="portraitPointer"
+            aria-hidden="true"
+            viewBox="0 0 88 54"
+          >
+            <path d="M78 3C80 34 40 43 43 23C46 9 70 37 9 43M21 33Q14 39 7 43L22 50" />
+          </svg>
+          <svg aria-hidden="true" viewBox="0 0 80 10">
             <path d="M5 6Q31 1 79 5M25 8Q51 5 66 7" />
           </svg>
         </div>
@@ -61,7 +68,9 @@ function Introduction() {
             </svg>
           </h1>
         </div>
-        <div className="role paint">Generalist Engineer</div>
+        <div className="role paint">
+          Forward Deployed Engineer &amp; Generalist
+        </div>
         <p className="paint">
           At <em>Wells Fargo</em>, I build software for debt capital markets and
           tools that automate testing and code review. After hours, I explore
@@ -177,6 +186,14 @@ function SectionTitle({ number, title }: { number: number; title: string }) {
         <path d={digit} strokeWidth="2.7" />
       </svg>
       <h2>{title}</h2>
+      {title === "Projects" && (
+        <span className="previewHint">
+          <svg viewBox="0 0 61 37" aria-hidden="true">
+            <path d="M58 6C36 0 13 5 8 32M3 21L8 33L18 25" />
+          </svg>
+          Try a preview
+        </span>
+      )}
     </div>
   );
 }
@@ -229,6 +246,11 @@ function Projects() {
                 >
                   GitHub
                 </a>
+                {project.demo && (
+                  <a href={project.demo.url} target="_blank" rel="noopener">
+                    {project.demo.label}
+                  </a>
+                )}
                 {project.notes && (
                   <Link href={project.notes}>Experiment notes</Link>
                 )}
@@ -363,7 +385,12 @@ function Bookshelf() {
           Surprise me
         </button>
       </div>
-      <div className="intro">Pick a book to read a sample note.</div>
+      <div className="intro">
+        Pick a book to read a sample note.
+        <svg className="shelfPointer" viewBox="0 0 60 55" aria-hidden="true">
+          <path d="M3 5C43 0 55 21 41 48M36 36L40 50L53 42" />
+        </svg>
+      </div>
       <div className="shelf" role="group" aria-label="Books">
         <Image
           alt=""

@@ -144,9 +144,9 @@ async function check(browser, width) {
     0,
   );
   assert.equal(await page.locator(".job > .stamp > svg image").count(), 6);
-  assert.equal(await page.locator(".projectRow a").count(), 5);
+  assert.equal(await page.locator(".projectRow a").count(), 11);
   const paragraphs = page.locator(".workCopy p, .workCopy .pub");
-  assert.equal(await paragraphs.count(), 23);
+  assert.equal(await paragraphs.count(), 27);
   assert(
     await paragraphs.evaluateAll((nodes) =>
       nodes.every(
@@ -225,7 +225,7 @@ async function check(browser, width) {
     await title.click();
     assert.equal(await page.locator(".workPreview:visible").count(), 0);
   }
-  assert.equal(await page.locator(".projectRow .workPreview").count(), 4);
+  assert.equal(await page.locator(".projectRow .workPreview").count(), 8);
   for (const row of await page.locator(".projectRow").all()) {
     await row.evaluate((el) => el.scrollIntoView({ block: "center" }));
     const trigger = row.locator(".previewTrigger");
@@ -233,7 +233,9 @@ async function check(browser, width) {
     await trigger.hover();
     const preview = row.locator(".workPreview");
     await preview.waitFor();
-    await preview.locator("img").evaluate((img) => img.decode());
+    if (await preview.locator(".benchmark").count()) {
+      assert.match(await preview.innerText(), /33%[\s\S]*50%/);
+    } else await preview.locator("img").evaluate((img) => img.decode());
     assert.equal(await preview.locator("svg").count(), 0);
     const bounds = await preview.boundingBox();
     assert.ok(bounds.x >= 0 && bounds.y >= 0);

@@ -46,7 +46,7 @@ export function mount(root, original, signal) {
     root.classList.add("measure");
     const selectors = [
       "header .logo,header nav a,.note,#again,.hi,h1,.role,article p,.resume",
-      "#projects h2,#projects h3,.projectTitle small",
+      "#projects h2,#projects h3,.previewHint,.projectTitle small",
       "#bookshelf h2,#bookshelf .intro,.random",
       "#experience :is(h2,h3,small,.period)",
       "#latest h2,.bulletins time,.bulletins span",

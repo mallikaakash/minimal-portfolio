@@ -91,6 +91,26 @@ export const contracts = [
 ];
 export const projects = [
   {
+    name: "Digest",
+    preview: "digest" as const,
+    period: "December 2026",
+    about:
+      "An offline reader for research papers. I can annotate PDFs, sketch in the margins and search across my library. With a model connected, I can trace answers back to the original passages.",
+    url: "https://github.com/mallikaakash/digest",
+    demo: {
+      label: "Take the tour",
+      url: "https://digest-paper-reader.vercel.app/#tour",
+    },
+  },
+  {
+    name: "Weight-Space Programming",
+    preview: "weights" as const,
+    period: "November 2026",
+    about:
+      "We made three targeted edits to the weights of SmolLM2-360M without fine-tuning. On 100 held-out Python tool calls, the model got 50 right, up from 33.",
+    url: "https://github.com/mallikaakash/weight-space-programming",
+  },
+  {
     name: "GenRec",
     preview: "genrec" as const,
     period: "September 2026",
@@ -98,6 +118,23 @@ export const projects = [
       "I reproduced Netflix’s recommender with Qwen2.5-0.5B. Fixing training and prompt truncation raised mean reciprocal rank by 26% on Amazon Beauty. Warm GPU requests take 23 ms.",
     url: "https://github.com/mallikaakash/genrec",
     notes: "/blog/Genrec",
+  },
+  {
+    name: "Research RLM",
+    preview: "rlm" as const,
+    period: "August 2026",
+    about:
+      "I built a recursive language model engine from scratch. The model writes code to explore a paper in a sandbox, then calls itself to examine smaller sections. A terminal dashboard shows each step.",
+    url: "https://github.com/mallikaakash/research-rlm",
+  },
+  {
+    name: "Khet Sarathi",
+    preview: "khet" as const,
+    period: "June 2025",
+    about:
+      "A WhatsApp assistant for farmers in 11 languages. Farmers can send voice notes, crop photos or market receipts to ask about crop care, local prices and weather.",
+    url: "https://github.com/mallikaakash/Khet-Sarathi",
+    demo: { label: "Watch demo", url: "https://youtu.be/ymTH8WDIFfA" },
   },
   {
     name: "WalGraph",

@@ -4,9 +4,9 @@ import "@/components/sketchbook/base.css";
 import { ThemeProvider } from "@/lib/theme";
 
 export const metadata: Metadata = {
-  title: "Aakash Mallik | Software Developer",
+  title: "Aakash Mallik | Forward Deployed Engineer & Generalist",
   description:
-    "Software Developer and AI Engineer building intelligent systems at the intersection of AI and software engineering.",
+    "Forward deployed engineer and generalist building software for capital markets and exploring machine learning systems.",
   keywords: [
     "Aakash Mallik",
     "Software Developer",
