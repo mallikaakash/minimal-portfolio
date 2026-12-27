@@ -1,4 +1,5 @@
 import { paths, mountSticker } from "./tree-shelf";
+import { resumePreview } from "./resume-preview";
 import { previews } from "./preview-motion";
 import { createArt } from "./art";
 import { label, decorate, clamp } from "./lettering";
@@ -215,7 +216,8 @@ export function mount(root, original, signal) {
     function tick(now) {
       const t = reduce ? 7 : (now - begin) / 1000;
       notes.forEach((f) => f(t));
-      if (t < 6.36 && $("dialog").open) noteTick = requestAnimationFrame(tick);
+      if (t < 6.36 && $("dialog[aria-labelledby=title]").open)
+        noteTick = requestAnimationFrame(tick);
     }
     tick(begin);
   }
@@ -266,7 +268,7 @@ export function mount(root, original, signal) {
         hero(finished ? 7 : (now - start) / 1000);
         visit();
         for (const i of scrollOrder) sectionFrame(i, now, complete.has(i));
-        if ($("dialog").open) {
+        if ($("dialog[aria-labelledby=title]").open) {
           noteLabels();
           notes.forEach((f) => f(7));
         }
@@ -276,6 +278,7 @@ export function mount(root, original, signal) {
   );
   prepare();
   previews(root, signal);
+  resumePreview(root, signal);
   if (!reduce) deskPaint = studio(false);
   ready = true;
   const target = [$("#top"), $("#work"), ...roots].find(
@@ -307,7 +310,7 @@ export function mount(root, original, signal) {
     },
     { signal },
   );
-  const dialog = $("dialog"),
+  const dialog = $("dialog[aria-labelledby=title]"),
     motion = matchMedia("(prefers-reduced-motion: reduce)");
 
   let current = -1;

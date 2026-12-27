@@ -119,7 +119,12 @@ function Introduction() {
               <path className="xStroke" d="M20 3L4 21" />
             </svg>
           </a>
-          <a className="resume" href="/Aakash_Resume.pdf">
+          <a
+            className="resume"
+            href="/Aakash_Resume.pdf"
+            aria-haspopup="dialog"
+            aria-controls="resumeReader"
+          >
             Résumé
           </a>
         </div>
@@ -486,6 +491,36 @@ export function Portfolio() {
             <button id="previous">Previous book</button>
             <button id="next">Next book</button>
           </div>
+        </div>
+      </dialog>
+      <aside className="resumePeek" aria-hidden="true" hidden>
+        <div />
+        Click to read
+      </aside>
+      <dialog id="resumeReader" aria-label="Aakash Mallik’s résumé">
+        <div className="resumeTools">
+          <button type="button" aria-pressed="false">
+            Zoom in
+          </button>
+          <a href="/Aakash_Resume.pdf" target="_blank" rel="noopener">
+            Open PDF
+          </a>
+          <a href="/Aakash_Resume.pdf" download>
+            Download
+          </a>
+          <button type="button" aria-label="Close résumé">
+            ×
+          </button>
+        </div>
+        <div className="resumeSheet" tabIndex={0} aria-label="Résumé page">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/sketchbook/resume-preview.png"
+            loading="lazy"
+            width={1530}
+            height={1980}
+            alt="Aakash Mallik’s one-page résumé. Open PDF for selectable text and links."
+          />
         </div>
       </dialog>
       <button id="skip" hidden>

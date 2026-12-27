@@ -1778,3 +1778,99 @@
     transform: scale(1.15) rotate(4deg);
   }
 }
+
+.portfolio {
+  .resumePeek {
+    position: fixed;
+    z-index: 15;
+    pointer-events: none;
+    width: min(268px, 53vh);
+    padding: 8px 8px 5px;
+    background: var(--paper);
+    color: var(--blue);
+    border: 1px solid #33455e;
+    border-radius: 4px 7px 5px 3px;
+    text-align: center;
+    font: 19px Title;
+    transform: rotate(-2deg);
+    box-shadow: 3px 5px 12px #17284030;
+    animation: liftResume 0.18s ease-out;
+  }
+  .resumePeek:before {
+    content: "";
+    position: absolute;
+    left: 36%;
+    width: 28%;
+    top: -9px;
+    height: 19px;
+    transform: rotate(4deg);
+    background: #f6d883c9;
+  }
+  .resumePeek div {
+    aspect-ratio: 17/22;
+    background: white url("/sketchbook/resume-preview.png") center/contain
+      no-repeat;
+    margin-bottom: 5px;
+  }
+  #resumeReader {
+    width: min(94vw, 860px, calc((94dvh - 52px) * 0.773));
+    min-width: min(94vw, 420px);
+    padding: 0;
+    border-radius: 6px;
+    background: var(--paper);
+    max-height: 94dvh;
+    box-shadow: 0 8px 35px #17284044;
+  }
+  #resumeReader[open] {
+    animation: liftResume 0.2s ease-out;
+  }
+  .resumeTools {
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px dashed #abb2b6;
+    padding: 0 clamp(9px, 2vw, 22px);
+    font: clamp(16px, 3vw, 20px) Hand;
+    color: var(--blue);
+  }
+  .resumeTools :is(button, a) {
+    display: grid;
+    place-items: center;
+    min-height: 42px;
+  }
+  .resumeTools button:last-child {
+    font-size: 30px;
+    min-width: 32px;
+    color: var(--ink);
+  }
+  .resumeTools :is(button, a):hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .resumeSheet {
+    max-height: calc(94dvh - 52px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    background: white;
+  }
+  .resumeSheet img {
+    height: auto;
+    max-width: none;
+  }
+  .resumeSheet.enlarged img {
+    width: clamp(890px, 160%, 1530px);
+  }
+}
+@keyframes liftResume {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+    scale: 0.97;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
