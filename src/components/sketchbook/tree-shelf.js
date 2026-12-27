@@ -67,7 +67,7 @@ function cropSpine(photo, { x, y, w, h, angle }) {
 
 export function mountSticker(shelf, photo, books, read, signal) {
   const board = shelf.parentElement;
-  const pointer = shelf.querySelector(".shelfPointer");
+  const guide = shelf.querySelector(".shelfGuide");
   const label = board.querySelector(".spineLabel");
   let dx = 0,
     dy = 0,
@@ -83,7 +83,7 @@ export function mountSticker(shelf, photo, books, read, signal) {
   function move(x, y) {
     clear();
     const maxX = (board.clientWidth - shelf.offsetWidth) / 2;
-    const minY = pointer.getBoundingClientRect().height - shelf.offsetTop;
+    const minY = guide.offsetHeight - shelf.offsetTop;
     const maxY = board.clientHeight - shelf.offsetTop - shelf.offsetHeight;
     dx = Math.max(-maxX, Math.min(x, maxX));
     dy = Math.max(minY, Math.min(y, maxY));
