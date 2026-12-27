@@ -1,3 +1,4 @@
+import { portraitPaint } from "./portrait-paint";
 import { clamp, ease } from "./lettering";
 export function createArt(canvas, original, shelfArt, wash, shelfPaths) {
   const ctx = canvas.getContext("2d"),
@@ -503,7 +504,7 @@ export function createArt(canvas, original, shelfArt, wash, shelfPaths) {
         });
     }
     hatches.sort((a, b) => a.time - b.time);
-    const pigment = brushwork(W, H, R);
+    const pigment = books ? brushwork(W, H, R) : portraitPaint(W, H);
     let index = 0,
       prev = -1;
     return (t) => {
