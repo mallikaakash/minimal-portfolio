@@ -105,4 +105,40 @@ export const books = [
     "I went in expecting the windmills. I would stay for the conversations between two tired people on a very long road.",
     "#d79f36",
   ],
+
+  [
+    "Never Lie",
+    "Freida McFadden",
+    "Snowed in at a house for sale, Tricia finds recordings left behind by a psychiatrist who disappeared.",
+    "I kept wondering which tape I’d play first, and how quickly I’d regret listening.",
+    "#756969",
+  ],
+  [
+    "Marker",
+    "Robin Cook",
+    "Two medical examiners try to understand why apparently healthy patients are dying after routine operations.",
+    "The neatness of the pattern was the part that made me uneasy. Who could see all these cases at once?",
+    "#81405f",
+  ],
+  [
+    "Vikram and Betaal",
+    "Indian folktales",
+    "A king carries a spirit through the night. Each story the spirit tells ends with a riddle that tests the king’s judgement.",
+    "I like to stop before Vikram answers. My first instinct is rarely the one I can defend.",
+    "#e8ca45",
+  ],
+  [
+    "Autobiography of a Yogi",
+    "Paramahansa Yogananda",
+    "Yogananda recalls his search for a teacher in India and the journey that took him to America.",
+    "I found myself lingering over the small exchanges between student and teacher.",
+    "#c1a479",
+  ],
+  [
+    "Greatest Short Stories of Dostoevsky",
+    "Fyodor Dostoevsky",
+    "A collection of stories about chance encounters, private fears and the strange choices people make under pressure.",
+    "I love how a conversation can feel perfectly ordinary until a single sentence makes me rethink the whole thing.",
+    "#bfada8",
+  ],
 ];

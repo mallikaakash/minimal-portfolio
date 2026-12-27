@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { WorkPreview } from "./WorkPreview";
 import { WritingList } from "./Notebook";
-import { books } from "@/content/sample-books";
 import { contracts, roles, projects, updates } from "@/content/sketchbook";
 function Header() {
   return (
@@ -370,7 +369,7 @@ function Bookshelf() {
   return (
     <div id="bookshelf" className="paint">
       <div className="row">
-        <h2>My bookshelf</h2>
+        <h2>Stickers</h2>
         <svg className="rule" preserveAspectRatio="none" viewBox="0 0 800 6">
           <path d="M0 4Q200 1 399 3T800 2M500 5L785 3" />
         </svg>
@@ -386,7 +385,7 @@ function Bookshelf() {
         </button>
       </div>
       <div className="intro">
-        Pick a spine or a title for a sample note.
+        Drag the shelf. Pick a book to read a note.
         <svg className="shelfPointer" viewBox="0 0 60 55" aria-hidden="true">
           <path d="M3 5C43 0 55 21 41 48M36 36L40 50L53 42" />
         </svg>
@@ -395,6 +394,8 @@ function Bookshelf() {
         <div
           className="shelf"
           role="group"
+          tabIndex={0}
+          aria-describedby="sticker-help"
           aria-label="Books on my wooden tree shelf"
         >
           {/* The ink animation samples this exact local photo at native resolution. */}
@@ -408,19 +409,11 @@ function Bookshelf() {
           />
           <canvas className="wash" aria-hidden="true" hidden />
         </div>
-        <ol className="bookIndex" aria-label="Book titles">
-          {books.map(([title, author], i) => (
-            <li key={title}>
-              <button type="button" aria-haspopup="dialog">
-                <span className="bookNumber">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span>{title}</span>
-                <span className="bookAuthor">{author}</span>
-              </button>
-            </li>
-          ))}
-        </ol>
+        <span id="sticker-help" hidden>
+          Use arrow keys to move the sticker, Home to centre it and Tab to
+          browse books.
+        </span>
+        <span className="spineLabel" aria-hidden="true" hidden />
       </div>
     </div>
   );

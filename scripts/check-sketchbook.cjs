@@ -250,7 +250,20 @@ async function check(browser, width) {
     await page.keyboard.press("Escape");
   }
   const books = page.locator(".book");
-  assert.equal(await books.count(), 15);
+  assert.equal(await books.count(), 20);
+  assert.equal(await page.locator(".bookIndex").count(), 0);
+  const shelf = page.locator(".shelf");
+  await shelf.focus();
+  const originX = (await shelf.boundingBox()).x;
+  await shelf.press("ArrowRight");
+  assert((await shelf.boundingBox()).x > originX);
+  await shelf.press("Home");
+  assert.equal((await shelf.boundingBox()).x, originX);
+  await books.first().hover();
+  assert.equal(
+    await page.locator(".spineLabel").innerText(),
+    await books.first().getAttribute("aria-label"),
+  );
   for (const book of await books.all()) {
     await book.click();
     assert.equal(

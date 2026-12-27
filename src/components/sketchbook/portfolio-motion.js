@@ -1,4 +1,4 @@
-import { paths, hits, width, height } from "./tree-shelf";
+import { paths, mountSticker } from "./tree-shelf";
 import { previews } from "./preview-motion";
 import { createArt } from "./art";
 import { label, decorate, clamp } from "./lettering";
@@ -113,7 +113,6 @@ export function mount(root, original, signal) {
       let done = t >= 6.36;
       shelfArt.style.opacity = done ? "1" : "0";
       wash.hidden = done;
-      $(".bookIndex").style.setProperty("--reveal", String(t));
       if (t > 0 && !done) {
         if (!bookPaint) bookPaint = studio(true);
         bookPaint(t);
@@ -340,63 +339,9 @@ export function mount(root, original, signal) {
         { duration: 260 },
       );
   }
-  const items = root.querySelectorAll(".bookIndex button");
-  // Touch browsers may redirect taps to a neighbouring rotated button.
-  // Resolve the original contact point, but let native clicks handle scrolling.
-  let touchedSpine;
-  shelf.addEventListener(
-    "pointerdown",
-    (event) => {
-      touchedSpine =
-        event.pointerType === "touch"
-          ? document
-              .elementFromPoint(event.clientX, event.clientY)
-              ?.closest(".book")
-          : null;
-    },
-    { signal },
-  );
-  books.forEach(([title, , , , color], i) => {
-    const { x, y, w, h, angle } = hits[i];
-    const button = document.createElement("button");
-    const item = items[i];
-    item.style.setProperty("--spine", color);
-    item.style.setProperty("--start", String(0.36 + i * 0.092));
-    button.className = "book";
-    button.dataset.index = String(i);
-    button.setAttribute("aria-label", title);
-    button.setAttribute("aria-haspopup", "dialog");
-    Object.assign(button.style, {
-      left: (100 * (x - w / 2)) / width + "%",
-      top: (100 * (y - h / 2)) / height + "%",
-      width: (100 * w) / width + "%",
-      height: (100 * h) / height + "%",
-      transform: "rotate(" + angle + "rad)",
-    });
-    function select(on) {
-      button.classList.toggle("raised", on);
-      item.classList.toggle("raised", on);
-    }
-    for (const el of [item, button]) {
-      el.onpointerenter = (e) => {
-        if (e.pointerType === "mouse") select(true);
-      };
-      el.onpointerleave = () => select(false);
-      el.onfocus = () => select(true);
-      el.onblur = () => select(false);
-      el.onclick = (event) => {
-        const target = el === button && event.detail && touchedSpine;
-        touchedSpine = null;
-        read(target ? Number(target.dataset.index) : i);
-      };
-    }
-    shelf.append(button);
-    signal.addEventListener("abort", () => button.remove(), { once: true });
-  });
+  const clearSpine = mountSticker(shelf, shelfArt, books, read, signal);
   dialog.onclose = () => {
-    root
-      .querySelectorAll(".raised")
-      .forEach((b) => b.classList.remove("raised"));
+    clearSpine();
     if (!keyboard) document.activeElement.blur();
   };
   let keyboard = false;
