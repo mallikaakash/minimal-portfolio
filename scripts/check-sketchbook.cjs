@@ -149,11 +149,10 @@ async function check(browser, width) {
   assert.equal(await page.locator(".projectRow a").count(), 11);
   const paragraphs = page.locator(".workCopy p, .workCopy .pub");
   assert.equal(await paragraphs.count(), 27);
-  assert(
-    await paragraphs.evaluateAll((nodes) =>
-      nodes.every(
-        (el) => el.offsetHeight && getComputedStyle(el).clipPath === "none",
-      ),
+  // Scroll-triggered strokes keep running after the last row leaves the viewport.
+  await page.waitForFunction(() =>
+    Array.from(document.querySelectorAll(".workCopy p, .workCopy .pub")).every(
+      (el) => el.offsetHeight && getComputedStyle(el).clipPath === "none",
     ),
   );
   assert.equal(
