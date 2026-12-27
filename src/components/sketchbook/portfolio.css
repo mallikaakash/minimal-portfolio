@@ -1419,27 +1419,6 @@
     display: block;
     padding-top: 5px;
   }
-  .workPreview:after {
-    content: "";
-    position: absolute;
-    bottom: 5px;
-    right: 12px;
-    width: 23px;
-    height: 23px;
-    background: #efac31;
-    clip-path: polygon(
-      43% 0,
-      56% 34%,
-      98% 29%,
-      66% 56%,
-      85% 94%,
-      47% 71%,
-      14% 100%,
-      26% 59%,
-      0 39%,
-      37% 36%
-    );
-  }
   #preview-graph,
   #preview-rides {
     transform: rotate(1deg);
