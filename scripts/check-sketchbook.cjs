@@ -250,7 +250,7 @@ async function check(browser, width) {
     await page.keyboard.press("Escape");
   }
   const books = page.locator(".book");
-  assert.equal(await books.count(), 6);
+  assert.equal(await books.count(), 15);
   for (const book of await books.all()) {
     await book.click();
     assert.equal(

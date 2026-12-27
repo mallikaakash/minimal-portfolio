@@ -1,3 +1,4 @@
+import { drawShelf, width, height } from "./tree-shelf";
 import { previews } from "./preview-motion";
 import { createArt } from "./art";
 import { label, decorate, clamp } from "./lettering";
@@ -7,11 +8,9 @@ export function mount(root, original, signal) {
   const $ = (s) => root.querySelector(s);
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const shelf = $(".shelf"),
-    shelfArt = shelf.querySelector("img"),
-    wash = document.createElement("canvas");
-  wash.style.cssText =
-    "position:absolute;inset:0;pointer-events:none;z-index:5";
-  shelf.append(wash);
+    shelfArt = $(".tree"),
+    wash = $(".wash");
+  const { paths, hits } = drawShelf(shelfArt);
   let start,
     frame,
     finished = false,
@@ -24,6 +23,7 @@ export function mount(root, original, signal) {
     original,
     shelfArt,
     wash,
+    paths,
   );
   const roots = [
     $("#about"),
@@ -113,7 +113,7 @@ export function mount(root, original, signal) {
       let done = t >= 6.36;
       shelfArt.style.opacity = done ? "1" : "0";
       wash.hidden = done;
-      shelf.classList.toggle("developing", !done);
+      $(".bookIndex").style.setProperty("--reveal", String(t));
       if (t > 0 && !done) {
         if (!bookPaint) bookPaint = studio(true);
         bookPaint(t);
@@ -195,16 +195,15 @@ export function mount(root, original, signal) {
   function completeShelf() {
     if (!complete.has(2)) sectionFrame(2, performance.now(), true);
   }
-  shelf.addEventListener("focusin", completeShelf);
-  shelf.addEventListener("pointerdown", completeShelf);
-  $(".random").addEventListener("click", completeShelf);
+  $("#bookshelf").addEventListener("focusin", completeShelf, { signal });
+  $("#bookshelf").addEventListener("pointerdown", completeShelf, { signal });
   let noteTick,
     notes = [];
   function noteLabels() {
     root.classList.add("measure");
     notes = Array.from(
       root.querySelectorAll(
-        "#number,#title,#author,#story,#thought,#sign,.browse button",
+        "#number,#title,#author,#story,#thought,.browse button",
       ),
       label,
     );
@@ -311,7 +310,7 @@ export function mount(root, original, signal) {
   );
   const dialog = $("dialog"),
     motion = matchMedia("(prefers-reduced-motion: reduce)");
-  shelf.style.setProperty("--art", 'url("/sketchbook/shelf.png")');
+
   let current = -1;
   function read(i) {
     current = (i + books.length) % books.length;
@@ -320,16 +319,15 @@ export function mount(root, original, signal) {
     $("#author").textContent = author;
     $("#story").textContent = story;
     $("#thought").textContent = thought;
-    $("#number").textContent = "Sample note  0" + (current + 1) + " / 06";
-    $("#sign").textContent = [
-      "Arrakis",
-      "The river",
-      "Bag End",
-      "Oceania",
-      "B-612",
-      "Geneva",
-    ][current];
-    dialog.style.setProperty("--accent", color);
+    $("#number").textContent =
+      "Sample note  " +
+      String(current + 1).padStart(2, "0") +
+      " / " +
+      books.length;
+    dialog.style.setProperty(
+      "--accent",
+      parseInt(color.slice(1, 3), 16) > 175 ? "#81511e" : color,
+    );
     if (!dialog.open) dialog.showModal();
     dialog.scrollTop = 0;
     inkNote();
@@ -342,40 +340,58 @@ export function mount(root, original, signal) {
         { duration: 260 },
       );
   }
-  books.forEach(([title, , , , , x, y, end, shape], i) => {
+  const items = root.querySelectorAll(".bookIndex button");
+  // Touch browsers may redirect taps to a neighbouring rotated button.
+  // Resolve the original contact point, but let native clicks handle scrolling.
+  let touchedSpine;
+  shelf.addEventListener(
+    "pointerdown",
+    (event) => {
+      touchedSpine =
+        event.pointerType === "touch"
+          ? document
+              .elementFromPoint(event.clientX, event.clientY)
+              ?.closest(".book")
+          : null;
+    },
+    { signal },
+  );
+  books.forEach(([title, , , , color], i) => {
+    const { x, y, w, h, angle } = hits[i];
     const button = document.createElement("button");
+    const item = items[i];
+    item.style.setProperty("--spine", color);
+    item.style.setProperty("--start", String(0.36 + i * 0.092));
     button.className = "book";
+    button.dataset.index = String(i);
     button.setAttribute("aria-label", title);
     button.setAttribute("aria-haspopup", "dialog");
-    const w = end - x,
-      h = 626 - y;
-    button.style.cssText =
-      "--x:" +
-      x / 19.83 +
-      "%;--y:" +
-      y / 7.93 +
-      "%;--w:" +
-      w / 19.83 +
-      "%;--shape:polygon(" +
-      shape +
-      ");--size:" +
-      198300 / w +
-      "% " +
-      79300 / h +
-      "%;--pos:" +
-      (x * 100) / (1983 - w) +
-      "% " +
-      (y * 100) / (793 - h) +
-      "%";
-    button.onpointerenter = (e) => {
-      if (e.pointerType === "mouse") button.classList.add("raised");
-    };
-    button.onpointerleave = () => button.classList.remove("raised");
-    button.onclick = () => {
-      button.classList.add("raised");
-      read(i);
-    };
+    Object.assign(button.style, {
+      left: (100 * (x - w / 2)) / width + "%",
+      top: (100 * (y - h / 2)) / height + "%",
+      width: (100 * w) / width + "%",
+      height: (100 * h) / height + "%",
+      transform: "rotate(" + angle + "rad)",
+    });
+    function select(on) {
+      button.classList.toggle("raised", on);
+      item.classList.toggle("raised", on);
+    }
+    for (const el of [item, button]) {
+      el.onpointerenter = (e) => {
+        if (e.pointerType === "mouse") select(true);
+      };
+      el.onpointerleave = () => select(false);
+      el.onfocus = () => select(true);
+      el.onblur = () => select(false);
+      el.onclick = (event) => {
+        const target = el === button && event.detail && touchedSpine;
+        touchedSpine = null;
+        read(target ? Number(target.dataset.index) : i);
+      };
+    }
     shelf.append(button);
+    signal.addEventListener("abort", () => button.remove(), { once: true });
   });
   dialog.onclose = () => {
     root
@@ -401,15 +417,9 @@ export function mount(root, original, signal) {
   $(".random").onclick = () =>
     read(
       current < 0
-        ? Math.floor(Math.random() * 6)
-        : current + 1 + Math.floor(Math.random() * 5),
+        ? Math.floor(Math.random() * books.length)
+        : current + 1 + Math.floor(Math.random() * (books.length - 1)),
     );
-  $(".cat").onclick = (e) => {
-    const c = e.currentTarget;
-    c.classList.remove("sleep");
-    void c.offsetWidth;
-    c.classList.add("sleep");
-  };
   signal.addEventListener(
     "abort",
     () => {

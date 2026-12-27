@@ -1,5 +1,5 @@
 import { clamp, ease } from "./lettering";
-export function createArt(canvas, original, shelfArt, wash) {
+export function createArt(canvas, original, shelfArt, wash, shelfPaths) {
   const ctx = canvas.getContext("2d"),
     base = document.createElement("canvas"),
     b = base.getContext("2d");
@@ -114,15 +114,16 @@ export function createArt(canvas, original, shelfArt, wash) {
       }
     }
     const zones =
-      w > 1500
+      h > w
         ? [
-            [485, 418],
-            [1195, 192],
-            [1720, 408],
-            [957, 556],
-            [244, 519],
-            [1480, 365],
-            [768, 215],
+            [260, 220],
+            [430, 480],
+            [440, 760],
+            [390, 1040],
+            [460, 1290],
+            [310, 1500],
+            [410, 1800],
+            [650, 1830],
           ]
         : [
             [593, 253],
@@ -205,8 +206,8 @@ export function createArt(canvas, original, shelfArt, wash) {
   function studio(books) {
     const original = books ? shelfArt : windowDesk,
       target = books ? wash : canvas,
-      W = books ? 1983 : 1312,
-      H = books ? 793 : 1199;
+      W = books ? shelfArt.width : 1312,
+      H = books ? shelfArt.height : 1199;
     if (books) {
       target.width = W;
       target.height = H;
@@ -407,161 +408,11 @@ export function createArt(canvas, original, shelfArt, wash) {
         "M1221 823Q1267 775 1263 877L1205 840ZM1249 773Q1308 718 1309 834Q1249 809 1249 773",
       ]);
     } else {
-      [42, 110, 619, 643, 717].forEach((y, i) =>
-        trace(
-          0.09 * i,
-          0.52,
-          "M363 " + y + "L1653 " + (y + 4),
-          2,
-          0.38,
-          lead,
-          5,
-        ),
-      );
-      series(
-        0,
-        2.6,
-        [
-          "M26 708Q8 622 95 612L1462 612M1847 611Q1978 600 1951 706L1555 714M1471 714L44 721Q22 721 26 708",
-          "M27 647Q831 634 1541 642M1787 647L1957 644",
-          "M32 691Q226 671 385 685T807 673L1234 675M1015 709L1651 695M52 659L832 657M223 700L724 689",
-        ],
-        4,
-      );
-      const spines = [
-        [426, 26, 628],
-        [630, 77, 806],
-        [806, 22, 1026],
-        [1026, 104, 1195],
-        [1195, 60, 1380],
-        [1380, 31, 1562],
-      ];
-      spines.forEach(([x, y, end], i) => {
-        const w = end - x,
-          tilt = (3 - i) * 9;
-        trace(
-          0.12 * i,
-          0.4,
-          "M" + x + " " + (y - 12) + "v668",
-          2,
-          0.48,
-          lead,
-          6,
-        );
-        series(
-          0.05 + R() * 0.7,
-          1.86 + R() * 0.49,
-          [
-            "M" +
-              x +
-              " " +
-              (y + 49) +
-              "q0 -16 19 -16h" +
-              (w - 36) +
-              "q17 0 17 19L" +
-              end +
-              " 606q0 21 -18 21h-" +
-              (w - 35) +
-              "q-17 0 -17 -19Z",
-            "M" +
-              x +
-              " " +
-              (y + 48) +
-              "l" +
-              (tilt + 15) +
-              " -35q10 -13 22 -13h" +
-              (w - 42) +
-              "l" +
-              (5 - tilt) +
-              " 41",
-            "M" +
-              (x + 8) +
-              " " +
-              (y + 93) +
-              "h" +
-              (w - 15) +
-              "M" +
-              (x + 5) +
-              " 573q86 7 " +
-              (w - 10) +
-              " 1",
-            "M" +
-              (x + 6) +
-              " " +
-              (y + 99) +
-              "h" +
-              (w - 10) +
-              "M" +
-              (x + 5) +
-              " 584h" +
-              (w - 10),
-            "M" + (x + w / 2 - 28) + " 602l20 5l9 -12l8 12l23 -4",
-          ],
-          4.4,
-        );
-      });
-      series(
-        0.1,
-        2.8,
-        [
-          "M99 610Q68 514 175 456Q264 408 350 457L405 386L438 471Q488 546 430 576Q469 640 370 621Q301 651 103 615",
-          "M311 592Q228 551 130 606C239 649 441 643 310 584",
-          "M308 559L240 488Q278 476 342 516M350 462Q328 460 294 494",
-          "M318 562Q349 550 377 565M405 546L438 518M388 566L406 562L396 578Z",
-          "M311 604Q340 565 383 598Q415 569 441 601M376 596L379 623",
-          "M388 576L361 583M407 570L460 547M418 583L454 579",
-        ],
-        4.6,
-      );
-      series(
-        0.12,
-        2.52,
-        [
-          "M1566 478Q1568 457 1592 445L1794 441L1764 614Q1681 646 1574 611Z",
-          "M1665 454Q1662 306 1617 275M1684 468Q1711 322 1747 314M1703 454Q1764 319 1867 380",
-          "M1668 291C1606 145 1555 266 1565 330Q1614 285 1668 291M1698 292Q1759 193 1791 349Q1754 307 1698 292",
-          "M1650 532Q1661 508 1675 532M1720 530Q1734 509 1746 531M1680 550Q1695 573 1716 548",
-          "M1645 367Q1541 437 1546 659L1490 702M1775 376Q1844 434 1801 594L1790 674",
-        ],
-        4.3,
-      );
-      for (const [x, y] of [
-        [1571, 355],
-        [1598, 436],
-        [1549, 482],
-        [1486, 689],
-        [1613, 597],
-        [1786, 387],
-        [1864, 324],
-        [1871, 441],
-        [1811, 551],
-        [1857, 618],
-        [1787, 697],
-      ]) {
-        trace(
-          1 + R() * 1.83,
-          0.42,
-          "M" + x + " " + y + "c-66 -13 -29 66 8 99c64 -75 23 -110 -8 -99l8 97",
-          3.4,
-          0.9,
-          ink,
-        );
+      for (const [index, d] of shelfPaths.entries()) {
+        const start = (index % 6) * 0.12 + R() * 1.02;
+        trace(start, 1.1 + R(), d, 3.1, 0.93, ink, 1.8);
+        trace(start + 0.23, 1 + R(), d, 1.8, 0.46, lead, 5);
       }
-      series(
-        1.6,
-        1.95,
-        [
-          oval(535, 520, 34, 34),
-          "M467 549L598 491",
-          "M681 527Q720 582 772 525L751 536L725 491L704 535Z",
-          "M838 545L920 476L991 549L864 546",
-          "M1054 528Q1102 488 1168 528Q1118 582 1054 528",
-          oval(1110, 531, 19, 19),
-          "M1280 492L1294 519L1335 520L1304 537L1311 564L1282 548L1246 555L1264 533L1245 516L1272 519Z",
-          "M1454 567L1486 525L1466 524L1498 494L1469 498L1445 541L1464 537Z",
-        ],
-        4.3,
-      );
     }
     const page = document.createElement("canvas");
     page.width = W;
@@ -574,30 +425,6 @@ export function createArt(canvas, original, shelfArt, wash) {
       if (raw[k + 3] < 190) return 255;
       return 0.3 * raw[k] + 0.56 * raw[k + 1] + 0.14 * raw[k + 2];
     };
-    const spineScript = document.createElement("canvas");
-    if (books) {
-      spineScript.width = W;
-      spineScript.height = H;
-      const sp = spineScript.getContext("2d"),
-        letter = sp.createImageData(W, H);
-      for (const [x1, x2, y1, y2] of [
-        [662, 778, 172, 475],
-        [854, 968, 145, 460],
-        [1060, 1170, 194, 487],
-        [1230, 1345, 131, 480],
-        [1410, 1536, 131, 485],
-      ]) {
-        for (let y = y1; y < y2; y++)
-          for (let x = x1; x < x2; x++) {
-            const k = (y * W + x) * 4;
-            letter.data[k] = 29;
-            letter.data[k + 1] = 26;
-            letter.data[k + 2] = 41;
-            letter.data[k + 3] = clamp((70 - lumin(x, y)) / 40) * 236;
-          }
-      }
-      sp.putImageData(letter, 0, 0);
-    }
     const detail = document.createElement("canvas");
     detail.width = W;
     detail.height = H;
@@ -636,7 +463,7 @@ export function createArt(canvas, original, shelfArt, wash) {
                 1.48 +
                 pass * 0.54 +
                 0.64 * R() +
-                y * 0.00072 +
+                (y / H) * 0.86 +
                 0.24 * Math.sin(xx * 0.019),
               width: 1 + R() * 2.4,
               alpha: (0.13 + 0.65 * R()) * (1 - g / 255),
@@ -716,10 +543,6 @@ export function createArt(canvas, original, shelfArt, wash) {
         h.stroke();
       }
       ctx.drawImage(detail, 0, 0);
-      if (books && t > 1.21) {
-        const extent = 128 + 370 * clamp((t - 1.21) / 2.74);
-        ctx.drawImage(spineScript, 0, 0, W, extent, 0, 0, W, extent);
-      }
       pigment(ctx, original, t - 3.98);
     };
   }

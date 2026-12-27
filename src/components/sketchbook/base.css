@@ -21,9 +21,6 @@ body {
     visibility: hidden;
   }
 }
-.portfolio .shelf img {
-  height: auto;
-}
 
 /* The same page edges and navigation on the portfolio and writing routes. */
 @media (max-width: 680px) {

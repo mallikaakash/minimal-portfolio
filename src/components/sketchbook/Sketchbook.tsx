@@ -15,7 +15,6 @@ export function Sketchbook({
     async function start() {
       const original = new Image();
       if (mode === "portfolio") original.src = "/sketchbook/desk.png";
-      const shelf = el.querySelector<HTMLImageElement>(".shelf img");
       const runtime =
         mode === "portfolio"
           ? import("./portfolio-motion")
@@ -25,14 +24,15 @@ export function Sketchbook({
         document.fonts.load("1em Title"),
         document.fonts.load("1em Hand"),
         mode === "portfolio" ? original.decode() : undefined,
-        shelf?.decode(),
       ]);
       if (!signal.aborted) module.mount(el, original, signal);
     }
     // Mount draws the initial frame synchronously. Reveal it in the same paint,
     // or keep the static content accessible if an asset failed to load.
     start()
-      .catch((error) => console.error("Sketchbook animation unavailable", error))
+      .catch((error) =>
+        console.error("Sketchbook animation unavailable", error),
+      )
       .finally(() => {
         if (!signal.aborted) el.dataset.inkReady = "";
       });

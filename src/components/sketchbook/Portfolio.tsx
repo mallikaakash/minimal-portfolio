@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { WorkPreview } from "./WorkPreview";
 import { WritingList } from "./Notebook";
-import Image from "next/image";
+import { books } from "@/content/sample-books";
 import { contracts, roles, projects, updates } from "@/content/sketchbook";
 function Header() {
   return (
@@ -386,23 +386,38 @@ function Bookshelf() {
         </button>
       </div>
       <div className="intro">
-        Pick a book to read a sample note.
+        Pick a spine or a title for a sample note.
         <svg className="shelfPointer" viewBox="0 0 60 55" aria-hidden="true">
           <path d="M3 5C43 0 55 21 41 48M36 36L40 50L53 42" />
         </svg>
       </div>
-      <div className="shelf" role="group" aria-label="Books">
-        <Image
-          alt=""
-          src="/sketchbook/shelf.png"
-          loading="eager"
-          width={1983}
-          height={793}
-          unoptimized
-        />
-        <button className="cat" aria-label="Sleeping cat">
-          <span aria-hidden="true">z z Z</span>
-        </button>
+      <div className="library">
+        <div
+          className="shelf"
+          role="group"
+          aria-label="Books on my wooden tree shelf"
+        >
+          <canvas
+            className="tree"
+            width={840}
+            height={2020}
+            aria-hidden="true"
+          />
+          <canvas className="wash" aria-hidden="true" hidden />
+        </div>
+        <ol className="bookIndex" aria-label="Book titles">
+          {books.map(([title, author], i) => (
+            <li key={title}>
+              <button type="button" aria-haspopup="dialog">
+                <span className="bookNumber">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span>{title}</span>
+                <span className="bookAuthor">{author}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
       </div>
     </div>
   );
@@ -448,7 +463,6 @@ export function Portfolio() {
               <p id="story"></p>
               <p id="thought"></p>
             </div>
-            <div id="sign"></div>
           </div>
           <div className="browse" aria-label="Browse notes">
             <button id="previous">Previous book</button>
