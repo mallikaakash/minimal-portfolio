@@ -67,17 +67,19 @@ function Introduction() {
             </svg>
           </h1>
         </div>
-        <div className="role paint">
-          Forward Deployed Engineer &amp; Generalist
-        </div>
+        <div className="role paint">SDE at Wells Fargo</div>
         <p className="paint">
-          At <em>Wells Fargo</em>, I build software for debt capital markets and
-          tools that automate testing and code review. After hours, I explore
-          how language models learn and how to run them efficiently on GPUs.
+          I build AI agents that generate regression tests for our{" "}
+          <em>Debt Capital Markets</em> UI.
+        </p>
+        <p className="paint">
+          I’ve worked as an AI engineer and consultant. My favourite part is
+          sitting down with customers, figuring out where they get stuck and
+          building something they can use.
         </p>
         <p className="paint education">
-          I studied Electrical and Electronics Engineering at NIT Karnataka,
-          Surathkal, with a minor in Computer Science. I graduated in 2025.
+          I graduated from NITK Surathkal in 2025 with a degree in Electrical
+          and Electronics Engineering and a minor in Computer Science.
         </p>
         <div className="links paint">
           <a aria-label="GitHub" href="https://github.com/mallikaakash">

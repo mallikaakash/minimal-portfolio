@@ -11,7 +11,7 @@
 
 export const profile = {
   name: "Aakash Mallik",
-  title: "Generalist Engineer",
+  title: "SDE at Wells Fargo",
   email: "aakashmallik7777@gmail.com",
   location: "India",
 
@@ -31,12 +31,11 @@ export const profile = {
   // Use {text|color} syntax anywhere for colored spans.
   about: {
     lead:
-      "Currently at {Wells Fargo|blue} building Debt Capital Market platforms, and FAFO-ing {AI research stuff|purple} in my free time.",
+      "I’m an SDE at {Wells Fargo|blue}, building AI agents that generate regression tests for the Debt Capital Markets UI.",
     points: [
-      "{From research to real systems|orange} — I like understanding the fundamentals and building bottom-up.",
-      "Chasing the {full AI stack|green} end to end — {not the MERN kind|pink}, but chip architecture and GPU programming through distributed training and efficient inference, edge devices included. A bit better every day.",
-      "Currently learning: {Agentic AI systems|purple},{LLM posttraining|blue} and {LLM serving infra|green}",
-      "Previously: {Second Brain pipelines|purple} at NeoSapien, classical ML + speech-to-text infra, and won {SUI Overflow 2025|pink}.",
+      "I studied Electrical and Electronics Engineering at {NITK Surathkal|green} and minored in Computer Science.",
+      "I’ve worked in AI engineering and consulting, including projects for {Kirloskar Ferrous Industries|orange} and {Attenomics Labs|purple}.",
+      "I like working directly with customers to understand what slows them down and building software that helps.",
       "Off-screen: {Literature|orange}, {Anime|pink}, {Webtoons|green}, and (irregularly) at the {Gym|yellow}.",
       "Connect with me on {LinkedIn|blue} or {X|pink} or drop me an email at {aakashmallik7777@gmail.com|green}"
     ],
@@ -108,7 +107,7 @@ export interface ExperienceItem {
 export const experience: ExperienceItem[] = [
   {
     company: "Wells Fargo",
-    role: "Software Developer",
+    role: "SDE",
     period: "Aug 2025 - Present",
     color: "blue",
     description:
@@ -121,7 +120,7 @@ export const experience: ExperienceItem[] = [
   },
   {
     company: "NeoSapien",
-    role: "ML Developer Intern",
+    role: "AI Engineer",
     period: "Aug 2024 - Mar 2025",
     color: "purple",
     description:
@@ -160,7 +159,7 @@ export interface FreelanceItem {
 
 export const freelance: FreelanceItem[] = [
   {
-    company: "Setconnect - Kirloskar Ferrous Limited",
+    company: "SetConnect - Kirloskar Ferrous Industries",
     role: "ML Engineer",
     color: "blue",
     description:
@@ -171,7 +170,7 @@ export const freelance: FreelanceItem[] = [
     ],
   },
   {
-    company: "Attenomics Lab",
+    company: "Attenomics Labs",
     role: "ML Engineer",
     color: "green",
     description: "Semantic scoring for high-volume scraped Tweets.",

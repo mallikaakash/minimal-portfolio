@@ -10,7 +10,7 @@ export const updates = [
     href: "#experience",
     date: "2025-08",
     when: "Aug 2025",
-    message: "I joined Wells Fargo as a software developer.",
+    message: "I joined Wells Fargo as an SDE on the Debt Capital Markets team.",
   },
   {
     href: "#research",
@@ -24,12 +24,12 @@ export const roles = [
     name: "Wells Fargo",
     logo: "wf.svg",
     highlight: "30%",
-    role: "Software Developer",
+    role: "SDE",
     period: "Aug 2025 - Present",
     about:
-      "I work on the New Issuance Trading Platform, which teams use to manage debt capital markets deals. I own the redesign of the Deal Calendar in React and connect it to several vendors’ APIs.",
+      "I build workflows that use AI agents to generate regression test cases for the Debt Capital Markets UI. The agents use business rules to decide what to test and run the checks in Playwright.",
     impact:
-      "I built a multi-agent workflow that uses business rules to choose tools and run regression tests in Playwright. I also built a Copilot agent that reviews pull requests and cut review time by 30%.",
+      "I also lead the React redesign of the Deal Calendar on the New Issuance Trading Platform and integrate data from multiple vendor APIs. A Copilot agent I built for pull request reviews cut review time by 30%.",
   },
   {
     name: "NeoSapien",
@@ -38,9 +38,9 @@ export const roles = [
     role: "AI Engineer",
     period: "Aug 2024 - Mar 2025",
     about:
-      "I built the retrieval pipeline behind Second Brain, NeoSapien’s question-answering assistant. I tested how splitting documents into different-sized passages and changing the embedding model affected what the assistant could find.",
+      "I built the retrieval system for Second Brain, NeoSapien’s AI assistant. When someone asks a question, the system finds relevant passages for the model to use in its answer.",
     impact:
-      "I compared Self-Discover and chain-of-thought prompting and used Qdrant and Firestore for retrieval and storage. The time from asking a question to getting an answer fell by 46.5%.",
+      "I tested how passage length, embedding models and prompting strategies affected the answers. I used Qdrant and Firestore for retrieval and storage and cut end-to-end response time by 46.5%.",
   },
   {
     name: "Wells Fargo",
@@ -49,9 +49,9 @@ export const roles = [
     role: "SDE Intern",
     period: "May 2024 - Jul 2024",
     about:
-      "In the Process Transformation team, I led a team of three building a way to match Jira tasks to employees based on their skills. Assigning work by hand used to take hours.",
+      "The Process Transformation team spent hours matching Jira tasks to people with the right skills. I led a team of three to automate that work for 1,200 employees.",
     impact:
-      "We built the matching system in Python and a dashboard with Power Apps and Dataverse. The new workflow took minutes and served 1,200 employees.",
+      "We built the matching algorithm in Python and a dashboard in Power Apps backed by Dataverse. The team could assign work in minutes.",
   },
 ];
 export const contracts = [
@@ -60,22 +60,22 @@ export const contracts = [
     logo: "set.png",
     highlight: "20 kg",
     role: "ML Engineer",
-    period: "KFIL",
+    period: "Kirloskar Ferrous",
     about:
-      "I worked with the team at Kirloskar Ferrous Industries Limited to model coke consumption across two blast furnaces. Their goal was to use 20 kg less coke per tonne of iron. I built the model inputs from readings on hot metal, slag, gas, coke and sinter.",
+      "Through SetConnect, I worked directly with the plant team at Kirloskar Ferrous Industries. They wanted to reduce coke use by 20 kg per tonne of iron. I turned readings from two blast furnaces into inputs for a model of coke consumption.",
     impact:
-      "I also built a voice assistant so plant staff could ask about live readings and operating procedures. A ReAct agent searched the data and manuals using Redis vector search and returned answers in under two seconds.",
+      "Plant staff also needed quick access to live readings and operating procedures. I built a voice assistant that searched plant data and manuals using Redis and answered spoken questions in under two seconds.",
   },
   {
-    name: "Attenomics Lab",
+    name: "Attenomics Labs",
     logo: "lab.png",
     highlight: "$200 a month",
     role: "ML Engineer",
     period: "",
     about:
-      "I trained a DistilBERT model to score tweets by meaning. Using triplet loss, I taught it to put similar tweets closer together and unrelated ones farther apart.",
+      "Attenomics Labs paid an external AI service to score large volumes of tweets. I trained a smaller DistilBERT model to recognise tweets with similar meanings. It beat the existing service by 10% and saved $200 a month.",
     impact:
-      "The model beat the paid LLM scoring service by 10%. Replacing that service saved $200 a month. I also built the hybrid retrieval system that finds relevant material for the brand insights chatbot.",
+      "I also built the retrieval system for a chatbot that helps users find relevant posts when researching a brand.",
   },
   {
     name: "OnTheRecord Technology",
@@ -84,9 +84,9 @@ export const contracts = [
     role: "Founding Engineer",
     period: "",
     about:
-      "As a founding engineer, I worked on BlueCat, a desktop app for courtroom transcription.",
+      "I helped build BlueCat, a desktop app that turns courtroom speech into transcripts.",
     impact:
-      "I built the infrastructure that runs the speech-to-text models and developed key parts of the desktop interface.",
+      "As a founding engineer, I built the infrastructure for the speech recognition models and developed key parts of the desktop interface.",
   },
 ];
 export const projects = [
@@ -115,7 +115,7 @@ export const projects = [
     preview: "genrec" as const,
     period: "September 2026",
     about:
-      "I reproduced Netflix’s recommender with Qwen2.5-0.5B. Fixing training and prompt truncation raised mean reciprocal rank by 26% on Amazon Beauty. Warm GPU requests take 23 ms.",
+      "I reproduced Netflix’s GenRec recommender. Fixing the training objective and a bug that cut prompts in half improved mean reciprocal rank by 26%. The deployed service answers warm requests in 23 ms.",
     url: "https://github.com/mallikaakash/genrec",
     notes: "/blog/Genrec",
   },
