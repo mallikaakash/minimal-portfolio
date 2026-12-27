@@ -1522,3 +1522,259 @@
     }
   }
 }
+
+.portfolio {
+  .links {
+    gap: 16px;
+  }
+  .links .socialStamp {
+    position: relative;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    isolation: isolate;
+    --paperTint: #ffe398;
+    --lean: -6deg;
+    transition: transform 0.22s cubic-bezier(0.2, 1.7, 0.5, 1);
+  }
+  .socialStamp:nth-child(2) {
+    --paperTint: #afdafa;
+    --lean: 5deg;
+  }
+  .socialStamp:nth-child(3) {
+    --paperTint: #bde6c8;
+    --lean: -3deg;
+  }
+  .socialStamp:before {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    z-index: -1;
+    background: var(--paperTint);
+    border: 1.5px solid #243750;
+    border-radius: 24% 17% 25% 15% / 18% 26% 17% 23%;
+    transform: rotate(var(--lean));
+    opacity: var(--accentReveal, 1);
+    box-shadow:
+      0 0 0 3px white,
+      1px 4px 4px #36261738;
+  }
+  .socialStamp:after {
+    content: attr(data-handle);
+    pointer-events: none;
+    position: absolute;
+    top: calc(100% + 9px);
+    font: 17px/1.2 Hand;
+    white-space: nowrap;
+    color: var(--ink);
+    background: linear-gradient(
+      176deg,
+      transparent 45%,
+      var(--paperTint) 46% 85%,
+      transparent 86%
+    );
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 0.22s;
+  }
+  .socialStamp:first-child:after {
+    left: 0;
+  }
+  .socialStamp:is(:hover, :focus-visible) {
+    transform: translateY(-5px) rotate(3deg);
+    color: var(--ink);
+    z-index: 3;
+  }
+  .socialStamp:is(:hover, :focus-visible):after {
+    clip-path: inset(0);
+  }
+  .socialStamp:is(:hover, :focus-visible) svg {
+    animation: inkWiggle 0.52s ease-out;
+  }
+  .links:has(.socialStamp:is(:hover, :focus-visible))
+    .socialStamp:not(:hover, :focus-visible) {
+    transform: scale(0.92);
+  }
+  .activity {
+    margin: 0 auto 48px;
+    font: 17px/1.25 Hand;
+    color: #52647a;
+    --cell: #e8e7de;
+  }
+  .activityHeader,
+  .activityFoot,
+  .activityFoot span:last-child {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 5px;
+  }
+  .activityHeader a {
+    font: 25px Title;
+    color: var(--ink);
+  }
+  .activityHeader a span {
+    font: 17px Hand;
+    color: var(--blue);
+    margin-left: 6px;
+  }
+  .activityHeader a:hover span {
+    text-decoration: underline;
+  }
+  .activityViewport {
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #bdd1c3 transparent;
+    margin: 8px 0 5px;
+  }
+  .inkGrid {
+    display: grid;
+    min-width: 690px;
+    padding: 2px 1px 5px;
+    gap: 3px;
+    font-size: 15px;
+  }
+  .inkGrid span {
+    white-space: nowrap;
+    width: 0;
+  }
+  .activity [data-level="1"] {
+    --cell: #b8dfbf;
+  }
+  .activity [data-level="2"] {
+    --cell: #78c69d;
+  }
+  .activity [data-level="3"] {
+    --cell: #31977c;
+  }
+  .activity [data-level="4"] {
+    --cell: #15575a;
+  }
+  .inkGrid button {
+    aspect-ratio: 1;
+    position: relative;
+    min-width: 0;
+  }
+  .inkGrid button:before,
+  .activityFoot i {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 100%;
+    background:
+      linear-gradient(130deg, #ffffff26, transparent 45%), var(--cell);
+    box-shadow: inset 0 0 0 1px #14243812;
+    border-radius: 20% 12% 24% 18%;
+    transform: rotate(var(--tilt, 0deg));
+  }
+  .activityViewport[data-visible] button:before {
+    animation: inkCell 0.42s var(--lag) backwards ease-out;
+  }
+  .inkGrid button:is([data-selected], :focus-visible) {
+    z-index: 2;
+    transform: scale(1.26);
+    outline: 1.5px solid var(--ink);
+    border-radius: 2px;
+  }
+  .activityFoot {
+    font-size: 15px;
+  }
+  .activityFoot i {
+    width: 11px;
+    height: 11px;
+  }
+  @media (max-width: 550px) {
+    .activityHeader a {
+      font-size: 22px;
+    }
+    .activityHeader a span {
+      font-size: 15px;
+      margin-left: 2px;
+    }
+    .activityHeader {
+      font-size: 15px;
+    }
+    .activityFoot {
+      font-size: 14px;
+    }
+    .activityFoot span:last-child {
+      gap: 3px;
+    }
+    .activityFoot i {
+      width: 9px;
+      height: 9px;
+    }
+    .inkGrid {
+      min-width: 820px;
+    }
+  }
+}
+@keyframes inkCell {
+  from {
+    opacity: 0;
+    clip-path: polygon(0 0, 0 0, 0 0, 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: polygon(0 0, 150% 0, 100% 150%, 0 100%);
+  }
+}
+@keyframes inkWiggle {
+  28% {
+    transform: rotate(-15deg) scale(1.12);
+  }
+  56% {
+    transform: rotate(10deg);
+  }
+  78% {
+    transform: rotate(-5deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio .activityViewport[data-visible] button:before,
+  .portfolio .socialStamp:is(:hover, :focus-visible) svg {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio .socialStamp:is(:hover, :focus-visible) {
+    .catTail {
+      transform-origin: 9px 18px;
+      animation: tailWave 0.6s ease-in-out 2;
+    }
+    .inDot {
+      animation: dotLeap 0.65s ease-out;
+    }
+    .xStroke {
+      transform-origin: center;
+      animation: crossStroke 0.48s ease-out;
+    }
+  }
+}
+@keyframes tailWave {
+  25% {
+    transform: rotate(46deg);
+  }
+  75% {
+    transform: rotate(-34deg);
+  }
+}
+@keyframes dotLeap {
+  30% {
+    transform: translateY(-8px);
+  }
+  65% {
+    transform: translateY(0);
+  }
+  80% {
+    transform: translateY(-3px);
+  }
+}
+@keyframes crossStroke {
+  0% {
+    transform: scale(0.1) rotate(-90deg);
+  }
+  75% {
+    transform: scale(1.15) rotate(4deg);
+  }
+}

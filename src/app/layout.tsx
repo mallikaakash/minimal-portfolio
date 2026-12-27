@@ -4,7 +4,7 @@ import "@/components/sketchbook/base.css";
 import { ThemeProvider } from "@/lib/theme";
 
 export const metadata: Metadata = {
-  title: "Aakash Mallik | SDE at Wells Fargo",
+  title: "Aakash Mallik | Forward Deployed Engineer & Generalist",
   description:
     "Aakash Mallik is a software development engineer at Wells Fargo and an NITK Surathkal graduate with experience in AI engineering and customer-facing consulting.",
   keywords: [

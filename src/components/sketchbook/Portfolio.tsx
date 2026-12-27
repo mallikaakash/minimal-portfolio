@@ -1,3 +1,4 @@
+import { Activity } from "./Activity";
 import Link from "next/link";
 import { WorkPreview } from "./WorkPreview";
 import { WritingList } from "./Notebook";
@@ -67,37 +68,55 @@ function Introduction() {
             </svg>
           </h1>
         </div>
-        <div className="role paint">SDE at Wells Fargo</div>
+        <div className="role paint">
+          Forward Deployed Engineer &amp; Generalist
+        </div>
         <p className="paint">
-          I build AI agents that generate regression tests for our{" "}
-          <em>Debt Capital Markets</em> UI.
+          I’m an SDE at <em>Wells Fargo</em>. I build AI agents that generate
+          regression test cases for our Debt Capital Markets UI.
         </p>
         <p className="paint">
-          I’ve worked as an AI engineer and consultant. My favourite part is
-          sitting down with customers, figuring out where they get stuck and
-          building something they can use.
+          I’ve also worked as an AI engineer at NeoSapien and consulted for
+          Kirloskar Ferrous Industries and Attenomics Labs. I like sitting down
+          with customers, seeing where they get stuck and building tools that
+          make their work easier.
         </p>
         <p className="paint education">
-          I graduated from NITK Surathkal in 2025 with a degree in Electrical
-          and Electronics Engineering and a minor in Computer Science.
+          I studied Electrical and Electronics Engineering at NITK Surathkal,
+          with a minor in Computer Science.
         </p>
         <div className="links paint">
-          <a aria-label="GitHub" href="https://github.com/mallikaakash">
+          <a
+            className="socialStamp"
+            data-handle="@mallikaakash"
+            aria-label="GitHub"
+            href="https://github.com/mallikaakash"
+          >
             <svg viewBox="0 0 24 24">
-              <path d="M9 22v-4c-4 1-4-2-6-3m13 7v-4q0-2-1-2c5-1 7-4 5-9l-.2-4-4 2q-4-1-8 0L4 3v4q-3 8 6 9l-1 2" />
+              <path d="M9 22v-4M16 22v-4q0-2-1-2c5-1 7-4 5-9l-.2-4-4 2q-4-1-8 0L4 3v4q-3 8 6 9l-1 2" />
+              <path className="catTail" d="M9 18c-4 1-4-2-6-3" />
             </svg>
           </a>
           <a
+            className="socialStamp"
+            data-handle="Aakash Mallik"
             aria-label="LinkedIn"
             href="https://linkedin.com/in/aakash-mallik-82b99423b/"
           >
             <svg viewBox="0 0 24 24">
-              <path d="M2 2L22 1.8L22.5 22L2 22.3ZM7 10v8M7 6v.6M11 10v8m0-5c0-4 7-5 7 0v5" />
+              <path d="M2 2L22 1.8L22.5 22L2 22.3ZM7 10v8M11 10v8m0-5c0-4 7-5 7 0v5" />
+              <path className="inDot" d="M7 6v.6" />
             </svg>
           </a>
-          <a aria-label="X" href="https://x.com/malliktwts">
+          <a
+            className="socialStamp"
+            data-handle="@malliktwts"
+            aria-label="X"
+            href="https://x.com/malliktwts"
+          >
             <svg viewBox="0 0 24 24">
-              <path d="M3 3H8L21 21H16ZM20 3L4 21" />
+              <path d="M3 3H8L21 21H16Z" />
+              <path className="xStroke" d="M20 3L4 21" />
             </svg>
           </a>
           <a className="resume" href="/Aakash_Resume.pdf">
@@ -426,6 +445,7 @@ export function Portfolio() {
       <main id="top">
         <Header />
         <Introduction />
+        <Activity />
         <div id="work">
           <Experience />
           <Experience freelance />

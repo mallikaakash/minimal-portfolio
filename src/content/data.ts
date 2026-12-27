@@ -11,7 +11,7 @@
 
 export const profile = {
   name: "Aakash Mallik",
-  title: "SDE at Wells Fargo",
+  title: "Forward Deployed Engineer & Generalist",
   email: "aakashmallik7777@gmail.com",
   location: "India",
 
