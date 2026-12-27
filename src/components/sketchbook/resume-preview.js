@@ -5,29 +5,52 @@ export function resumePreview(root, signal) {
   const page = reader.querySelector(".resumeSheet");
   const zoom = reader.querySelector("[aria-pressed]");
   const on = (node, type, fn) => node.addEventListener(type, fn, { signal });
+  const profile = root.querySelector(".profilePeek");
+  const strip = root.querySelector(".links");
   const hide = () => {
     peek.hidden = true;
+    profile.hidden = true;
   };
-  function show() {
+  function show(trigger) {
+    hide();
     if (reader.open || innerWidth < 680 || innerHeight < 460) return;
-    const box = link.getBoundingClientRect();
-    peek.hidden = false;
-    const w = peek.offsetWidth,
-      h = peek.offsetHeight;
-    const left =
-      box.right + w + 32 < innerWidth ? box.right + 20 : box.left - w - 20;
-    peek.style.left = Math.max(12, left) + "px";
-    peek.style.top =
-      Math.max(90, Math.min(innerHeight - h - 14, box.top - h * 0.55)) + "px";
+    const card = trigger === link ? peek : profile;
+    if (card === profile) {
+      const name = trigger.getAttribute("aria-label");
+      profile.dataset.network = name;
+      profile.querySelector("strong").textContent = name;
+      profile.querySelector("span").textContent = trigger.dataset.handle;
+    }
+    const box = trigger.getBoundingClientRect();
+    const row = strip.getBoundingClientRect();
+    card.hidden = false;
+    const w = card.offsetWidth,
+      h = card.offsetHeight;
+    // Prefer the outer margin, keeping all four links available while browsing.
+    const edge = root.querySelector("main").getBoundingClientRect().right;
+    let x = Math.min(edge + 14, innerWidth - w - 14);
+    let y = row.top + (row.height - h) / 2;
+    if (x < link.getBoundingClientRect().right + 16) {
+      x = Math.max(
+        14,
+        Math.min(innerWidth - w - 14, box.left + (box.width - w) / 2),
+      );
+      y = row.top - h - 14;
+      if (y < 94) y = row.bottom + 20;
+    }
+    card.style.left = x + "px";
+    card.style.top = Math.max(94, Math.min(innerHeight - h - 14, y)) + "px";
   }
-  on(link, "pointerenter", (e) => {
-    if (e.pointerType === "mouse") show();
-  });
-  on(link, "focus", () => {
-    if (link.matches(":focus-visible")) show();
-  });
-  on(link, "blur", hide);
-  on(link, "pointerleave", hide);
+  for (const trigger of strip.querySelectorAll("a")) {
+    on(trigger, "pointerenter", (e) => {
+      if (e.pointerType === "mouse") show(trigger);
+    });
+    on(trigger, "focus", () => {
+      if (trigger.matches(":focus-visible")) show(trigger);
+    });
+    on(trigger, "blur", hide);
+    on(trigger, "pointerleave", hide);
+  }
   on(window, "scroll", hide);
   on(window, "resize", hide);
   on(window, "keydown", (e) => {

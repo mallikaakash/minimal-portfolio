@@ -1780,29 +1780,31 @@
 }
 
 .portfolio {
+  .profilePeek,
   .resumePeek {
     position: fixed;
     z-index: 15;
     pointer-events: none;
-    width: min(268px, 53vh);
-    padding: 8px 8px 5px;
+    width: min(148px, 30vh);
+    padding: 5px 5px 3px;
     background: var(--paper);
     color: var(--blue);
     border: 1px solid #33455e;
     border-radius: 4px 7px 5px 3px;
     text-align: center;
-    font: 19px Title;
+    font: 15px Hand;
     transform: rotate(-2deg);
     box-shadow: 3px 5px 12px #17284030;
     animation: liftResume 0.18s ease-out;
   }
+  .profilePeek:before,
   .resumePeek:before {
     content: "";
     position: absolute;
     left: 36%;
     width: 28%;
-    top: -9px;
-    height: 19px;
+    top: -6px;
+    height: 13px;
     transform: rotate(4deg);
     background: #f6d883c9;
   }
@@ -1813,12 +1815,12 @@
     margin-bottom: 5px;
   }
   #resumeReader {
-    width: min(94vw, 860px, calc((94dvh - 52px) * 0.773));
-    min-width: min(94vw, 420px);
+    width: min(90vw, 550px, calc((80dvh - 52px) * 0.773));
+    min-width: min(90vw, 360px);
     padding: 0;
     border-radius: 6px;
     background: var(--paper);
-    max-height: 94dvh;
+    max-height: 80dvh;
     box-shadow: 0 8px 35px #17284044;
   }
   #resumeReader[open] {
@@ -1849,7 +1851,7 @@
     text-underline-offset: 4px;
   }
   .resumeSheet {
-    max-height: calc(94dvh - 52px);
+    max-height: calc(80dvh - 52px);
     overflow: auto;
     overscroll-behavior: contain;
     background: white;
@@ -1872,5 +1874,53 @@
     opacity: 1;
     translate: 0 0;
     scale: 1;
+  }
+}
+
+.portfolio {
+  .profilePeek {
+    width: min(192px, 34vh);
+    padding: 10px 6px 7px;
+    transform: rotate(1.5deg);
+    color: var(--ink);
+    --tape: #ffe19acc;
+  }
+  .profilePeek:before {
+    background: var(--tape);
+  }
+  .profilePeek strong {
+    font: 20px Title;
+    display: block;
+  }
+  .profilePeek span {
+    font: 17px Hand;
+    color: var(--blue);
+  }
+  .profilePeek[data-network="GitHub"] .profilePhoto {
+    background: white url("/sketchbook/profile-github.png") center/contain
+      no-repeat;
+    aspect-ratio: 440/243;
+  }
+  .profilePeek[data-network="GitHub"] strong {
+    font: 16px Hand;
+    margin-top: 4px;
+  }
+  .profilePeek[data-network="GitHub"] span {
+    display: none;
+  }
+  .profilePeek[data-network="LinkedIn"] {
+    --tape: #addbf2db;
+  }
+  .profilePeek[data-network="X"] {
+    --tape: #b0e0bfde;
+  }
+  .profilePeek[data-network]:not([data-network="GitHub"]) {
+    width: 142px;
+    padding-block: 13px 10px;
+  }
+  @media (min-width: 680px) and (min-height: 460px) {
+    .socialStamp:after {
+      display: none;
+    }
   }
 }

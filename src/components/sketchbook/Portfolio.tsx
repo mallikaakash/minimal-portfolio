@@ -493,6 +493,11 @@ export function Portfolio() {
           </div>
         </div>
       </dialog>
+      <aside className="profilePeek" aria-hidden="true" hidden>
+        <div className="profilePhoto" />
+        <strong />
+        <span />
+      </aside>
       <aside className="resumePeek" aria-hidden="true" hidden>
         <div />
         Click to read
