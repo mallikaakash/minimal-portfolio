@@ -190,8 +190,8 @@
     height: 26px;
     stroke-width: 1.8;
   }
-  .links a:hover {
-    transform: translateY(-2px);
+  .links a > * {
+    pointer-events: none;
   }
   .resume {
     text-decoration: underline;
@@ -1291,42 +1291,20 @@
   #preview-rides {
     transform: rotate(1deg);
   }
-  #preview-graph:before {
-    background: #aad9ebbe;
+  #preview-graph {
+    --edge: #aad9ebbe;
   }
-  #preview-rides:before {
-    background: #b5debfcc;
+  #preview-rides {
+    --edge: #b5debfcc;
   }
-  #preview-genrec:before {
-    background: #fac3afcc;
+  #preview-genrec {
+    --edge: #fac3afcc;
   }
   .workPreview img {
     display: block;
     width: 100%;
     height: auto;
     border-radius: 3px;
-  }
-  .workPreview:before {
-    content: "";
-    position: absolute;
-    top: -8px;
-    left: 36%;
-    width: 28%;
-    height: 16px;
-    background: #ffe19ccc;
-    clip-path: polygon(
-      0 0,
-      100% 0,
-      97% 28%,
-      100% 50%,
-      97% 70%,
-      100% 100%,
-      0 100%,
-      3% 75%,
-      0 50%,
-      3% 25%
-    );
-    transform: rotate(4deg);
   }
   @media (prefers-reduced-motion: no-preference) {
     .workPreview {
@@ -1535,7 +1513,12 @@
     isolation: isolate;
     --paperTint: #ffe398;
     --lean: -6deg;
-    transition: transform 0.22s cubic-bezier(0.2, 1.7, 0.5, 1);
+    /* Keep the hit area still while its artwork moves. */
+    &:after {
+      content: "";
+      position: absolute;
+      inset: -5px;
+    }
   }
   .socialStamp:nth-child(2) {
     --paperTint: #afdafa;
@@ -1554,45 +1537,22 @@
     border: 1.5px solid #243750;
     border-radius: 24% 17% 25% 15% / 18% 26% 17% 23%;
     transform: rotate(var(--lean));
+    pointer-events: none;
+    transition: transform 0.2s ease-out;
     opacity: var(--accentReveal, 1);
     box-shadow:
       0 0 0 3px white,
       1px 4px 4px #36261738;
   }
-  .socialStamp:after {
-    content: attr(data-handle);
-    pointer-events: none;
-    position: absolute;
-    top: calc(100% + 9px);
-    font: 17px/1.2 Hand;
-    white-space: nowrap;
-    color: var(--ink);
-    background: linear-gradient(
-      176deg,
-      transparent 45%,
-      var(--paperTint) 46% 85%,
-      transparent 86%
-    );
-    clip-path: inset(0 100% 0 0);
-    transition: clip-path 0.22s;
-  }
-  .socialStamp:first-child:after {
-    left: 0;
-  }
-  .socialStamp:is(:hover, :focus-visible) {
-    transform: translateY(-5px) rotate(3deg);
-    color: var(--ink);
-    z-index: 3;
-  }
-  .socialStamp:is(:hover, :focus-visible):after {
-    clip-path: inset(0);
+  .socialStamp:is(:hover, :focus-visible):before {
+    transform: rotate(calc(var(--lean) + 4deg)) scale(1.1);
   }
   .socialStamp:is(:hover, :focus-visible) svg {
     animation: inkWiggle 0.52s ease-out;
   }
   .links:has(.socialStamp:is(:hover, :focus-visible))
-    .socialStamp:not(:hover, :focus-visible) {
-    transform: scale(0.92);
+    .socialStamp:not(:hover, :focus-visible):before {
+    transform: rotate(var(--lean)) scale(0.94);
   }
   .activity {
     margin: 0 auto 48px;
@@ -1786,27 +1746,31 @@
     z-index: 15;
     pointer-events: none;
     width: min(148px, 30vh);
-    padding: 5px 5px 3px;
     background: var(--paper);
     color: var(--blue);
-    border: 1px solid #33455e;
-    border-radius: 4px 7px 5px 3px;
     text-align: center;
     font: 15px Hand;
     transform: rotate(-2deg);
-    box-shadow: 3px 5px 12px #17284030;
     animation: liftResume 0.18s ease-out;
   }
-  .profilePeek:before,
-  .resumePeek:before {
+  :is(.profilePeek, .resumePeek, .workPreview) {
+    border: 0;
+    border-radius: 8px 6px 9px 7px;
+    padding: 9px 9px 7px;
+    box-shadow:
+      3px 4px var(--edge, #f5c590),
+      4px 5px 0 #273f5b,
+      6px 9px 13px #142b4826;
+  }
+  :is(.profilePeek, .resumePeek, .workPreview):before {
     content: "";
     position: absolute;
-    left: 36%;
-    width: 28%;
-    top: -6px;
-    height: 13px;
-    transform: rotate(4deg);
-    background: #f6d883c9;
+    inset: 0;
+    background: url("/sketchbook/preview-frame.svg") center/100% 100% no-repeat;
+  }
+  :is(.profilePhoto, .resumePeek > div, .workPreview img) {
+    border-radius: 4px;
+    outline: 1px solid #253f562d;
   }
   .resumePeek div {
     aspect-ratio: 17/22;
@@ -1880,18 +1844,22 @@
 .portfolio {
   .profilePeek {
     width: min(192px, 34vh);
-    padding: 10px 6px 7px;
     transform: rotate(1.5deg);
     color: var(--ink);
-    --tape: #ffe19acc;
-  }
-  .profilePeek:before {
-    background: var(--tape);
+    --edge: #ffe19acc;
   }
   .profilePeek strong {
     display: block;
-    font: 16px Hand;
-    margin-top: 4px;
+    font: 17px Hand;
+    width: max-content;
+    margin: 5px auto 0;
+    padding-inline: 6px;
+    background: linear-gradient(
+      177deg,
+      transparent 54%,
+      var(--edge) 55% 85%,
+      transparent 87%
+    );
   }
   .profilePhoto {
     background: white center/contain no-repeat;
@@ -1902,22 +1870,17 @@
     aspect-ratio: 440/243;
   }
   .profilePeek[data-network="LinkedIn"] {
-    --tape: #addbf2db;
+    --edge: #addbf2db;
     .profilePhoto {
       background-image: url("/sketchbook/profile-linkedin.png");
       aspect-ratio: 576/308;
     }
   }
   .profilePeek[data-network="X"] {
-    --tape: #b0e0bfde;
+    --edge: #b0e0bfde;
     .profilePhoto {
       background-image: url("/sketchbook/profile-x.png");
       aspect-ratio: 576/388;
-    }
-  }
-  @media (min-width: 680px) and (min-height: 460px) {
-    .socialStamp:after {
-      display: none;
     }
   }
 }

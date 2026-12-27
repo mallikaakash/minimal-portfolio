@@ -7,13 +7,18 @@ export function resumePreview(root, signal) {
   const on = (node, type, fn) => node.addEventListener(type, fn, { signal });
   const profile = root.querySelector(".profilePeek");
   const strip = root.querySelector(".links");
+  let active;
   const hide = () => {
+    active = null;
     peek.hidden = true;
     profile.hidden = true;
   };
   function show(trigger) {
-    hide();
-    if (reader.open || innerWidth < 680 || innerHeight < 460) return;
+    if (reader.open) return;
+    if (active !== trigger) {
+      hide();
+      active = trigger;
+    }
     const card = trigger === link ? peek : profile;
     if (card === profile) {
       const name = trigger.getAttribute("aria-label");
@@ -47,11 +52,21 @@ export function resumePreview(root, signal) {
     on(trigger, "focus", () => {
       if (trigger.matches(":focus-visible")) show(trigger);
     });
-    on(trigger, "blur", hide);
-    on(trigger, "pointerleave", hide);
+    on(trigger, "blur", () => {
+      if (active === trigger && !trigger.matches(":hover")) hide();
+    });
+    on(trigger, "pointerleave", () => {
+      if (active === trigger) hide();
+    });
   }
-  on(window, "scroll", hide);
-  on(window, "resize", hide);
+  function reposition() {
+    if (!active) return;
+    const rect = active.getBoundingClientRect();
+    if (rect.bottom < 76 || rect.top > innerHeight) hide();
+    else show(active);
+  }
+  on(window, "scroll", reposition);
+  on(window, "resize", reposition);
   on(window, "keydown", (e) => {
     if (e.key === "Escape") hide();
   });
