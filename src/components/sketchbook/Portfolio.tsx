@@ -39,7 +39,7 @@ function Introduction() {
         <canvas
           width="1312"
           height="1199"
-          aria-label="Chibi Aakash writing in a notebook"
+          aria-label="Chibi Aakash writing, then typing on a Mac beside an iced coffee"
         ></canvas>
         <div className="note paint">
           that&apos;s me!
