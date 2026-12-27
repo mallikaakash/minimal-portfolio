@@ -407,12 +407,7 @@ function Bookshelf() {
           Surprise me
         </button>
       </div>
-      <div className="intro">
-        Drag the shelf. Pick a book to read a note.
-        <svg className="shelfPointer" viewBox="0 0 60 55" aria-hidden="true">
-          <path d="M3 5C43 0 55 21 41 48M36 36L40 50L53 42" />
-        </svg>
-      </div>
+      <div className="intro">Drag the shelf. Pick a book to read a note.</div>
       <div className="library">
         <div
           className="shelf"
@@ -421,6 +416,9 @@ function Bookshelf() {
           aria-describedby="sticker-help"
           aria-label="Books on my wooden tree shelf"
         >
+          <svg className="shelfPointer" viewBox="0 0 60 55" aria-hidden="true">
+            <path d="M3 5C43 0 55 21 41 48M36 36L40 50L53 42" />
+          </svg>
           {/* The ink animation samples this exact local photo at native resolution. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img

@@ -30,20 +30,21 @@ export function resumePreview(root, signal) {
     card.hidden = false;
     const w = card.offsetWidth,
       h = card.offsetHeight;
-    // Prefer the outer margin, keeping all four links available while browsing.
-    const edge = root.querySelector("main").getBoundingClientRect().right;
-    let x = Math.min(edge + 14, innerWidth - w - 14);
-    let y = row.top + (row.height - h) / 2;
-    if (x < link.getBoundingClientRect().right + 16) {
-      x = Math.max(
-        14,
-        Math.min(innerWidth - w - 14, box.left + (box.width - w) / 2),
-      );
-      y = row.top - h - 14;
-      if (y < 94) y = row.bottom + 20;
-    }
+    const gap = 14;
+    const x = Math.max(
+      gap,
+      Math.min(innerWidth - w - gap, box.left + (box.width - w) / 2),
+    );
+    const topLimit =
+      Math.max(0, root.querySelector("header").getBoundingClientRect().bottom) +
+      gap;
+    const above = row.top - topLimit;
+    const below = innerHeight - gap - row.bottom;
+    const y =
+      above >= h + gap || above > below ? row.top - h - gap : row.bottom + gap;
     card.style.left = x + "px";
-    card.style.top = Math.max(94, Math.min(innerHeight - h - 14, y)) + "px";
+    card.style.top =
+      Math.max(topLimit, Math.min(innerHeight - h - gap, y)) + "px";
   }
   for (const trigger of strip.querySelectorAll("a")) {
     on(trigger, "pointerenter", (e) => {

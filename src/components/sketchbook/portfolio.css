@@ -1336,16 +1336,10 @@
   }
   .shelfPointer {
     position: absolute;
-    width: 45px;
-    top: 85%;
-    right: 12%;
-  }
-  @media (max-width: 680px) {
-    .shelfPointer {
-      width: 32px;
-      top: 92%;
-      right: 45%;
-    }
+    width: clamp(32px, 12%, 40px);
+    left: 0;
+    bottom: calc(100% - 7px);
+    z-index: 4;
   }
   .benchmark {
     text-align: left;
@@ -1389,7 +1383,7 @@
     position: relative;
     display: grid;
     justify-items: center;
-    padding-block: 44px;
+    padding-block: 64px 44px;
   }
   .shelf {
     position: relative;
