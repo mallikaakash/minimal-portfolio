@@ -184,6 +184,28 @@ async function check(browser, width) {
     "Projects",
     "Writings",
   ]);
+  const pageBox = await page.locator("main").boundingBox();
+  assert(pageBox.width <= 800);
+  assert(Math.abs(pageBox.x * 2 + pageBox.width - width) <= 1);
+  if (width >= 821) {
+    assert(
+      await page.locator(".jobTitle").evaluateAll((titles) =>
+        titles.every((title) => {
+          const [name, role, date] = Array.from(title.children, (el) =>
+            el.getBoundingClientRect(),
+          );
+          const gap = role.left - name.right;
+          return (
+            gap >= 6 &&
+            gap <= 14 &&
+            role.top < name.bottom &&
+            (!date ||
+              Math.abs(date.right - title.getBoundingClientRect().right) < 1)
+          );
+        }),
+      ),
+    );
+  }
   assert.equal(await page.locator("#experience .job").count(), 3);
   assert.equal(await page.locator("#freelance .job").count(), 3);
   assert.equal(await page.locator(".job button, .job .workPreview").count(), 0);

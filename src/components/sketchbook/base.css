@@ -55,7 +55,8 @@ body {
 }
 
 :is(.portfolio, .notebook) {
-  --nav-height: 84px;
+  --page-width: 800px;
+  --nav-height: 76px;
   @media (max-width: 680px) {
     --nav-height: 72px;
   }
@@ -115,7 +116,7 @@ body {
     opacity: var(--writing-progress, 1);
   }
   .name {
-    font: 29px/1.24 Title;
+    font: 26px/1.24 Title;
     justify-self: start;
   }
   .name:before {
