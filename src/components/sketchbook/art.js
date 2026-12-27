@@ -1,10 +1,86 @@
-import { deskMotion } from "./desk-motion";
 import { clamp, ease } from "./lettering";
 export function createArt(canvas, original, shelfArt, wash) {
-  const { draw, opening: windowDesk } = deskMotion(
-    canvas.getContext("2d"),
-    original,
+  const ctx = canvas.getContext("2d"),
+    base = document.createElement("canvas"),
+    b = base.getContext("2d");
+  base.width = 1312;
+  base.height = 1199;
+  const hand = new Path2D(
+    "M380 910 Q395 858 444 860 L487 856 L461 794 Q451 766 475 770 Q484 768 496 795 L527 866 Q563 878 568 936 L562 946 L581 997 L557 977 L545 956 Q540 965 529 961 Q519 983 479 977 Q450 998 403 968 L383 954Z",
   );
+  function patch(c, path, dx, dy) {
+    c.save();
+    c.clip(new Path2D(path));
+    c.drawImage(original, dx, dy);
+    c.restore();
+  }
+  function setup() {
+    b.drawImage(original, 0, 0);
+    patch(b, "M956 678H1033V861L986 879L981 826L956 782Z", -200, 500);
+    patch(b, "M451 769L486 760L538 866L484 875Z", 65, 0);
+    patch(b, "M498 864L562 870L583 948L492 959Z", -190, 60);
+    patch(b, "M411 929L565 921L585 999L425 994Z", 0, -64);
+  }
+  function draw(t) {
+    ctx.drawImage(base, 0, 0);
+    let a = t % 3.6,
+      u = Math.min(1, a / 2.8),
+      x = 20 * u - 9 + 2 * Math.sin(t * 32),
+      y = 4 * Math.sin(t * 27) + 2 * Math.cos(39 * t);
+    if (a > 2.8) {
+      let k = (a - 2.8) / 0.8;
+      x = 11 - 20 * k;
+      y = -13 * Math.sin(k * Math.PI);
+    }
+    ctx.save();
+    ctx.translate(402 + x * 0.38, 927 + y * 0.24);
+    ctx.rotate(y * 0.003);
+    ctx.scale(1 + x / 280, 1);
+    ctx.translate(-402, -927);
+    ctx.clip(hand);
+    ctx.drawImage(original, 0, 0);
+    ctx.restore();
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = "#47322b";
+    let blink = Math.max(0, 1 - Math.abs(((t + 2.35) % 3.5) - 3.25) * 9);
+    if (blink)
+      for (let [cx, cy] of [
+        [569, 537],
+        [713, 551],
+      ]) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(0.21);
+        ctx.beginPath();
+        ctx.arc(0, 0, 14, 0, 7);
+        ctx.clip();
+        ctx.drawImage(original, cx - 16, cy - 45, 32, 32, -16, -16, 32, 32);
+        ctx.scale(1, 1 - 0.95 * blink);
+        ctx.drawImage(original, cx - 13, cy - 13, 26, 26, -13, -13, 26, 26);
+        ctx.restore();
+        if (blink > 0.6) {
+          ctx.beginPath();
+          ctx.moveTo(cx - 11, cy - 2);
+          ctx.quadraticCurveTo(cx, cy + 6, cx + 11, cy + 2);
+          ctx.stroke();
+        }
+      }
+    for (let i = 0; i < 2; i++) {
+      ctx.beginPath();
+      for (let j = 0; j < 147; j++)
+        ctx.lineTo(
+          986 + i * 27 + Math.sin(j * 0.058 - t * 2 + i) * 9,
+          876 - j - i * 27,
+        );
+      let g = ctx.createLinearGradient(0, 876 - i * 27, 0, 729 - i * 27);
+      g.addColorStop(0, "#60443599");
+      g.addColorStop(1, "#60443500");
+      ctx.strokeStyle = g;
+      ctx.lineWidth = 3;
+      ctx.stroke();
+    }
+  }
+  const windowDesk = original;
   function brushwork(w, h, random) {
     const mask = document.createElement("canvas");
     mask.width = w;
@@ -295,8 +371,8 @@ export function createArt(canvas, original, shelfArt, wash) {
         0.49,
         2.76,
         [
-          "M341 1091L380 958L452 946M531 942Q566 945 585 956Q603 944 650 942M756 945L787 957L831 1092L606 1092Q584 1101 559 1092L341 1091",
-          "M353 1080Q525 1048 585 1084L585 955M585 1086Q675 1049 819 1083L790 962M346 1085Q511 1060 585 1090Q669 1054 823 1086",
+          "M353 1078L405 968L458 951M553 939Q618 925 637 953Q656 928 689 935M819 935L854 952L922 1076L673 1078Q650 1088 621 1075L348 1080",
+          "M375 1063Q572 1016 654 1067L637 951M654 1067Q698 1008 886 1044L844 949M363 1071Q561 1034 656 1075Q734 1026 913 1064",
           "M681 950Q699 861 808 892Q841 900 843 948Q795 945 761 959Q729 949 681 950",
           "M695 954Q694 930 730 908M712 957L746 919M738 956L777 927",
           "M399 950Q379 909 441 870L462 879Q489 838 523 872Q588 875 558 935",
@@ -319,11 +395,9 @@ export function createArt(canvas, original, shelfArt, wash) {
         4,
       );
       series(0.35, 2.62, [
-        oval(306, 902, 65, 14),
-        "M242 903L255 1077Q310 1105 356 1076L371 901M246 930Q310 948 365 927",
-        "M292 926L261 828L228 806L234 796L274 818L302 921M257 906L285 912L280 940L254 936ZM304 911L325 905L330 925L311 934Z",
-        "M878 1096L850 813Q848 796 866 795L1209 724Q1227 720 1229 741L1250 1019L878 1096M873 1094L725 976L721 962L851 940M737 966L857 943M758 985L860 962",
-        "M1054 883Q1025 875 1027 910Q1034 939 1056 943Q1087 941 1087 916Q1064 906 1080 889L1056 882M1055 878L1068 854",
+        oval(999, 900, 63, 17),
+        "M934 899L938 1033Q976 1075 1056 1039L1061 894M1059 916C1120 908 1111 1017 1052 1008L1054 992C1083 1000 1097 924 1059 935",
+        "M998 870C969 824 1053 839 1000 766Q984 746 1015 711M979 848C1058 779 908 787 995 688",
         "M1090 893Q1117 871 1257 891L1250 932L1231 1042Q1193 1075 1113 1041Z",
         "M1098 936Q1160 952 1250 932M1255 892Q1190 924 1092 893",
         "M1168 901Q1160 747 1105 718M1188 904Q1161 799 1188 718M1196 907Q1224 756 1274 785",
@@ -650,5 +724,6 @@ export function createArt(canvas, original, shelfArt, wash) {
     };
   }
 
+  setup();
   return { studio, draw };
 }
