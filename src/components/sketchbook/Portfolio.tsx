@@ -355,7 +355,17 @@ function Research() {
               <li>
                 <strong>IEEE IGARSS 2025 · Brisbane</strong>
                 <p>
-                  I co-authored{" "}
+                  <a
+                    href="https://2025.ieeeigarss.org/view_paper.php?PaperNum=6175&SessionID=1141"
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    AQSpaceNet
+                  </a>{" "}
+                  · First author, near-real-time air quality index prediction
+                  with a hybrid state-space LSTM.
+                </p>
+                <p>
                   <a
                     href="https://doi.org/10.1109/IGARSS55030.2025.11242814"
                     target="_blank"
@@ -363,9 +373,12 @@ function Research() {
                   >
                     MOBOCEAN
                   </a>{" "}
-                  on ocean acidification and received a{" "}
-                  <mark>fully funded travel grant</mark> and a registration fee
-                  waiver.
+                  · Co-author, multi-objective bilevel optimization for ocean
+                  acidification.
+                </p>
+                <p>
+                  I received a <mark>fully funded travel grant</mark> and a
+                  registration fee waiver.
                 </p>
               </li>
               <li>

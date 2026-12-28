@@ -25,8 +25,11 @@ export function Activity() {
   const last = days[days.length - 1];
   useEffect(() => {
     const controller = new AbortController();
+    const day = 86_400_000;
+    let nextRefresh = 0;
     async function refresh() {
-      if (document.hidden) return;
+      if (document.hidden || Date.now() < nextRefresh) return;
+      nextRefresh = Date.now() + day;
       try {
         const response = await fetch("/api/contributions", {
           signal: controller.signal,
@@ -44,7 +47,7 @@ export function Activity() {
       }
     }
     void refresh();
-    const timer = window.setInterval(refresh, 300_000);
+    const timer = window.setInterval(refresh, day);
     document.addEventListener("visibilitychange", refresh);
     return () => {
       clearInterval(timer);
@@ -58,6 +61,9 @@ export function Activity() {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.intersectionRatio >= 0.4) {
+          // On phones, the first visible week is partway through the year.
+          const first = Math.floor((el.scrollLeft / el.scrollWidth) * columns);
+          el.style.setProperty("--week-offset", first * 35 + "ms");
           el.dataset.visible = "";
           observer.disconnect();
         }
@@ -66,7 +72,7 @@ export function Activity() {
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, [last.date]);
+  }, [last.date, columns]);
   return (
     <div className="activity" role="group" aria-label="GitHub contributions">
       <div className="activityHeader">
@@ -133,7 +139,7 @@ export function Activity() {
                   {
                     gridColumn: col + 1,
                     gridRow: ((offset + i) % 7) + 2,
-                    "--lag": (columns - 1 - col) * 35 + ((i * 47) % 280) + "ms",
+                    "--lag": col * 35 + ((i * 47) % 34) + "ms",
                     "--tilt": ((i * 13) % 11) - 5 + "deg",
                   } as CSSProperties
                 }

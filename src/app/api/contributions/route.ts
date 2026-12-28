@@ -5,7 +5,7 @@ export async function GET() {
   try {
     const res = await fetch(
       "https://github.com/users/mallikaakash/contributions",
-      { next: { revalidate: 300 }, signal: AbortSignal.timeout(6000) },
+      { next: { revalidate: 86_400 }, signal: AbortSignal.timeout(6000) },
     );
     if (res.ok) {
       const calendar = parseCalendar(await res.text());
