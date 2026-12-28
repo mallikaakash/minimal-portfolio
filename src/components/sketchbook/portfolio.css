@@ -434,7 +434,11 @@
   }
 
   #bookshelf {
-    padding: 6px 0 70px;
+    /* Reserve the sticky header and the anchor gap before sizing the art. */
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    block-size: min(100svh - var(--nav-height) - 16px, 984px);
+    padding-bottom: 16px;
   }
   #bookshelf .intro {
     font-size: 21px;
@@ -937,9 +941,6 @@
     .row {
       gap: 14px;
     }
-    #bookshelf {
-      padding: 0 0 34px;
-    }
 
     figure {
       margin-bottom: 24px;
@@ -1041,9 +1042,6 @@
   }
   #resume {
     opacity: var(--writing-progress);
-  }
-  #bookshelf {
-    padding-bottom: 50px;
   }
   @media (max-width: 680px) {
     #writings {
@@ -1258,7 +1256,8 @@
   }
   .shelfGuide {
     position: absolute;
-    width: 100%;
+    width: max(100%, 192px);
+    left: min(0px, 50% - 96px);
     bottom: calc(100% - 7px);
     z-index: 4;
   }
@@ -1308,18 +1307,43 @@
   .library {
     position: relative;
     display: grid;
-    justify-items: center;
-    padding-block: 120px 44px;
+    container-type: size;
+    place-items: center;
+    padding-block: 108px 24px;
   }
   .shelf {
     position: relative;
     isolation: isolate;
-    width: min(86%, 318px);
+    width: min(86cqw, 318px, 100cqh * 420 / 1024);
     aspect-ratio: 420/1024;
     cursor: grab;
     touch-action: pan-y pinch-zoom;
     user-select: none;
     -webkit-user-select: none;
+  }
+  @media (max-height: 680px) {
+    #bookshelf .intro {
+      font-size: 17px;
+    }
+    .library {
+      padding-block: 88px 16px;
+    }
+  }
+  @media (max-height: 540px) and (min-width: 540px) {
+    .library {
+      padding-block: 16px;
+    }
+    .shelfGuide {
+      width: 150px;
+      left: auto;
+      right: calc(100% + 10px);
+      top: 0;
+      bottom: auto;
+    }
+    .shelfPointer {
+      margin-left: auto;
+      transform: rotate(-70deg);
+    }
   }
   .shelf:focus-visible {
     outline: 1px dashed var(--blue);

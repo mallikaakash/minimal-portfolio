@@ -82,11 +82,13 @@ export function mountSticker(shelf, photo, books, read, signal) {
   }
   function move(x, y) {
     clear();
-    const maxX = (board.clientWidth - shelf.offsetWidth) / 2;
-    const minY = guide.offsetHeight - shelf.offsetTop;
-    const maxY = board.clientHeight - shelf.offsetTop - shelf.offsetHeight;
-    dx = Math.max(-maxX, Math.min(x, maxX));
-    dy = Math.max(minY, Math.min(y, maxY));
+    // Keep the guide inside the board too, including beside the shelf in landscape.
+    const left = shelf.offsetLeft + Math.min(0, guide.offsetLeft);
+    const right = shelf.offsetLeft + Math.max(shelf.offsetWidth, guide.offsetLeft + guide.offsetWidth);
+    const top = shelf.offsetTop + Math.min(0, guide.offsetTop);
+    const bottom = shelf.offsetTop + Math.max(shelf.offsetHeight, guide.offsetTop + guide.offsetHeight);
+    dx = Math.max(-left, Math.min(x, board.clientWidth - right));
+    dy = Math.max(-top, Math.min(y, board.clientHeight - bottom));
     shelf.style.translate = dx + "px " + dy + "px";
   }
   window.addEventListener("resize", () => move(dx, dy), { signal });
