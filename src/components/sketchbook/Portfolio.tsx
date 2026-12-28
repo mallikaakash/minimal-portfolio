@@ -40,7 +40,7 @@ function Introduction() {
         <canvas
           width="1312"
           height="1199"
-          aria-label="Chibi Aakash writing in a notebook"
+          aria-label="Chibi Aakash writing in a notebook beside an iced Americano"
         ></canvas>
         <div className="note paint">
           that&apos;s me!
@@ -55,6 +55,12 @@ function Introduction() {
             <path d="M5 6Q31 1 79 5M25 8Q51 5 66 7" />
           </svg>
         </div>
+        <figcaption className="drinkNote paint">
+          <span>...and that&apos;s my favourite drink.</span>
+          <svg aria-hidden="true" viewBox="0 0 76 76">
+            <path d="M4 69C35 76 69 49 43 41C23 36 40 65 58 47Q73 31 52 5M50 20L51 4L67 12" />
+          </svg>
+        </figcaption>
       </figure>
       <article>
         <div className="paint">

@@ -46,7 +46,7 @@ export function mount(root, original, signal) {
   function compose() {
     root.classList.add("measure");
     const selectors = [
-      "header .logo,header nav a,.note,.hi,h1,.role,.resume",
+      "header .logo,header nav a,.note,.drinkNote span,.hi,h1,.role,.resume",
       "#projects h2,#projects h3,.previewHint,.projectTitle small",
       "#bookshelf h2,#bookshelf .intro,.random",
       "#experience :is(h2,h3)",

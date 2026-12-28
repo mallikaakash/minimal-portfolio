@@ -18,7 +18,6 @@ export function createArt(canvas, original, shelfArt, wash, shelfPaths) {
   }
   function setup() {
     b.drawImage(original, 0, 0);
-    patch(b, "M956 678H1033V861L986 879L981 826L956 782Z", -200, 500);
     patch(b, "M451 769L486 760L538 866L484 875Z", 65, 0);
     patch(b, "M498 864L562 870L583 948L492 959Z", -190, 60);
     patch(b, "M411 929L565 921L585 999L425 994Z", 0, -64);
@@ -67,20 +66,6 @@ export function createArt(canvas, original, shelfArt, wash, shelfPaths) {
           ctx.stroke();
         }
       }
-    for (let i = 0; i < 2; i++) {
-      ctx.beginPath();
-      for (let j = 0; j < 147; j++)
-        ctx.lineTo(
-          986 + i * 27 + Math.sin(j * 0.058 - t * 2 + i) * 9,
-          876 - j - i * 27,
-        );
-      let g = ctx.createLinearGradient(0, 876 - i * 27, 0, 729 - i * 27);
-      g.addColorStop(0, "#60443599");
-      g.addColorStop(1, "#60443500");
-      ctx.strokeStyle = g;
-      ctx.lineWidth = 3;
-      ctx.stroke();
-    }
   }
   const windowDesk = original;
   function studio(books) {
@@ -276,9 +261,9 @@ export function createArt(canvas, original, shelfArt, wash, shelfPaths) {
         4,
       );
       series(0.35, 2.62, [
-        oval(999, 900, 63, 17),
-        "M934 899L938 1033Q976 1075 1056 1039L1061 894M1059 916C1120 908 1111 1017 1052 1008L1054 992C1083 1000 1097 924 1059 935",
-        "M998 870C969 824 1053 839 1000 766Q984 746 1015 711M979 848C1058 779 908 787 995 688",
+        oval(1006, 817, 80, 22),
+        "M926 817L947 1032Q954 1066 1053 1047Q1068 1043 1066 1028L1086 817M946 1018Q994 1047 1068 1019",
+        "M1045 820L1067 759L1077 761L1056 821M949 826L981 805L1008 818L995 843L961 850ZM1011 830L1028 817L1061 825L1045 850L1016 846Z",
         "M1090 893Q1117 871 1257 891L1250 932L1231 1042Q1193 1075 1113 1041Z",
         "M1098 936Q1160 952 1250 932M1255 892Q1190 924 1092 893",
         "M1168 901Q1160 747 1105 718M1188 904Q1161 799 1188 718M1196 907Q1224 756 1274 785",
