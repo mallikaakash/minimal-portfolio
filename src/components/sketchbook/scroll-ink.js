@@ -1,3 +1,4 @@
+import { watercolor } from "./watercolor";
 import { clamp, ease } from "./lettering";
 
 const between = (a, b) => a + Math.random() * (b - a);
@@ -15,6 +16,7 @@ function gesture(delay, duration) {
 }
 
 export function scrollInk(section) {
+  const experience = section.id === "experience";
   const heading = section.querySelector("h2");
   const headingClock = gesture(0, between(0.74, 1.12));
   const strokes = new WeakMap();
@@ -27,6 +29,7 @@ export function scrollInk(section) {
     const copy = name + between(0.32, 0.56);
     rows.set(el, {
       el,
+      bloom: experience ? watercolor(el) : null,
       start: null,
       offset,
       name,
@@ -36,7 +39,7 @@ export function scrollInk(section) {
       accent: gesture(name + between(0.21, 0.45), between(0.64, 1.04)),
       direction: Math.random() < 0.5 ? -1 : 1,
     });
-    offset += between(0.095, 0.28);
+    offset += experience ? between(0.52, 0.68) : between(0.095, 0.28);
   }
 
   function schedule(el, row) {
@@ -128,6 +131,12 @@ export function scrollInk(section) {
       if (row.start === null) pending = true;
       const time = row.start === null ? 0 : (now - row.start) / 1000;
       if (row.start !== null && time < 3.55) active = true;
+      if (row.bloom) {
+        row.bloom(finish ? 1 : time / 3.5);
+        const trail = finish ? 1 : ease(clamp((time - 0.16) / 0.58));
+        row.el.style.setProperty("--trail", trail);
+        row.el.style.setProperty("--drop", Math.sin(trail * Math.PI));
+      }
       const sweep = finish ? 1 : row.accent(time);
       row.el.style.setProperty("--wash", finish ? 1 : ease(row.wash(time)));
       row.el.style.setProperty(

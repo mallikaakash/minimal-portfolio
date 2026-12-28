@@ -1852,3 +1852,40 @@
     }
   }
 }
+
+.portfolio {
+  #about article,
+  #experience .job {
+    position: relative;
+    isolation: isolate;
+  }
+  .watercolor {
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    inset: -16px;
+    width: calc(100% + 32px);
+    height: calc(100% + 32px);
+    mask-image:
+      linear-gradient(to right, transparent, black 17px, black calc(100% - 17px), transparent),
+      linear-gradient(to bottom, transparent, black 15px, black calc(100% - 15px), transparent);
+    mask-composite: intersect;
+  }
+  .watercolor[hidden] {
+    display: none;
+  }
+  @media (min-width: 551px) and (prefers-reduced-motion: no-preference) {
+    #experience .job:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      left: 21px;
+      top: calc(53px + (100% - 63px) * var(--trail, 0));
+      width: 6px;
+      height: 8px;
+      background: #33569c;
+      border-radius: 58% 42% 62% 38%;
+      box-shadow: 0 0 6px 3px #5186de44;
+      opacity: var(--drop, 0);
+    }
+  }
+}

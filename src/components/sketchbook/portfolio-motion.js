@@ -1,3 +1,4 @@
+import { watercolor } from "./watercolor";
 import { paths, mountSticker } from "./tree-shelf";
 import { resumePreview } from "./resume-preview";
 import { previews } from "./preview-motion";
@@ -98,7 +99,9 @@ export function mount(root, original, signal) {
         .map((el) => bind(i, el, decorate(el)));
     });
   }
+  const washIntro = reduce ? null : watercolor($("#about article"), true);
   function hero(t) {
+    washIntro?.(t / 6.36);
     for (const f of scenes[0]) f(t);
     for (const f of drawings[0]) f(t);
     if (t < 6.36) deskPaint(t);
