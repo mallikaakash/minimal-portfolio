@@ -67,7 +67,7 @@
     gap: 38px;
   }
   .logo {
-    font: 38px Title;
+    font: 38px Hand;
     transform: rotate(-8deg);
     letter-spacing: -4px;
   }
@@ -107,7 +107,7 @@
     margin: clamp(24px, 6vh, 72px) 0 32px;
   }
   h1 {
-    font: 58px/1.1 Title;
+    font: 58px/1.1 Hand;
     margin: 0;
     position: relative;
   }
@@ -140,21 +140,9 @@
     font-size: 18px;
     color: var(--blue);
   }
-  .lettered {
-    position: relative;
-    -webkit-text-fill-color: transparent;
-  }
   &.measure * {
     transform: none !important;
     transition: none !important;
-  }
-  @media (forced-colors: active) {
-    .lettered {
-      -webkit-text-fill-color: currentColor;
-    }
-    .lettering {
-      display: none;
-    }
   }
   .readingbar,
   .controls {
@@ -172,7 +160,7 @@
     padding-bottom: 60px;
   }
   #heading {
-    font: clamp(32px, 4vw, 40px)/1.18 Title;
+    font: clamp(32px, 4vw, 40px)/1.18 Hand;
     margin: 12px 0 28px;
   }
   .date {
@@ -180,9 +168,7 @@
   }
   .prose {
     opacity: calc(0.35 + var(--writing-progress, 1) * 0.65);
-    font:
-      19px/1.78 Georgia,
-      serif;
+    font: 20px/1.6 Hand;
     color: #28394a;
     overflow-wrap: anywhere;
   }
@@ -195,7 +181,7 @@
   }
   .prose h3,
   .prose h4 {
-    font: 35px/1.25 Title;
+    font: 35px/1.25 Hand;
     margin: 1.3em 0 0.5em;
     color: var(--text);
   }
@@ -281,7 +267,7 @@
       gap: 12px;
     }
     .prose {
-      font-size: 17px;
+      font-size: 19px;
     }
     .readingbar {
       padding: 14px 0;

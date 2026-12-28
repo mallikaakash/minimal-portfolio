@@ -57,7 +57,7 @@
     gap: 42px;
   }
   .logo {
-    font: 38px Title;
+    font: 38px Hand;
     transform: rotate(-8deg);
     letter-spacing: -4px;
   }
@@ -114,7 +114,7 @@
     position: absolute;
     top: 2%;
     right: -6%;
-    font: 21px Title;
+    font: 21px Hand;
     color: var(--blue);
     transform: rotate(9deg);
   }
@@ -127,7 +127,7 @@
     flex: 1;
   }
   .hi {
-    font: 29px Title;
+    font: 29px Hand;
     transform: rotate(-4deg);
     display: inline-block;
   }
@@ -139,8 +139,8 @@
     font-weight: normal;
   }
   h1 {
-    font: clamp(49px, 6.95vw, 65px)/1.06 Title;
-    letter-spacing: -0.045em;
+    font: clamp(46px, 15vw, 60px)/1.06 Hand;
+    letter-spacing: -0.025em;
     position: relative;
     width: max-content;
     transform: rotate(-2deg);
@@ -157,7 +157,7 @@
     opacity: 0.85;
   }
   .role {
-    font: 23px/1.25 Title;
+    font: 23px/1.25 Hand;
     text-wrap: balance;
     color: var(--blue);
   }
@@ -204,7 +204,7 @@
     gap: 24px;
   }
   h2 {
-    font: 38px Title;
+    font: 38px Hand;
     transform: rotate(-2deg);
   }
   .rule {
@@ -216,7 +216,7 @@
     color: #56687e;
   }
   h3 {
-    font: 31px Title;
+    font: 31px Hand;
   }
   small {
     display: block;
@@ -364,14 +364,14 @@
     top: 10px;
     width: 44px;
     height: 44px;
-    font: 34px Title;
+    font: 34px Hand;
   }
   #number {
     font: 22px Hand;
     color: var(--accent);
   }
   #title {
-    font: clamp(37px, 6vw, 56px)/1.12 Title;
+    font: clamp(37px, 6vw, 56px)/1.12 Hand;
     letter-spacing: -0.025em;
     margin: 10px 0 0;
   }
@@ -381,7 +381,7 @@
   }
   #text {
     margin: 24px 0 13px;
-    font: 29px/36px Title;
+    font: 29px/36px Hand;
     background: repeating-linear-gradient(
       transparent 0 34px,
       #94aecc66 34px 35px,
@@ -477,12 +477,6 @@
     transform: none !important;
     transition: none !important;
   }
-  .lettered {
-    -webkit-text-fill-color: transparent;
-  }
-  .lettered:not(.note, .box, .active) {
-    position: relative;
-  }
   em {
     background: linear-gradient(
         transparent 72%,
@@ -495,21 +489,6 @@
   .resume {
     border-color: rgba(115, 150, 192, var(--accentReveal));
     text-decoration-color: rgba(115, 150, 192, var(--accentReveal));
-  }
-  a:hover > .lettering,
-  button:hover > .lettering {
-    filter: saturate(2) brightness(1.35);
-  }
-  .lettering {
-    max-width: none;
-  }
-  @media (forced-colors: active) {
-    .lettered {
-      -webkit-text-fill-color: currentColor;
-    }
-    .lettering {
-      display: none;
-    }
   }
   #projects,
   #experience {
@@ -524,13 +503,7 @@
   .active:not(.chosen) {
     color: inherit;
   }
-  /* The canvas keeps its measured ink colour. Apply selection at paint time. */
-  nav a[href^="#"] {
-    color: var(--ink);
-  }
-  nav a.chosen .lettering {
-    filter: brightness(1.85) saturate(1.5);
-  }
+  nav a.chosen,
   nav .active svg {
     color: var(--blue);
   }
@@ -733,7 +706,7 @@
   .job {
     display: grid;
     grid-template-columns: 48px minmax(0, 1fr);
-    gap: 6px 14px;
+    gap: 10px 14px;
     position: relative;
     padding-bottom: 27px;
   }
@@ -769,16 +742,16 @@
   .papers h3,
   .jobTitle h3,
   .projectTitle h3 {
-    font: 26px/1.2 Title;
+    font: 26px/1.2 Hand;
   }
   .jobTitle small {
     color: var(--blue);
-    font-size: 18px;
+    font-size: 19px;
   }
   .period {
     margin-left: auto;
     color: #506481;
-    font: 17px/1.3 Hand;
+    font: 16px/1.5 Hand;
   }
   .job .workCopy {
     grid-column: 2;
@@ -789,13 +762,13 @@
   .workCopy small,
   .projectRow a {
     display: block;
-    font: 18px/1.45 Hand;
+    font: 19px/1.55 Hand;
     text-wrap: pretty;
     max-width: none;
     margin: 0;
   }
   .workCopy p + p {
-    margin-top: 6px;
+    margin-top: 10px;
   }
   .workCopy mark {
     color: inherit;
@@ -913,6 +886,7 @@
     align-self: baseline;
   }
   .job .workCopy {
+    max-width: 37rem;
     align-self: start;
   }
   @media (min-width: 821px) {
@@ -987,7 +961,7 @@
     .workCopy p,
     .workCopy .pub {
       text-wrap: pretty;
-      line-height: 1.4;
+      line-height: 1.55;
     }
     .workCopy mark {
       box-decoration-break: clone;
@@ -1064,7 +1038,7 @@
     justify-content: space-between;
   }
   .chapter h2 {
-    font: 33px/1.2 Title;
+    font: 33px/1.2 Hand;
     transform: rotate(-1deg);
   }
   .chapter > svg {
@@ -1272,7 +1246,7 @@
     font-size: 16px;
   }
   .benchmark b {
-    font: 22px Title;
+    font: 22px Hand;
   }
   .benchmark div {
     margin: 12px 0;
@@ -1405,7 +1379,7 @@
     max-width: 90%;
     text-align: center;
     padding: 5px 13px;
-    font: 22px/1.15 Title;
+    font: 22px/1.15 Hand;
     background: #fff0af;
     color: var(--ink);
     border-radius: 2px 4px 3px 2px;
@@ -1498,7 +1472,7 @@
     gap: 5px;
   }
   .activityHeader a {
-    font: 25px Title;
+    font: 25px Hand;
     color: var(--ink);
   }
   .activityHeader a span {
@@ -1923,52 +1897,13 @@
   }
 }
 
-/* Reading font switcher for the introduction and Experience. */
-@font-face {
-  font-family: Kalam;
-  src: url("/sketchbook/kalam.ttf");
-}
-.typeOptions { display: none; }
-.portfolio[data-reading] {
-  --reading: Hand;
-  &[data-reading="Kalam"] { --reading: Kalam; }
-  #about h1 { font-size: clamp(46px, 15vw, 60px); }
-  #about article p, #experience .workCopy p {
-    font: 19px/1.55 var(--reading), Hand;
+.portfolio {
+  #about article p {
+    font: 19px/1.55 Hand;
     text-wrap: pretty;
+    margin: 16px 0;
   }
-  #about article p { margin: 16px 0; }
-  #experience h2 { font-size: clamp(28px, 8vw, 34px); }
-  #experience .workCopy { max-width: 37rem; }
-  #experience .workCopy p + p { margin-top: 10px; }
-  #experience .job { row-gap: 10px; }
-  #experience .jobTitle small { font: 19px/1.4 var(--reading); }
-  #experience .period { font: 16px/1.5 var(--reading); }
-  .typeOptions {
-    position: fixed;
-    z-index: 50;
-    bottom: max(12px, env(safe-area-inset-bottom));
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    padding: 4px;
-    background: var(--paper);
-    border: 1.5px solid var(--ink);
-    border-radius: 9px 12px 8px 11px;
-    box-shadow: 2px 3px var(--ink);
-    white-space: nowrap;
-    font: 18px/1.2 Hand;
-  }
-  .typeOptions button {
-    min-height: 44px;
-    padding: 9px clamp(10px, 3vw, 18px);
-    border-radius: 6px;
-  }
-  .typeOptions button[aria-pressed="true"] {
-    background: #ffe397;
-    color: var(--ink);
-  }
-  @media (min-width: 1220px) {
-    .typeOptions { left: auto; right: 24px; bottom: 24px; transform: none; flex-direction: column; }
+  .chapter h2 {
+    font-size: clamp(28px, 8vw, 34px);
   }
 }

@@ -13,10 +13,6 @@ export function Sketchbook({
     const controller = new AbortController();
     const { signal } = controller;
     async function start() {
-      if (mode === "portfolio") {
-        const type = new URLSearchParams(location.search).get("type");
-        el.dataset.reading = type === "Kalam" ? "Kalam" : "Hand";
-      }
       const original = new Image();
       if (mode === "portfolio") original.src = "/sketchbook/desk.png";
       const runtime =
@@ -25,9 +21,7 @@ export function Sketchbook({
           : import("./notebook-motion");
       const [module] = await Promise.all([
         runtime,
-        mode === "portfolio" && document.fonts.load("1em Kalam"),
         el.querySelector<HTMLImageElement>(".shelf .tree")?.decode(),
-        document.fonts.load("1em Title"),
         document.fonts.load("1em Hand"),
         mode === "portfolio" ? original.decode() : undefined,
       ]);
@@ -47,15 +41,6 @@ export function Sketchbook({
   return (
     <div className={mode === "portfolio" ? "portfolio" : "notebook"} ref={root}>
       {children}
-      {mode === "portfolio" && (
-        <div className="typeOptions" role="group" aria-label="Choose intro and experience handwriting">
-          {["Hand", "Kalam"].map((name) => (
-            <button type="button" key={name} data-font={name}>
-              {name === "Hand" ? "Patrick Hand" : name}
-            </button>
-          ))}
-        </div>
-      )}
     </div>
   );
 }
