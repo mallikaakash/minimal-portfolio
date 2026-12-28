@@ -105,10 +105,11 @@ function lineStrokes({ x, right, y }, start, accent) {
   };
 }
 
-export function watercolor(host, intro = false) {
-  const canvas = host.querySelector(".watercolor");
-  const ctx = canvas.getContext("2d");
-  let width, height, marks;
+// Only keep a backing store while the strokes are visible. Long lists can
+// contain dozens of rows, each with a device-resolution canvas.
+export function watercolor(host, selector) {
+  const intro = host.matches("article");
+  let canvas, ctx, width, height, marks;
   function measure() {
     const origin = canvas.getBoundingClientRect();
     width = canvas.clientWidth;
@@ -118,7 +119,7 @@ export function watercolor(host, intro = false) {
     canvas.height = height * scale;
     ctx.scale(scale, scale);
     marks = [];
-    host.querySelectorAll(intro ? ".role,p" : "h3,.workCopy p").forEach((el, i) => {
+    host.querySelectorAll(selector).forEach((el, i) => {
       const lines = linesOf(el, origin);
       lines.forEach((line, j) => {
         const delay = intro ? random(0, 0.09) : i * 0.095;
@@ -126,8 +127,9 @@ export function watercolor(host, intro = false) {
         marks.push(lineStrokes(line, start, i === 0 || (i + j) % 4 === 0));
       });
     });
-    for (const el of host.querySelectorAll("em, mark")) {
-      const box = el.getBoundingClientRect();
+    const highlights = host.querySelectorAll("mark, article em");
+    // A phrase can wrap across two lines on phones.
+    for (const box of Array.from(highlights).flatMap((el) => [...el.getClientRects()])) {
       const x = box.left - origin.left + box.width / 2;
       const y = box.top - origin.top + box.height / 2;
       marks.push((pen, t) => {
@@ -148,11 +150,20 @@ export function watercolor(host, intro = false) {
   }
   return (time) => {
     if (time <= 0 || time >= 1) {
-      canvas.hidden = true;
+      if (canvas) {
+        canvas.remove();
+        canvas = ctx = marks = null;
+      }
       return;
     }
-    canvas.hidden = false;
-    if (width !== canvas.clientWidth || height !== canvas.clientHeight) measure();
+    if (!canvas) {
+      canvas = document.createElement("canvas");
+      canvas.className = "watercolor";
+      canvas.setAttribute("aria-hidden", "true");
+      host.append(canvas);
+      ctx = canvas.getContext("2d");
+    }
+    if (!marks || width !== canvas.clientWidth || height !== canvas.clientHeight) measure();
     ctx.clearRect(0, 0, width, height);
     for (const draw of marks) draw(ctx, time);
   };

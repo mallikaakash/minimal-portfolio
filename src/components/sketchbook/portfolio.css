@@ -1854,8 +1854,8 @@
 }
 
 .portfolio {
-  #about article,
-  #experience .job {
+  :is(article, .job, .papers li, .entry, .projectRow, .bulletins a,
+      .chapter, .noticeTitle, #bookshelf .row, .activityHeader) {
     position: relative;
     isolation: isolate;
   }
@@ -1871,7 +1871,7 @@
       linear-gradient(to bottom, transparent, black 15px, black calc(100% - 15px), transparent);
     mask-composite: intersect;
   }
-  .watercolor[hidden] {
-    display: none;
+  .projectRow.spotlight {
+    z-index: 10;
   }
 }

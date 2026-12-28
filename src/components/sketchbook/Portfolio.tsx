@@ -56,7 +56,6 @@ function Introduction() {
         </div>
       </figure>
       <article>
-        <canvas className="watercolor" aria-hidden="true" hidden />
         <div className="paint">
           <span className="hi">Hey, I&apos;m</span>
           <h1>
@@ -231,9 +230,6 @@ function Experience({ freelance = false }: { freelance?: boolean }) {
       <div className="track">
         {jobs.map((job) => (
           <div className="job" key={job.name + job.role}>
-            {!freelance && (
-              <canvas className="watercolor" aria-hidden="true" hidden />
-            )}
             <CompanyStamp logo={job.logo} />
             <div className="jobTitle">
               <h3>{job.name}</h3>

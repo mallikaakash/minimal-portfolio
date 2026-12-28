@@ -99,7 +99,7 @@ export function mount(root, original, signal) {
         .map((el) => bind(i, el, decorate(el)));
     });
   }
-  const washIntro = reduce ? null : watercolor($("#about article"), true);
+  const washIntro = reduce ? null : watercolor($("#about article"), ".role, p");
   function hero(t) {
     washIntro?.(t / 6.36);
     for (const f of scenes[0]) f(t);
@@ -151,7 +151,25 @@ export function mount(root, original, signal) {
         active.add(i);
     }
   }
+  // The contribution graph can already be visible on a tall first screen.
+  let graphStart, graphBrush;
+  if (!reduce) {
+    const graph = $(".activityHeader");
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      graphStart = performance.now();
+      graphBrush = watercolor(graph, "a, :scope > span");
+    });
+    observer.observe(graph);
+    signal.addEventListener("abort", () => observer.disconnect(), { once: true });
+  }
   function scrollPaint(now) {
+    if (graphBrush) {
+      const t = (now - graphStart) / 2400;
+      graphBrush(t);
+      if (t >= 1) graphBrush = null;
+    }
     for (const i of active) sectionFrame(i, now);
   }
   function loop(now) {

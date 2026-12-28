@@ -2,7 +2,15 @@ import { watercolor } from "./watercolor";
 import { clamp, ease } from "./lettering";
 
 const between = (a, b) => a + Math.random() * (b - a);
-const rowSelector = ".job,.projectRow,.bulletins a,.papers li,.entry";
+const brushTargets = new Map([
+  [".job", "h3, .workCopy p"],
+  [".projectRow", "h3, .workCopy p"],
+  [".bulletins a", "time, span"],
+  [".papers li", "strong, .pub, p"],
+  [".entry", ".name, .desc"],
+]);
+const rowTypes = [...brushTargets.keys()];
+const rowSelector = rowTypes.join(",");
 
 // Sample each gesture once. A redraw or phone rotation must not reshuffle it.
 function gesture(delay, duration) {
@@ -18,6 +26,9 @@ function gesture(delay, duration) {
 export function scrollInk(section) {
   const experience = section.id === "experience";
   const heading = section.querySelector("h2");
+  const titleBrush = watercolor(heading.parentElement, "h2, .random");
+  const guide = section.querySelector(".shelfGuide");
+  const guideBrush = guide && watercolor(guide, ".intro");
   const headingClock = gesture(0, between(0.74, 1.12));
   const strokes = new WeakMap();
   let headerStart = null,
@@ -27,9 +38,10 @@ export function scrollInk(section) {
   for (const el of section.querySelectorAll(rowSelector)) {
     const name = between(0.04, 0.14);
     const copy = name + between(0.32, 0.56);
+    const type = rowTypes.find((key) => el.matches(key));
     rows.set(el, {
       el,
-      brush: experience ? watercolor(el) : null,
+      brush: watercolor(el, brushTargets.get(type)),
       start: null,
       offset,
       name,
@@ -112,6 +124,8 @@ export function scrollInk(section) {
   function tick(now, finish = false) {
     const seconds =
       bodyStart === null ? 0 : Math.max(0, (now - bodyStart) / 1000);
+    titleBrush(finish ? 1 : headerStart === null ? 0 : (now - headerStart) / 1600);
+    guideBrush?.(finish ? 1 : seconds / 3.5);
     const progress = finish ? 1 : clamp(seconds / 2.65);
     section.style.setProperty(
       "--wash",
@@ -131,8 +145,8 @@ export function scrollInk(section) {
       if (row.start === null) pending = true;
       const time = row.start === null ? 0 : (now - row.start) / 1000;
       if (row.start !== null && time < 3.55) active = true;
-      if (row.brush) {
-        row.brush(finish ? 1 : time / 3.5);
+      row.brush(finish ? 1 : time / 3.5);
+      if (experience) {
         const trail = finish ? 1 : ease(clamp((time - 0.16) / 0.58));
         row.el.style.setProperty("--trail", trail);
       }
