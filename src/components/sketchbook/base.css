@@ -30,7 +30,7 @@ body {
   }
   body :is(.portfolio, .notebook) header {
     height: 72px;
-    gap: clamp(14px, 6vw, 36px);
+    gap: clamp(10px, 6vw - 9px, 36px);
   }
   body :is(.portfolio, .notebook) header nav {
     flex: 1;

@@ -246,7 +246,7 @@ export function mount(root, original, signal) {
   const navLinks = [...root.querySelectorAll('header nav a[href^="#"]')];
   function updateNav() {
     const id =
-      ["writings", "work"].find(
+      ["bookshelf", "writings", "work"].find(
         (id) =>
           document.getElementById(id).getBoundingClientRect().top <
           Math.max(innerHeight * 0.35, $("header").offsetHeight + 40),
