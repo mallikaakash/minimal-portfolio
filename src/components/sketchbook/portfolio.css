@@ -875,7 +875,7 @@
 .portfolio {
   .papers {
     gap: 18px 6%;
-    padding: 22px 0;
+    padding: 22px 0 44px;
   }
   .papers > div {
     display: grid;
@@ -900,22 +900,6 @@
   }
   .papers mark {
     text-wrap: nowrap;
-  }
-  .rankStrip {
-    list-style: none;
-    padding: 16px 0 40px;
-    margin: 0;
-    border-top: 1px dashed #62758a50;
-  }
-  .rankStrip li {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 6px 18px;
-  }
-  .rankStrip p + p {
-    margin: 0;
   }
   .jobTitle {
     align-content: start;
@@ -946,10 +930,7 @@
   @media (max-width: 820px) {
     .papers {
       gap: 26px;
-      padding: 18px 0;
-    }
-    .rankStrip li {
-      display: grid;
+      padding: 18px 0 36px;
     }
   }
   @media (max-width: 680px) {
@@ -1824,7 +1805,7 @@
 }
 
 .portfolio {
-  :is(article, .job, .papers li, .rankStrip li, .entry, .projectRow, .bulletins a,
+  :is(article, .job, .papers li, .entry, .projectRow, .bulletins a,
       .chapter, .noticeTitle, #bookshelf .row, .activityHeader) {
     position: relative;
     isolation: isolate;

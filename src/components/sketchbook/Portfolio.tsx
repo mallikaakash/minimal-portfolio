@@ -392,13 +392,6 @@ function Research() {
           </div>
         </div>
       </div>
-      <ul className="workCopy rankStrip">
-        <li>
-          <strong>All India ranks</strong>
-          <p>KVPY SX (2021) · <mark>1,373</mark> out of 600,000</p>
-          <p>ICSE Class X (2019) · <mark>5</mark> with 98.88%</p>
-        </li>
-      </ul>
     </div>
   );
 }
