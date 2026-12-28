@@ -1820,23 +1820,11 @@
     background: white center/contain no-repeat;
     border-radius: 3px;
   }
-  .scholarCard {
-    display: none;
-  }
   .profilePeek[data-network="Google Scholar"] {
     --edge: #d9cbfa;
     .profilePhoto {
-      display: none;
-    }
-    .scholarCard {
-      display: grid;
-      place-items: center;
-      padding: 10px 0;
-      background: #f5f1ff;
-      font: 16px/1.35 Hand;
-    }
-    b {
-      font: 21px Title;
+      background-image: url("/sketchbook/profile-scholar.jpg");
+      aspect-ratio: 552/178;
     }
   }
   .profilePeek[data-network="GitHub"] .profilePhoto {
@@ -1879,5 +1867,58 @@
   }
   .projectRow.spotlight {
     z-index: 10;
+  }
+}
+
+/* Keep the hit areas stationary and the fixed project preview in viewport
+   coordinates. Only the paper, ink and stamps move. */
+@media (hover: hover) and (pointer: fine) {
+  .portfolio {
+    :is(.job, .projectRow) {
+      transition: opacity 180ms ease;
+      --lean: -1.6deg;
+    }
+    :is(.job, .projectRow):nth-child(even) {
+      --lean: 1.4deg;
+    }
+    .track:has(.job:hover) > .job:not(:hover),
+    .projectList:has(.spotlight) > .projectRow:not(.spotlight) {
+      opacity: 0.61;
+    }
+    :is(.job, .projectRow)::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      z-index: -2;
+      inset: 3px -10px;
+      border-radius: 9px 5px 12px 6px;
+      background: #fffdf7;
+      box-shadow: 1px 5px 18px #624d2926;
+      opacity: 0;
+      transition: opacity 180ms ease;
+    }
+    .job::after {
+      inset-block: -10px 15px;
+    }
+    .job:last-child::after {
+      bottom: -10px;
+    }
+    .job:hover::after,
+    .projectRow.spotlight::after {
+      opacity: 1;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      :is(.jobTitle, .projectTitle) h3 {
+        transform-origin: left center;
+        transition: transform 210ms ease-out;
+      }
+      .job:hover .jobTitle h3,
+      .projectRow.spotlight h3 {
+        transform: translateY(-2px) rotate(var(--lean));
+      }
+      .job:hover > .stamp {
+        transform: rotate(0deg) scale(1.09);
+      }
+    }
   }
 }

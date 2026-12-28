@@ -511,11 +511,6 @@ export function Portfolio() {
       </dialog>
       <aside className="profilePeek" aria-hidden="true" hidden>
         <div className="profilePhoto" />
-        <div className="scholarCard">
-          <b>{profile.name}</b>
-          <span>NITK Surathkal</span>
-          <span>Machine Learning</span>
-        </div>
         <strong />
       </aside>
       <aside className="resumePeek" aria-hidden="true" hidden>
