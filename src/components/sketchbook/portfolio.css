@@ -1148,41 +1148,6 @@
       position: relative;
       isolation: isolate;
     }
-    :is(.jobTitle h3, .projectTitle h3, .papers strong, .entry .name)::after {
-      content: "";
-      position: absolute;
-      inset: 43% 0 3% -3px;
-      z-index: -1;
-      pointer-events: none;
-      opacity: var(--glint, 0);
-      background: repeating-linear-gradient(
-        -4deg,
-        #ffd470 0 2px,
-        #ffda8688 3px 4px
-      );
-      clip-path: polygon(
-        0 25%,
-        84% 0,
-        78% 16%,
-        99% 12%,
-        95% 52%,
-        100% 67%,
-        18% 89%,
-        2% 100%,
-        7% 71%,
-        0 80%
-      );
-      transform: scaleX(var(--sweep, 0));
-      transform-origin: left;
-    }
-    #freelance .jobTitle h3:after,
-    .entry:nth-child(even) .name:after {
-      background: repeating-linear-gradient(
-        3deg,
-        #a7d9ea 0 3px,
-        #b9dbe577 4px 5px
-      );
-    }
   }
 }
 .portfolio {

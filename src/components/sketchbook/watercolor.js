@@ -26,8 +26,7 @@ function linesOf(el, origin) {
 
 // Sample the bristles once, including dry gaps and split tips. Each pass
 // has its own pressure curve and direction, even on the return stroke.
-function pass(x, end, y, depth, colour, start, duration) {
-  const tilt = random(-3, 3);
+function pass(x, end, y, depth, colour, start, duration, tilt = random(-3, 3)) {
   const curl = random(-3, 3);
   const hairs = Array.from({ length: Math.ceil(depth * 2.4) }, () => {
     const offset = random(-1, 1);
@@ -67,48 +66,115 @@ function pass(x, end, y, depth, colour, start, duration) {
   };
 }
 
-function lineStrokes({ x, right, y }, start, accent) {
-  const length = right - x;
-  const span = random(0.16, 0.235);
-  const reverse = Math.random() < 0.29;
-  const a = x - 7, b = right + 7;
-  const colour = accent ? "#eba125" : "#418bd8";
-  const across = pass(reverse ? b : a, reverse ? a : b, y, 19, colour, start, span);
-  const back = pass(reverse ? a : b, x + length * random(0.23, 0.72),
-    y + 5, 10, accent ? "#f7c451" : "#37aaa9", start + span * 0.68, 0.12);
-  const graphite = Array.from({ length: Math.min(32, length / 6) }, () =>
-    [random(0, 1), random(4, 13), random(-5, 4)]);
-  return (ctx, t) => {
-    const age = t - start;
-    if (age < 0 || age > 0.54) return;
-    across(ctx, t);
-    back(ctx, t);
-    ctx.strokeStyle = "#394660";
-    ctx.globalAlpha = 0.36 * ramp((0.29 - age) * 6);
-    ctx.lineWidth = 0.7;
+// Deal each gesture once before repeating it. Titles and body lines draw
+// from separate sets so neighbouring rows have distinct silhouettes.
+function sequence(styles) {
+  let bag = [], last;
+  return () => {
+    if (!bag.length) bag = [...styles];
+    const options = bag.filter((style) => style !== last);
+    last = options[Math.floor(random(0, options.length))];
+    bag.splice(bag.indexOf(last), 1);
+    return last;
+  };
+}
+
+const nextTitle = sequence(["swing", "hatch", "loop", "cross", "flick"]);
+const nextLine = sequence(["swing", "rest", "hatch", "flick", "broken", "cross"]);
+const inks = ["#367fc8", "#239e9b", "#e3961c", "#d96946", "#6969ba"];
+
+// A continuous pencil line with a quicker lift at the end.
+function pencil(point, colour, start, duration, weight = 1.4) {
+  const steps = duration < 0.05 ? 4 : 80;
+  const points = Array.from({ length: steps + 1 }, (_, i) => point(i / steps));
+  return (ctx, time) => {
+    const age = time - start;
+    if (age <= 0 || age >= duration + 0.26) return;
+    const stop = steps * ramp(age / duration);
+    ctx.strokeStyle = colour;
+    ctx.lineCap = "round";
+    ctx.globalAlpha = 0.78 * ramp((duration + 0.26 - age) / 0.2);
+    ctx.lineWidth = weight;
     ctx.beginPath();
-    for (const [u, h, dy] of graphite) {
-      if (u > age * 7) continue;
-      const px = x + length * u;
-      ctx.moveTo(px, y + dy + 6);
-      ctx.lineTo(px + 8, y + dy + 6 - h);
-    }
-    ctx.stroke();
-    ctx.globalAlpha = 0.52 * ramp((0.5 - age) * 4);
-    ctx.strokeStyle = accent ? "#c97620" : "#215baa";
-    ctx.lineWidth = 1.1;
-    ctx.beginPath();
-    ctx.moveTo(a, y + 9);
-    ctx.quadraticCurveTo(x + length * 0.34 * ramp(age / span), y + 11,
-      a + (b - a) * ramp(age / span), y + 8);
+    for (let i = 0; i <= stop; i++) ctx.lineTo(...points[i]);
     ctx.stroke();
   };
+}
+
+function gesture(marks, { x, right, y }, start, style, colour) {
+  const span = random(0.12, 0.24);
+  const width = right - x;
+  const a = x - 5, b = right + 5;
+  const reverse = Math.random() < 0.34;
+  const from = reverse ? b : a, to = reverse ? a : b;
+  const ink = colour === "#e3961c" ? "#b36519" : "#27548c";
+
+  switch (style) {
+    case "rest":
+      return;
+    case "swing":
+      marks.push(pass(from, to, y + 1, random(19, 28), colour, start, span));
+      marks.push(pass(to, from + (to - from) * random(0.25, 0.7),
+        y + 6, 9, colour, start + span * 0.83, 0.12));
+      break;
+    case "cross": {
+      const mid = x + width * random(0.36, 0.65);
+      marks.push(pass(a, mid + 14, y + 4, 17, colour, start, span, -10));
+      marks.push(pass(b, mid - 18, y + 4, 14, "#4197bf", start + 0.06, span, -9));
+      break;
+    }
+    case "broken": {
+      const step = width / 3;
+      for (let i = 0; i < 3; i++) {
+        const left = x + step * i;
+        marks.push(pass(left - 6, left + step + 4, y + random(-4, 5),
+          random(10, 22), colour, start + i * 0.06, 0.115));
+      }
+      break;
+    }
+    case "hatch": {
+      // Short slanted strokes, concentrated on just part of the line.
+      const size = Math.min(width * 0.78, 164);
+      const left = x + random(0, width - size);
+      const slope = random(6, 13) * (reverse ? -1 : 1);
+      marks.push(pass(left, left + size, y + 2, 12, colour, start, span));
+      for (let i = 0; i < size; i += random(3, 6)) {
+        const px = left + i;
+        const h = random(8, 19) * Math.sin(Math.PI * i / size);
+        marks.push(pencil((u) => [px + slope * u, y + 6 - h * u],
+          ink, start + (i / size) * span, 0.04, random(0.5, 1.1)));
+      }
+      break;
+    }
+    case "loop":
+      marks.push(pencil((u) => {
+        const angle = -1.3 + 7.15 * u;
+        return [x + width / 2 + (width / 2 + 6) * Math.cos(angle),
+          y + 13 * Math.sin(angle) - 3 * Math.cos(angle) + 3 * u];
+      }, ink, start, span + 0.06));
+      break;
+    case "flick": {
+      const bow = random(-5, 4);
+      marks.push(pencil((u) => [a + (b - a) * u,
+        y + 10 + bow * Math.sin(Math.PI * u) - 2 * u], ink, start, span));
+      marks.push(pass(b, x + width * 0.4, y + 10, 7, colour, start + span, 0.11));
+      // Three quick pressure marks at the lift of the pen.
+      for (let i = 0; i < 3; i++) {
+        const angle = -1.24 + i * 0.58;
+        marks.push(pencil((u) => [b + (2 + 7 * u) * Math.cos(angle),
+          y - 3 + (2 + 7 * u) * Math.sin(angle)], ink, start + span + i * 0.032, 0.045));
+      }
+      break;
+    }
+  }
 }
 
 // Only keep a backing store while the strokes are visible. Long lists can
 // contain dozens of rows, each with a device-resolution canvas.
 export function watercolor(host, selector) {
   const intro = host.matches("article");
+  // Preserve the same gestures across a resize.
+  const choices = {};
   let canvas, ctx, width, height, marks;
   function measure() {
     const origin = canvas.getBoundingClientRect();
@@ -122,30 +188,28 @@ export function watercolor(host, selector) {
     host.querySelectorAll(selector).forEach((el, i) => {
       const lines = linesOf(el, origin);
       lines.forEach((line, j) => {
-        const delay = intro ? random(0, 0.09) : i * 0.095;
-        const start = delay + (j / lines.length) * (intro ? 0.49 : 0.32);
-        marks.push(lineStrokes(line, start, i === 0 || (i + j) % 4 === 0));
+        const key = i + "/" + j;
+        const title = i === 0 && j === 0;
+        const choice = choices[key] ??= {
+          style: title ? nextTitle() : nextLine(),
+          colour: inks[Math.floor(random(0, inks.length))],
+          delay: random(0, title ? 0.055 : 0.09),
+        };
+        const delay = intro ? 0 : i * 0.083;
+        const start = delay + choice.delay + (j / lines.length) * (intro ? 0.43 : 0.28);
+        gesture(marks, line, start, choice.style, choice.colour);
       });
     });
     const highlights = host.querySelectorAll("mark, article em");
     // A phrase can wrap across two lines on phones.
     for (const box of Array.from(highlights).flatMap((el) => [...el.getClientRects()])) {
-      const x = box.left - origin.left + box.width / 2;
-      const y = box.top - origin.top + box.height / 2;
-      marks.push((pen, t) => {
-        const q = ramp((t - 0.48) / 0.23);
-        if (!q) return;
-        pen.globalAlpha = 0.75 * ramp((1 - t) / 0.21);
-        pen.lineWidth = 1.25;
-        pen.strokeStyle = "#255ca3";
-        pen.beginPath();
-        for (let i = 0; i <= 80 * q; i++) {
-          const angle = i * 0.094 - 1.8;
-          pen.lineTo(x + (box.width / 2 + 6) * Math.cos(angle),
-            y + (box.height / 2 + 2) * Math.sin(angle) - 2 * Math.cos(angle) + i / 45);
-        }
-        pen.stroke();
-      });
+      const line = {
+        x: box.left - origin.left,
+        right: box.right - origin.left,
+        y: box.top - origin.top + box.height / 2,
+      };
+      const style = box.width > 135 ? "flick" : "loop";
+      gesture(marks, line, random(0.42, 0.49), style, "#e3961c");
     }
   }
   return (time) => {
@@ -165,6 +229,7 @@ export function watercolor(host, selector) {
     }
     if (!marks || width !== canvas.clientWidth || height !== canvas.clientHeight) measure();
     ctx.clearRect(0, 0, width, height);
+    canvas.style.opacity = String(ramp((1 - time) / 0.08));
     for (const draw of marks) draw(ctx, time);
   };
 }

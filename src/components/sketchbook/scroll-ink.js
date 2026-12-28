@@ -156,8 +156,6 @@ export function scrollInk(section) {
         "--writing-progress",
         finish ? 1 : clamp(time / 0.96),
       );
-      row.el.style.setProperty("--sweep", sweep);
-      row.el.style.setProperty("--glint", Math.sin(sweep * Math.PI) * 0.72);
       row.el.style.setProperty(
         "--tilt",
         row.direction *
