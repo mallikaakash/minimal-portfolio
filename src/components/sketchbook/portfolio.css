@@ -1318,8 +1318,21 @@
     &:after {
       content: "";
       position: absolute;
-      inset: -5px;
+      inset: -4px;
+      border: 1.6px dotted #415777;
+      border-radius: 24% 19% 26% 20% / 20% 26% 19% 24%;
+      transform: rotate(var(--lean));
+      opacity: var(--accentReveal, 1);
+      transition: transform 200ms ease-out, border-color 200ms;
     }
+  }
+  .socialStamp:is(:hover, :focus-visible)::after {
+    border-color: var(--blue);
+    transform: rotate(calc(var(--lean) + 4deg)) scale(1.1);
+  }
+  .links:has(.socialStamp:is(:hover, :focus-visible))
+    .socialStamp:not(:hover, :focus-visible)::after {
+    transform: rotate(var(--lean)) scale(0.94);
   }
   .socialStamp:nth-child(2) {
     --paperTint: #afdafa;
@@ -1336,6 +1349,11 @@
   @media (max-width: 370px), (min-width: 681px) and (max-width: 760px) {
     .links {
       gap: 10px;
+    }
+    .links .socialStamp {
+      width: 38px;
+      height: 38px;
+      &:after { inset: -3px; }
     }
     .links .resume {
       padding-left: 10px;
@@ -1858,4 +1876,47 @@
   .portfolio #about figure {
     margin-bottom: 68px;
   }
+}
+
+.portfolio .coffeeSticker:not([hidden]) {
+  position: absolute;
+  border-radius: 45%;
+  display: block;
+  left: 70%;
+  top: 63%;
+  width: 14%;
+  height: 25.44%;
+  touch-action: none;
+  cursor: grab;
+  z-index: 2;
+}
+.coffeeSticker img {
+  position: absolute;
+  inset: 0 -16.42%;
+  pointer-events: none;
+  width: 132.84%;
+  height: 100%;
+  transform-origin: 50% 82%;
+  filter: drop-shadow(2px 0 white) drop-shadow(-2px 0 white)
+    drop-shadow(0 2px white) drop-shadow(0 -2px white)
+    drop-shadow(1px 3px 2px #37211645);
+}
+.portfolio .coffeeSticker.lifted { cursor: grabbing; }
+@media (prefers-reduced-motion: no-preference) {
+  .coffeeSticker img {
+    transition: transform 180ms ease-out, translate 360ms cubic-bezier(.2,1.55,.45,1);
+  }
+  .coffeeSticker.lifted img {
+    transition: transform 140ms ease-out;
+    transform: translateY(-4px) rotate(-6deg) scale(1.1);
+  }
+  @media (hover: hover) {
+    .coffeeSticker:hover img {
+      transform: translateY(-4px) rotate(-6deg) scale(1.1);
+    }
+  }
+}
+.portfolio .coffeeSticker:focus-visible {
+  outline: 1.5px dashed #245eb0;
+  outline-offset: 3px;
 }

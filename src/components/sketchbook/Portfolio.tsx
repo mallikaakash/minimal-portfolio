@@ -42,6 +42,15 @@ function Introduction() {
           height="1199"
           aria-label="Chibi Aakash writing in a notebook beside an iced Americano"
         ></canvas>
+        <button
+          type="button"
+          className="coffeeSticker"
+          aria-label="Give the iced Americano a shake"
+          hidden
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/sketchbook/americano.webp" alt="" draggable={false} />
+        </button>
         <div className="note paint">
           that&apos;s me!
           <svg

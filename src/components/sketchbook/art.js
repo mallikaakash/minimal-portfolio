@@ -18,6 +18,22 @@ export function createArt(canvas, original, shelfArt, wash, shelfPaths) {
   }
   function setup() {
     b.drawImage(original, 0, 0);
+    if (canvas.closest("[data-coffee]")) {
+      // The paint pass uses the complete portrait. On the idle layer, extend
+      // the paper, sleeve and wood grain behind the movable glass.
+      b.fillStyle = "white";
+      b.fill(new Path2D("M920 787L979 791L1030 781L1059 748L1082 757L1062 796L1090 813L1090 873L1076 972H930Z"));
+      patch(b, "M908 780Q988 792 965 857Q986 892 964 967L951 978H901L889 869Z", 67, 0);
+      b.strokeStyle = "#402e31";
+      b.lineWidth = 2;
+      b.stroke(new Path2D("M910 780Q988 792 965 857Q986 892 964 967L951 978"));
+      b.fillStyle = "#b4ac54";
+      const leaf = new Path2D("M1098 748Q1047 750 1063 820Q1086 805 1108 802");
+      b.fill(leaf);
+      b.stroke(leaf);
+      b.stroke(new Path2D("M1064 819L1092 774"));
+      patch(b, "M928 972H1083V1059H928Z", 0, -88);
+    }
     patch(b, "M451 769L486 760L538 866L484 875Z", 65, 0);
     patch(b, "M498 864L562 870L583 948L492 959Z", -190, 60);
     patch(b, "M411 929L565 921L585 999L425 994Z", 0, -64);

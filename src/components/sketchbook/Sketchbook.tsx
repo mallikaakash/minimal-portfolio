@@ -15,17 +15,22 @@ export function Sketchbook({
     async function start() {
       const original = new Image();
       if (mode === "portfolio") original.src = "/sketchbook/desk.png";
+      const drink = el.querySelector<HTMLImageElement>(".coffeeSticker img");
       const runtime =
         mode === "portfolio"
           ? import("./portfolio-motion")
           : import("./notebook-motion");
       const [module] = await Promise.all([
         runtime,
+        drink?.decode().catch(() => {}),
         el.querySelector<HTMLImageElement>(".shelf .tree")?.decode(),
         document.fonts.load("1em Hand"),
         mode === "portfolio" ? original.decode() : undefined,
       ]);
-      if (!signal.aborted) module.mount(el, original, signal);
+      if (!signal.aborted) {
+        if (drink?.naturalWidth) el.dataset.coffee = "";
+        module.mount(el, original, signal);
+      }
     }
     // Mount draws the initial frame synchronously. Reveal it in the same paint,
     // or keep the static content accessible if an asset failed to load.

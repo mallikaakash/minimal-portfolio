@@ -9,6 +9,34 @@ import { books } from "@/content/sample-books";
 export function mount(root, original, signal) {
   const $ = (s) => root.querySelector(s);
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const coffee = $(".coffeeSticker");
+  if (root.hasAttribute("data-coffee")) {
+    const glass = coffee.querySelector("img");
+    let drag;
+    coffee.addEventListener("pointerdown", (e) => {
+      if (!e.isPrimary || e.button !== 0) return;
+      coffee.setPointerCapture(e.pointerId);
+      drag = e;
+      coffee.classList.add("lifted");
+    }, { signal });
+    coffee.addEventListener("pointermove", (e) => {
+      if (e.pointerId !== drag?.pointerId) return;
+      const dx = e.clientX - drag.clientX, dy = e.clientY - drag.clientY;
+      const scale = Math.min(1, 52 / Math.max(1, Math.hypot(dx, dy)));
+      glass.style.translate = dx * scale + "px " + dy * scale + "px";
+    }, { signal });
+    coffee.addEventListener("lostpointercapture", () => {
+      drag = null;
+      coffee.classList.remove("lifted");
+      glass.style.translate = "";
+    }, { signal });
+    coffee.addEventListener("click", () => {
+      if (!reduce) glass.animate([
+        { rotate: "0deg" }, { rotate: "-10deg" }, { rotate: "7deg" },
+        { rotate: "-3deg" }, { rotate: "0deg" },
+      ], { duration: 390, easing: "ease-out" });
+    }, { signal });
+  }
   const shelf = $(".shelf"),
     shelfArt = $(".tree"),
     wash = $(".wash");
@@ -103,7 +131,10 @@ export function mount(root, original, signal) {
     for (const f of scenes[0]) f(t);
     for (const f of drawings[0]) f(t);
     if (t < 6.36) deskPaint(t);
-    else draw(t - 6.36);
+    else {
+      draw(t - 6.36);
+      if (root.hasAttribute("data-coffee")) coffee.hidden = false;
+    }
     $("main").style.setProperty("--accentReveal", clamp((t - 4) / 2.1));
   }
   function sectionFrame(i, now, finish = false) {
