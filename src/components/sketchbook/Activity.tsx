@@ -25,30 +25,44 @@ export function Activity() {
   const last = days[days.length - 1];
   useEffect(() => {
     const controller = new AbortController();
-    fetch("/api/contributions", { signal: controller.signal })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data) => {
+    async function refresh() {
+      if (document.hidden) return;
+      try {
+        const response = await fetch("/api/contributions", {
+          signal: controller.signal,
+          cache: "no-store",
+        });
+        if (!response.ok) return;
+        const data = await response.json();
         if (data?.days?.length >= 365 && !controller.signal.aborted) {
-          setSelected(null);
-          setCalendar(data);
+          setCalendar((current) =>
+            data.days.at(-1).date >= current.days.at(-1)!.date ? data : current,
+          );
         }
-      })
-      .catch(() => {
-        /* Keep the dated snapshot. */
-      });
-    return () => controller.abort();
+      } catch {
+        // Keep the latest successful calendar, initially the bundled snapshot.
+      }
+    }
+    void refresh();
+    const timer = window.setInterval(refresh, 300_000);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", refresh);
+      controller.abort();
+    };
   }, []);
   useEffect(() => {
     const el = viewport.current!;
     el.scrollLeft = el.scrollWidth;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        if (entry.intersectionRatio >= 0.4) {
           el.dataset.visible = "";
           observer.disconnect();
         }
       },
-      { threshold: 0.2 },
+      { threshold: 0.4 },
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -119,7 +133,7 @@ export function Activity() {
                   {
                     gridColumn: col + 1,
                     gridRow: ((offset + i) % 7) + 2,
-                    "--lag": col * 17 + ((i * 47) % 230) + "ms",
+                    "--lag": (columns - 1 - col) * 35 + ((i * 47) % 280) + "ms",
                     "--tilt": ((i * 13) % 11) - 5 + "deg",
                   } as CSSProperties
                 }
@@ -130,7 +144,7 @@ export function Activity() {
       </div>
       <div className="activityFoot">
         <span>
-          {selected === null
+          {selected === null || !days[selected]
             ? "Year ending " +
               Number(last.date.slice(-2)) +
               " " +

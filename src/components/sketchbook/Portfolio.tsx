@@ -291,6 +291,47 @@ function Research() {
       <div className="papers">
         <div>
           <svg className="folio" viewBox="0 0 86 90" aria-hidden="true">
+            <path
+              fill="#ef9e89"
+              d="M18 49L8 84L24 75L33 85L42 54L53 86L61 74L79 79L63 44Z"
+            />
+            <circle fill="#ffdd7c" cx="41" cy="33" r="29" />
+            <circle cx="41" cy="33" r="24" />
+            <path
+              fill="#fff4bd"
+              d="M40 15L46 27L60 29L50 38L52 51L41 44L29 51L31 37L21 28L35 27Z"
+            />
+          </svg>
+          <div className="workCopy">
+            <h3>Awards</h3>
+            <ul>
+              <li>
+                <strong>SUI Overflow 2025</strong>
+                <p>
+                  WalGraph was the <mark>global runner-up</mark> in the
+                  Programmable Storage track.
+                </p>
+              </li>
+              <li>
+                <strong>KukuFM National Project K 2025</strong>
+                <p>
+                  KathaAI placed <mark>second</mark> among 100+ teams. Our
+                  story engine kept characters consistent across a 107-page
+                  horror novel.
+                </p>
+              </li>
+              <li>
+                <strong>Great Bangalore Hackathon 2025</strong>
+                <p>
+                  Our ride-matching project placed in the <mark>top five</mark>
+                  {" "}of our track at a hackathon with over 100 teams.
+                </p>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div className="grants">
+          <svg className="folio" viewBox="0 0 86 90" aria-hidden="true">
             <path fill="#c8ddf3" d="M5 15L55 8L67 74L14 85Z" />
             <path fill="#fffdf6" d="M18 3L60 5L78 22L73 83L15 77Z" />
             <path fill="#ffdb84" d="M60 5L58 23L78 22Z" />
@@ -312,9 +353,17 @@ function Research() {
                 </a>
               </li>
               <li>
-                <strong>IEEE IGARSS 2025</strong>
+                <strong>IEEE IGARSS 2025 · Brisbane</strong>
                 <p>
-                  My paper was accepted, and I received a{" "}
+                  I co-authored{" "}
+                  <a
+                    href="https://doi.org/10.1109/IGARSS55030.2025.11242814"
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    MOBOCEAN
+                  </a>{" "}
+                  on ocean acidification and received a{" "}
                   <mark>fully funded travel grant</mark> and a registration fee
                   waiver.
                 </p>
@@ -329,62 +378,14 @@ function Research() {
             </ul>
           </div>
         </div>
-        <div>
-          <svg className="folio" viewBox="0 0 86 90" aria-hidden="true">
-            <path
-              fill="#ef9e89"
-              d="M18 49L8 84L24 75L33 85L42 54L53 86L61 74L79 79L63 44Z"
-            />
-            <circle fill="#ffdd7c" cx="41" cy="33" r="29" />
-            <circle cx="41" cy="33" r="24" />
-            <path
-              fill="#fff4bd"
-              d="M40 15L46 27L60 29L50 38L52 51L41 44L29 51L31 37L21 28L35 27Z"
-            />
-          </svg>
-          <div className="workCopy">
-            <h3>Awards &amp; ranks</h3>
-            <ul>
-              <li>
-                <strong>SUI Overflow 2025</strong>
-                <p>
-                  WalGraph was the <mark>global runner-up</mark> in the
-                  Programmable Storage track.
-                </p>
-              </li>
-              <li>
-                <strong>KukuFM National Project K 2025</strong>
-                <p>
-                  KathaAI placed <mark>second</mark> in a field of over 100
-                  teams.
-                </p>
-              </li>
-              <li>
-                <strong>Great Bangalore Hackathon 2025</strong>
-                <p>
-                  Our ride matching project finished in the{" "}
-                  <mark>top five</mark> of our track at a hackathon with over
-                  100 teams.
-                </p>
-              </li>
-              <li>
-                <strong>All India ranks</strong>
-                <p className="ranks">
-                  <span>
-                    KVPY SX (2021), 600,000 candidates <mark>1,373</mark>
-                  </span>
-                  <span>
-                    ICSE Class X (2019) <span>98.88%</span> <mark>5</mark>
-                  </span>
-                  <span>
-                    ASSET aptitude exam (2016) <mark>1</mark>
-                  </span>
-                </p>
-              </li>
-            </ul>
-          </div>
-        </div>
       </div>
+      <ul className="workCopy rankStrip">
+        <li>
+          <strong>All India ranks</strong>
+          <p>KVPY SX (2021) · <mark>1,373</mark> out of 600,000</p>
+          <p>ICSE Class X (2019) · <mark>5</mark> with 98.88%</p>
+        </li>
+      </ul>
     </div>
   );
 }

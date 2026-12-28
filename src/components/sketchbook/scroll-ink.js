@@ -6,7 +6,7 @@ const brushTargets = new Map([
   [".job", "h3, .workCopy p"],
   [".projectRow", "h3, .workCopy p"],
   [".bulletins a", "time, span"],
-  [".papers li", "strong, .pub, p"],
+  [".papers li, .rankStrip li", "strong, .pub, p"],
   [".entry", ".name, .desc"],
 ]);
 const rowTypes = [...brushTargets.keys()];

@@ -5,7 +5,7 @@ export async function GET() {
   try {
     const res = await fetch(
       "https://github.com/users/mallikaakash/contributions",
-      { next: { revalidate: 3600 }, signal: AbortSignal.timeout(6000) },
+      { next: { revalidate: 300 }, signal: AbortSignal.timeout(6000) },
     );
     if (res.ok) {
       const calendar = parseCalendar(await res.text());
@@ -15,8 +15,7 @@ export async function GET() {
       )
         return Response.json(calendar, {
           headers: {
-            "Cache-Control":
-              "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400",
+            "Cache-Control": "public, max-age=0, must-revalidate",
           },
         });
     }
@@ -24,6 +23,6 @@ export async function GET() {
     // The page also embeds this dated snapshot for offline use.
   }
   return Response.json(snapshot, {
-    headers: { "Cache-Control": "public, max-age=300" },
+    headers: { "Cache-Control": "no-store" },
   });
 }
