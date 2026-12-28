@@ -1445,6 +1445,18 @@
     --paperTint: #bde6c8;
     --lean: -3deg;
   }
+  .socialStamp[aria-label="Google Scholar"] {
+    --paperTint: #d9cbfa;
+    --lean: 4deg;
+  }
+  @media (max-width: 370px), (min-width: 681px) and (max-width: 760px) {
+    .links {
+      gap: 10px;
+    }
+    .links .resume {
+      padding-left: 10px;
+    }
+  }
   .socialStamp:before {
     content: "";
     position: absolute;
@@ -1807,6 +1819,25 @@
   .profilePhoto {
     background: white center/contain no-repeat;
     border-radius: 3px;
+  }
+  .scholarCard {
+    display: none;
+  }
+  .profilePeek[data-network="Google Scholar"] {
+    --edge: #d9cbfa;
+    .profilePhoto {
+      display: none;
+    }
+    .scholarCard {
+      display: grid;
+      place-items: center;
+      padding: 10px 0;
+      background: #f5f1ff;
+      font: 16px/1.35 Hand;
+    }
+    b {
+      font: 21px Title;
+    }
   }
   .profilePeek[data-network="GitHub"] .profilePhoto {
     background-image: url("/sketchbook/profile-github.png");

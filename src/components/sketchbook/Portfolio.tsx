@@ -1,3 +1,4 @@
+import { profile } from "@/content/data";
 import { Activity } from "./Activity";
 import Link from "next/link";
 import { WorkPreview } from "./WorkPreview";
@@ -114,6 +115,17 @@ function Introduction() {
             <svg viewBox="0 0 24 24">
               <path d="M3 3H8L21 21H16Z" />
               <path className="xStroke" d="M20 3L4 21" />
+            </svg>
+          </a>
+          <a
+            className="socialStamp"
+            data-handle={profile.name}
+            aria-label="Google Scholar"
+            href={profile.social.scholar}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M1 8L12 2.5L23 8L12 13.5Z" />
+              <path d="M5 10.5L5.5 16Q12 21 18.5 16L19 10M22 9V16L21 19H23L22 16" />
             </svg>
           </a>
           <a
@@ -499,6 +511,11 @@ export function Portfolio() {
       </dialog>
       <aside className="profilePeek" aria-hidden="true" hidden>
         <div className="profilePhoto" />
+        <div className="scholarCard">
+          <b>{profile.name}</b>
+          <span>NITK Surathkal</span>
+          <span>Machine Learning</span>
+        </div>
         <strong />
       </aside>
       <aside className="resumePeek" aria-hidden="true" hidden>
