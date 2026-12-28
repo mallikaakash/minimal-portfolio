@@ -47,10 +47,10 @@ export function mount(root, original, signal) {
   function compose() {
     root.classList.add("measure");
     const selectors = [
-      "header .logo,header nav a,.note,.hi,h1,.role,article p,.resume",
+      "header .logo,header nav a,.note,.hi,h1,.role,.resume",
       "#projects h2,#projects h3,.previewHint,.projectTitle small",
       "#bookshelf h2,#bookshelf .intro,.random",
-      "#experience :is(h2,h3,small,.period)",
+      "#experience :is(h2,h3)",
       "#latest h2,.bulletins time,.bulletins span",
       "#writings h2,.writingList .name,.writingLinks a",
       "#research h2,.papers h3",
@@ -63,7 +63,8 @@ export function mount(root, original, signal) {
       // Use the same handwritten type throughout the longer passages. Trace one
       // line at a time without redrawing thousands of paths on every frame.
       for (const el of roots[i].querySelectorAll(
-        ".workCopy p, .workCopy strong, .workCopy small, .projectRow a, .pub",
+        ".workCopy p, .workCopy strong, .workCopy small, .projectRow a, .pub" +
+          ", #about article p, #experience .jobTitle small, #experience .period",
       )) {
         const height = parseFloat(getComputedStyle(el).lineHeight);
         const count = Math.max(1, Math.round(el.offsetHeight / height));
@@ -290,6 +291,36 @@ export function mount(root, original, signal) {
     { signal },
   );
   prepare();
+  function bindReadingOptions() {
+    const buttons = root.querySelectorAll(".typeOptions button");
+    const sync = () => buttons.forEach((button) =>
+      button.setAttribute("aria-pressed", String(button.dataset.font === root.dataset.reading)),
+    );
+    sync();
+    for (const button of buttons) {
+      button.addEventListener("click", () => {
+        if (root.dataset.reading === button.dataset.font) return;
+        // Keep the nearest visible entry steady when the new font reflows text.
+        const anchor = Array.from(root.querySelectorAll(
+          "#experience, #experience .job, #freelance, #research, #projects, #writings, #latest, #bookshelf",
+        )).reverse().find((el) => el.getBoundingClientRect().top < 120);
+        const top = anchor?.getBoundingClientRect().top;
+        root.dataset.reading = button.dataset.font;
+        const url = new URL(location.href);
+        url.searchParams.set("type", root.dataset.reading);
+        history.replaceState(history.state, "", url);
+        sync();
+        compose();
+        if (anchor)
+          scrollBy({ top: anchor.getBoundingClientRect().top - top, behavior: "instant" });
+        const now = performance.now();
+        hero(finished ? 7 : (now - start) / 1000);
+        for (const i of scrollOrder) sectionFrame(i, now, complete.has(i));
+        visit();
+      }, { signal });
+    }
+  }
+  bindReadingOptions();
   previews(root, signal);
   resumePreview(root, signal);
   if (!reduce) deskPaint = studio(false);

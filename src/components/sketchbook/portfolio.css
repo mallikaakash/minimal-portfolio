@@ -1922,3 +1922,53 @@
     }
   }
 }
+
+/* Reading font switcher for the introduction and Experience. */
+@font-face {
+  font-family: Kalam;
+  src: url("/sketchbook/kalam.ttf");
+}
+.typeOptions { display: none; }
+.portfolio[data-reading] {
+  --reading: Hand;
+  &[data-reading="Kalam"] { --reading: Kalam; }
+  #about h1 { font-size: clamp(46px, 15vw, 60px); }
+  #about article p, #experience .workCopy p {
+    font: 19px/1.55 var(--reading), Hand;
+    text-wrap: pretty;
+  }
+  #about article p { margin: 16px 0; }
+  #experience h2 { font-size: clamp(28px, 8vw, 34px); }
+  #experience .workCopy { max-width: 37rem; }
+  #experience .workCopy p + p { margin-top: 10px; }
+  #experience .job { row-gap: 10px; }
+  #experience .jobTitle small { font: 19px/1.4 var(--reading); }
+  #experience .period { font: 16px/1.5 var(--reading); }
+  .typeOptions {
+    position: fixed;
+    z-index: 50;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    padding: 4px;
+    background: var(--paper);
+    border: 1.5px solid var(--ink);
+    border-radius: 9px 12px 8px 11px;
+    box-shadow: 2px 3px var(--ink);
+    white-space: nowrap;
+    font: 18px/1.2 Hand;
+  }
+  .typeOptions button {
+    min-height: 44px;
+    padding: 9px clamp(10px, 3vw, 18px);
+    border-radius: 6px;
+  }
+  .typeOptions button[aria-pressed="true"] {
+    background: #ffe397;
+    color: var(--ink);
+  }
+  @media (min-width: 1220px) {
+    .typeOptions { left: auto; right: 24px; bottom: 24px; transform: none; flex-direction: column; }
+  }
+}
