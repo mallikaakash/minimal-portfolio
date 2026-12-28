@@ -29,7 +29,7 @@ export function scrollInk(section) {
     const copy = name + between(0.32, 0.56);
     rows.set(el, {
       el,
-      bloom: experience ? watercolor(el) : null,
+      brush: experience ? watercolor(el) : null,
       start: null,
       offset,
       name,
@@ -131,11 +131,10 @@ export function scrollInk(section) {
       if (row.start === null) pending = true;
       const time = row.start === null ? 0 : (now - row.start) / 1000;
       if (row.start !== null && time < 3.55) active = true;
-      if (row.bloom) {
-        row.bloom(finish ? 1 : time / 3.5);
+      if (row.brush) {
+        row.brush(finish ? 1 : time / 3.5);
         const trail = finish ? 1 : ease(clamp((time - 0.16) / 0.58));
         row.el.style.setProperty("--trail", trail);
-        row.el.style.setProperty("--drop", Math.sin(trail * Math.PI));
       }
       const sweep = finish ? 1 : row.accent(time);
       row.el.style.setProperty("--wash", finish ? 1 : ease(row.wash(time)));
