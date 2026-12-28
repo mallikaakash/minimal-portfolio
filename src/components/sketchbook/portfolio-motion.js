@@ -32,14 +32,13 @@ export function mount(root, original, signal) {
     $("#projects"),
     $("#bookshelf"),
     $("#experience"),
-    $("#latest"),
     $("#writings"),
     $("#research"),
     $("#freelance"),
   ];
   const scenes = [],
     drawings = [];
-  const scrollOrder = [3, 7, 6, 1, 5, 4, 2];
+  const scrollOrder = [3, 6, 5, 1, 4, 2];
   const ink = roots.map((section, i) => (i ? scrollInk(section) : null));
   const active = new Set(),
     complete = new Set();
@@ -51,7 +50,6 @@ export function mount(root, original, signal) {
       "#projects h2,#projects h3,.previewHint,.projectTitle small",
       "#bookshelf h2,#bookshelf .intro,.random",
       "#experience :is(h2,h3)",
-      "#latest h2,.bulletins time,.bulletins span",
       "#writings h2,.writingList .name,.writingLinks a",
       "#research h2,.papers h3",
       "#freelance :is(h2,h3)",
@@ -90,7 +88,6 @@ export function mount(root, original, signal) {
       "#projects svg",
       "#bookshelf svg",
       "#experience svg",
-      "#latest svg",
       "#writings svg",
       "#research svg",
       "#freelance svg",
@@ -249,7 +246,7 @@ export function mount(root, original, signal) {
   const navLinks = [...root.querySelectorAll('header nav a[href^="#"]')];
   function updateNav() {
     const id =
-      ["latest", "writings", "work"].find(
+      ["writings", "work"].find(
         (id) =>
           document.getElementById(id).getBoundingClientRect().top <
           Math.max(innerHeight * 0.35, $("header").offsetHeight + 40),

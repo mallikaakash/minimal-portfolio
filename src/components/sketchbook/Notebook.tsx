@@ -18,9 +18,6 @@ export function NotebookHeader() {
         <Link className="write active" href="/#writings">
           Writings
         </Link>
-        <Link className="write" href="/#latest">
-          Latest
-        </Link>
         <a className="write box" href="mailto:aakashmallik7777@gmail.com">
           Say hi!
         </a>

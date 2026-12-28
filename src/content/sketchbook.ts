@@ -1,24 +1,3 @@
-export const updates = [
-  {
-    href: "https://github.com/mallikaakash/digest/releases/tag/v0.5.1",
-    date: "2026-12-21",
-    when: "21 Dec 2026",
-    message:
-      "I released Digest v0.5.1. You can now read articles offline with their figures.",
-  },
-  {
-    href: "#experience",
-    date: "2025-08",
-    when: "Aug 2025",
-    message: "I joined Wells Fargo as an SDE on the Debt Capital Markets team.",
-  },
-  {
-    href: "#research",
-    date: "2025",
-    when: "2025",
-    message: "IEEE IGARSS accepted my paper and awarded me a travel grant.",
-  },
-];
 export const roles = [
   {
     name: "Wells Fargo",

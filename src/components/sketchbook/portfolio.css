@@ -549,77 +549,13 @@
     }
   }
   #work,
-  #latest,
   #research {
     scroll-margin-top: 22px;
   }
-  .notice,
-  .noticeTitle,
-  .bulletins a,
   .papers > div {
     display: flex;
     align-items: center;
   }
-  .notice {
-    position: relative;
-    isolation: isolate;
-    gap: 4%;
-    margin: 0 0 54px;
-    padding: 21px 32px;
-    align-items: flex-start;
-    background: linear-gradient(
-      108deg,
-      rgba(255, 228, 143, calc(0.4 * var(--tint, 0))),
-      rgba(255, 243, 201, calc(0.52 * var(--tint, 0)))
-    );
-    border-radius: 6px 13px 7px 2px;
-    box-shadow: 1px 3px 0 #8b6a271a;
-  }
-  .notice:after {
-    content: "";
-    position: absolute;
-    top: -8px;
-    right: 6%;
-    width: 83px;
-    height: 21px;
-    background: #d9e2ebae;
-    transform: rotate(6deg);
-    z-index: -1;
-  }
-  .noticeTitle {
-    gap: 7px;
-    transform: rotate(-3deg);
-  }
-  .pinArt {
-    width: 39px;
-  }
-  .notice h2 {
-    font-size: 39px;
-  }
-  .bulletins {
-    flex: 1;
-  }
-  .bulletins a {
-    gap: 22px;
-    padding: 8px 0;
-    align-items: baseline;
-    line-height: 1.4;
-    font-size: 21px;
-  }
-  .bulletins a + a {
-    border-top: 1px dashed #987e4e42;
-  }
-  .bulletins time {
-    flex: none;
-    text-align: left;
-    width: 110px;
-    color: var(--blue);
-    font-size: 19px;
-  }
-  .bulletins span {
-    flex: 1;
-  }
-  .bulletins a:hover span,
   .pub:hover {
     background: #ffdf8180;
   }
@@ -649,13 +585,6 @@
     text-decoration-color: #9fb3cf;
   }
   @media (max-width: 950px) {
-    .notice {
-      display: block;
-      padding: 20px 25px;
-    }
-    .bulletins time {
-      max-width: none;
-    }
     .papers {
       gap: 4%;
     }
@@ -670,29 +599,6 @@
     }
   }
   @media (max-width: 630px) {
-    .notice {
-      padding: 16px;
-      margin: 8px 0 34px;
-    }
-    .bulletins a {
-      display: block;
-      padding: 10px 0;
-      font-size: 19px;
-    }
-    .bulletins time,
-    .bulletins span {
-      display: block;
-    }
-    .bulletins time {
-      margin-bottom: 3px;
-      font-size: 17px;
-    }
-    .notice h2 {
-      font-size: 33px;
-    }
-    .pinArt {
-      width: 32px;
-    }
     .papers > div {
       gap: 12px;
     }
@@ -979,7 +885,6 @@
 .portfolio {
   :is(
     #work,
-    #latest,
     #projects,
     #research,
     #experience,
@@ -1230,15 +1135,19 @@
   }
   .shelfGuide {
     position: absolute;
-    width: max(100%, 192px);
-    left: min(0px, 50% - 96px);
-    bottom: calc(100% - 7px);
+    width: min(320px, 100cqw);
+    left: calc(50% - min(160px, 50cqw));
+    bottom: calc(100% + 2px);
+    text-align: center;
     z-index: 4;
   }
   .shelfPointer {
     display: block;
-    width: clamp(32px, 12%, 40px);
-    margin-top: 5px;
+    width: 42px;
+    margin: 3px auto 0;
+    position: relative;
+    left: -4%;
+    stroke-width: 2.8;
   }
   .benchmark {
     text-align: left;
@@ -1283,7 +1192,7 @@
     display: grid;
     container-type: size;
     place-items: center;
-    padding-block: 108px 24px;
+    padding-block: 120px 20px;
   }
   .shelf {
     position: relative;
@@ -1300,7 +1209,7 @@
       font-size: 17px;
     }
     .library {
-      padding-block: 88px 16px;
+      padding-block: 98px 16px;
     }
   }
   @media (max-height: 540px) and (min-width: 540px) {
@@ -1315,8 +1224,9 @@
       bottom: auto;
     }
     .shelfPointer {
-      margin-left: auto;
-      transform: rotate(-70deg);
+      left: 0;
+      margin: 4px 0 0 auto;
+      transform: rotate(-90deg);
     }
   }
   .shelf:focus-visible {
@@ -1822,8 +1732,8 @@
 }
 
 .portfolio {
-  :is(article, .job, .papers li, .entry, .projectRow, .bulletins a,
-      .chapter, .noticeTitle, #bookshelf .row, .activityHeader) {
+  :is(article, .job, .papers li, .entry, .projectRow,
+      .chapter, #bookshelf .row, .activityHeader) {
     position: relative;
     isolation: isolate;
   }
@@ -1854,6 +1764,17 @@
     }
     :is(.job, .projectRow):nth-child(even) {
       --lean: 1.4deg;
+    }
+    /* Extend the hover target into the margins without widening the text. */
+    .projectRow::before {
+      content: "";
+      position: absolute;
+      inset: 0 calc(-1 * var(--project-gutter, 0px));
+      z-index: -1;
+      cursor: default;
+    }
+    .workPreview.beside {
+      pointer-events: auto;
     }
     .track:has(.job:hover) > .job:not(:hover),
     .projectList:has(.spotlight) > .projectRow:not(.spotlight) {

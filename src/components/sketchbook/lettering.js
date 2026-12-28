@@ -84,7 +84,7 @@ function decorate(svg) {
     delay: rand() * 0.55,
   }));
   const art =
-    svg.closest(".stamp,.grid,.random,.pin,.folio,.pinArt,.art") &&
+    svg.closest(".stamp,.grid,.random,.pin,.folio,.art") &&
     !svg.matches(".cross");
   const pencil = svg.querySelector("image");
   const paths = [];

@@ -5,7 +5,6 @@ const between = (a, b) => a + Math.random() * (b - a);
 const brushTargets = new Map([
   [".job", "h3, .workCopy p"],
   [".projectRow", "h3, .workCopy p"],
-  [".bulletins a", "time, span"],
   [".papers li", "strong, .pub, p"],
   [".entry", ".name, .desc"],
 ]);
@@ -57,8 +56,8 @@ export function scrollInk(section) {
   function schedule(el, row) {
     const { name = 0, copy = 0.34, role = 0.6 } = row ?? {};
     if (el === heading) return headingClock;
-    if (el.matches(".chapter svg,.pinArt")) return gesture(0, between(1, 1.6));
-    if (el.matches("h3,.name,.bulletins span"))
+    if (el.matches(".chapter svg")) return gesture(0, between(1, 1.6));
+    if (el.matches("h3,.name"))
       return gesture(name, between(0.86, 1.34));
     if (el.matches(".stamp,.folio"))
       return gesture(between(0.02, 0.38), between(1.35, 2.16));
@@ -78,7 +77,7 @@ export function scrollInk(section) {
 
   function bind(el, draw) {
     const row = rows.get(el.closest(rowSelector));
-    const header = el === heading || !!el.closest(".chapter,.noticeTitle");
+    const header = el === heading || !!el.closest(".chapter");
     if (!strokes.has(el)) strokes.set(el, schedule(el, row));
     const clock = strokes.get(el);
     let previous = -1;
@@ -132,10 +131,6 @@ export function scrollInk(section) {
       finish ? 1 : clamp((seconds - 1.1) / 1.5),
     );
     section.style.setProperty("--trail", finish ? 1 : clamp(seconds / 1.52));
-    section.style.setProperty(
-      "--tint",
-      finish ? 1 : clamp((seconds - 0.5) / 1.4),
-    );
     section.style.setProperty("--writing-progress", progress);
     let active =
       (headerStart !== null && now - headerStart < 1650) ||

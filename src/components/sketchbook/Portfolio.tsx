@@ -3,7 +3,7 @@ import { Activity } from "./Activity";
 import Link from "next/link";
 import { WorkPreview } from "./WorkPreview";
 import { WritingList } from "./Notebook";
-import { contracts, roles, projects, updates } from "@/content/sketchbook";
+import { contracts, roles, projects } from "@/content/sketchbook";
 function Header() {
   return (
     <header className="paint">
@@ -19,7 +19,6 @@ function Header() {
         </a>
         <a href="#work">Work</a>
         <a href="#writings">Writings</a>
-        <a href="#latest">Latest</a>
         <a className="box" href="mailto:aakashmallik7777@gmail.com">
           <svg preserveAspectRatio="none" viewBox="0 0 140 48">
             <path d="M3 4Q70 0 137 3L139 44Q77 47 2 45L3 2M7 46L60 47" />
@@ -139,32 +138,6 @@ function Introduction() {
         </div>
       </article>
     </section>
-  );
-}
-function Latest() {
-  return (
-    <div id="latest" className="notice" aria-label="Latest updates">
-      <div className="noticeTitle">
-        <svg className="pinArt" viewBox="0 0 52 57" aria-hidden="true">
-          <path d="M26 32L9 53L21 29" />
-          <path
-            fill="#ef9470"
-            d="M10 17Q25 23 29 6L44 18Q27 25 36 39Q17 39 10 17Z"
-          />
-          <path fill="#ffc49f" d="M26 6Q34 2 43 12T42 21Q33 20 26 6Z" />
-          <path d="M17 24L26 22M20 28L24 27" />
-        </svg>
-        <h2>Latest</h2>
-      </div>
-      <div className="bulletins">
-        {updates.map((item) => (
-          <a key={item.message} href={item.href}>
-            <time dateTime={item.date}>{item.when}</time>
-            <span>{item.message}</span>
-          </a>
-        ))}
-      </div>
-    </div>
   );
 }
 function WorkLine({ text, highlight }: { text: string; highlight: string }) {
@@ -411,7 +384,7 @@ function Bookshelf() {
   return (
     <div id="bookshelf" className="paint">
       <div className="row">
-        <h2>Stickers</h2>
+        <h2>My Corner</h2>
         <svg className="rule" preserveAspectRatio="none" viewBox="0 0 800 6">
           <path d="M0 4Q200 1 399 3T800 2M500 5L785 3" />
         </svg>
@@ -435,9 +408,11 @@ function Bookshelf() {
           aria-label="Books on my wooden tree shelf"
         >
           <div className="shelfGuide">
-            <div className="intro">Drag the shelf. Pick a book to read a note.</div>
+            <div className="intro">
+              This is a small collection of my faves. Click one to read a synopsis.
+            </div>
             <svg className="shelfPointer" viewBox="0 0 60 55" aria-hidden="true">
-              <path d="M3 5C43 0 55 21 41 48M36 36L40 50L53 42" />
+              <path d="M5 5C39 2 49 23 29 50M24 36L29 51L43 44" />
             </svg>
           </div>
           {/* The ink animation samples this exact local photo at native resolution. */}
@@ -486,7 +461,6 @@ export function Portfolio() {
             <a href="https://medium.com/@aakashmallik7777">Medium</a>
           </div>
         </div>
-        <Latest />
         <Bookshelf />
       </main>
       <dialog aria-labelledby="title">

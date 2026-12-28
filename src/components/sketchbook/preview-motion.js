@@ -1,5 +1,13 @@
 // Previews live outside the normal flow. Never move a title or its measured ink.
 export function previews(root, signal) {
+  const list = root.querySelector(".projectList");
+  const gutters = new ResizeObserver(() => {
+    list.style.setProperty("--project-gutter", list.getBoundingClientRect().left + "px");
+  });
+  gutters.observe(root);
+  gutters.observe(list);
+  signal.addEventListener("abort", () => gutters.disconnect(), { once: true });
+
   let current,
     pinned = false,
     timer,
@@ -52,6 +60,7 @@ export function previews(root, signal) {
     } else {
       y = title.top - top > bottom - title.bottom ? top : bottom - h;
     }
+    preview.classList.toggle("beside", x >= box.right || x + w <= box.left);
     preview.style.left = Math.max(12, Math.min(x, innerWidth - w - 12)) + "px";
     preview.style.top = Math.max(top, Math.min(y, bottom - h)) + "px";
     row.classList.add("spotlight");
@@ -103,6 +112,7 @@ export function previews(root, signal) {
     row.addEventListener(
       "click",
       (e) => {
+        if (e.target === row && (e.clientX < row.getBoundingClientRect().left || e.clientX > row.getBoundingClientRect().right)) return;
         if (e.target.closest("a") || window.getSelection()?.toString()) return;
         if (row === current && pinned) close();
         else show(row, true);
